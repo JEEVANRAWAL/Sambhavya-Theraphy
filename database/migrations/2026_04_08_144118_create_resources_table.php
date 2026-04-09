@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('resources', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('resource_category_id')->constrained()->onDelete('cascade');
+            $table->foreignId('resource__category_id')->constrained()->onDelete('cascade');
             $table->string('title');
             $table->string('thumbnail');
             $table->longText('description')->nullable();
