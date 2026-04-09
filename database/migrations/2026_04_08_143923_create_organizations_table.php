@@ -13,6 +13,17 @@ return new class extends Migration
     {
         Schema::create('organizations', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('address');
+            $table->string('phone');
+            $table->string('alt_phone')->nullable();
+            $table->string('whatsapp_phone');
+            $table->string('email');
+            $table->string('facebook')->nullable();
+            $table->string('linkedIn')->nullable();
+            $table->string('instagram')->nullable();
+            $table->string('twitter')->nullable();
+            $table->json('extra')->nullable();
             $table->timestamps();
         });
     }

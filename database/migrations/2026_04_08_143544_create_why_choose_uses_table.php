@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('why_choose_uses', function (Blueprint $table) {
             $table->id();
+            $table->string('heading');
+            $table->longText('description');
+            $table->string('image');
+            $table->json('content');
             $table->timestamps();
         });
     }

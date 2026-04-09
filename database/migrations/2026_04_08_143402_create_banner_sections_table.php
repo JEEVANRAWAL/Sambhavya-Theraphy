@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('banner_sections', function (Blueprint $table) {
             $table->id();
+            $table->string('banner_heading');
+            $table->longText('banner_content');
             $table->timestamps();
         });
     }

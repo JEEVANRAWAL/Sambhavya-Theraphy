@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('publication_id')->constrained()->onDelete('cascade');
+            $table->string('title');
+            $table->string('file');
+            $table->string('slug')->unique();
+            $table->longText('description');
+            $table->string('thumbnail');
             $table->timestamps();
         });
     }

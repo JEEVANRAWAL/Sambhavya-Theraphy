@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('abouts', function (Blueprint $table) {
             $table->id();
+            $table->text('about_heading');
+            $table->longText('about_content');
             $table->timestamps();
         });
     }

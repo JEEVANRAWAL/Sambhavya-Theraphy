@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('hero_sections', function (Blueprint $table) {
             $table->id();
+            $table->string('hero_eyebrow');
+            $table->string('hero_heading');
+            $table->json('highlighted_doctor');
             $table->timestamps();
         });
     }

@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('image');
+            $table->longText('description');
+            $table->string('designation');
+            $table->string('organization');
             $table->timestamps();
         });
     }
