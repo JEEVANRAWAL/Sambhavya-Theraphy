@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Why_choose_us extends Model
 {
-    //
+    protected $table = 'why_choose_uses';
 }
