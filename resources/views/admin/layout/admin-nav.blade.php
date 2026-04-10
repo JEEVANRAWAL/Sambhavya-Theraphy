@@ -1,0 +1,73 @@
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <ul class="nav" style="position: fixed;">
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="" style="display: flex; gap: 35px;">
+                <span class="menu-title">Showcase Templates</span>
+                <i class="mdi mdi-home menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Home Banners</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Brand Logos</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">About Us</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Our Process</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Brand Case Studies</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Clients Case Studies</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Testimonials</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Calendly</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), #)) active @endif">
+            <a class="nav-link" href="#">
+                <span class="menu-title">Faqs</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+    </ul>
+</nav>
