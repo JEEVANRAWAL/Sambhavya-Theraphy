@@ -93,6 +93,7 @@
     border: 0.5px solid var(--color-border-tertiary);
     border-radius: var(--border-radius-lg);
     padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 .card + .card {
     margin-top: 1rem;
@@ -250,46 +251,50 @@
     margin-top: 6px;
 }
 
-/* .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-}
-.overlay.open {
-    opacity: 1;
-    pointer-events: all;
-} */
-
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    display: none; /* hidden by default */
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-}
-
-.overlay.open {
-    display: flex; /* show as flex when open */
-}
 .modal {
-    background: var(--color-background-primary);
-    border-radius: var(--border-radius-lg);
-    border: 0.5px solid var(--color-border-tertiary);
+    display: flex; /* keep it always flex */
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    max-width: 560px;
-    max-height: 88vh;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
     overflow-y: auto;
-    margin: 1rem;
+
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
 }
+
+.modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.open .modal-content {
+    transform: translateY(0);
+}
+
 .modal-header {
     display: flex;
     align-items: center;

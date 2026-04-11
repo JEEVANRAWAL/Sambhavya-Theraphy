@@ -64,7 +64,7 @@
   </div>
 
   <div class="card" style="margin-top: 1rem">
-    <p class="content-label" style="margin-bottom: 12px">Highlighted doctor</p>
+    <p class="content-label" style="margin-bottom: 12px">Featured Doctor</p>
     <div class="doc-card">
       <div class="avatar" id="v-avatar">SM</div>
       <div style="flex: 1">
@@ -100,14 +100,15 @@
   </div>
 </div>
 
-<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
-  <div class="modal" id="modal">
+{{-- modal --}}
+<div class="modal" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal-content" id="modal-content">
     <div class="modal-header">
       <p class="modal-title">Edit hero section</p>
       <button class="modal-close" onclick="closeModal()">&#x2715;</button>
     </div>
     <div class="modal-body">
-      <div class="modal-section">
+      <div class="modal-section"> 
         <p class="modal-section-title">Hero text</p>
         <div class="field">
           <label>Eyebrow text</label>
@@ -125,44 +126,33 @@
             placeholder="Main hero heading"
           ></textarea>
         </div>
-        <div class="field">
-          <label>Highlighted word (shown in purple)</label>
-          <input
-            type="text"
-            id="edit-highlight"
-            placeholder="e.g. personalised"
-          />
-        </div>
       </div>
       <div class="modal-section">
         <p class="modal-section-title">Featured doctor</p>
         <div class="doctor-edit-block">
           <p class="doctor-edit-label">Doctor details</p>
-          <div class="field">
-            <label>Full name</label>
-            <input
-              type="text"
-              id="edit-doc-name"
-              placeholder="Dr. Jane Smith"
-            />
-          </div>
           <div class="field-row">
+            <div class="field">
+              <label>Full name</label>
+              <input
+                type="text"
+                id="edit-doc-name"
+                placeholder="Dr. Jane Smith"
+              />
+            </div>
             <div class="field">
               <label>Position / title</label>
               <input type="text" id="edit-doc-pos" placeholder="Cardiologist" />
             </div>
-            <div class="field">
-              <label>Years of experience</label>
-              <input type="text" id="edit-doc-exp" placeholder="15+ years" />
-            </div>
           </div>
           <div class="field">
             <label>Expertise / specialisation</label>
-            <input
+            <textarea
+              rows="4"
               type="text"
               id="edit-doc-expertise"
               placeholder="Heart failure, Preventive cardiology"
-            />
+            ></textarea>
           </div>
         </div>
       </div>

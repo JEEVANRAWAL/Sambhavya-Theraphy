@@ -56,10 +56,8 @@ function renderEyebrow() {
 function openModal() {
     document.getElementById("edit-eyebrow").value = state.eyebrow;
     document.getElementById("edit-heading").value = state.heading;
-    document.getElementById("edit-highlight").value = state.highlight;
     document.getElementById("edit-doc-name").value = state.doctor.name;
     document.getElementById("edit-doc-pos").value = state.doctor.position;
-    document.getElementById("edit-doc-exp").value = state.doctor.experience;
     document.getElementById("edit-doc-expertise").value =
         state.doctor.expertise;
     document.getElementById("overlay").classList.add("open");
