@@ -12,7 +12,8 @@ class HeroSectionController extends Controller
      */
     public function index()
     {
-        //
+        $heroContents = Hero_section::all();
+        return view('admin.pages.hero_section.index', compact('heroContents'));
     }
 
     /**
