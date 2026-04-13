@@ -50,8 +50,11 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 2rem;
-    padding-bottom: 1rem;
     border-bottom: 0.5px solid var(--color-border-tertiary);
+    background-color: var(--color-background-primary);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
 }
 .page-title {
     font-size: 18px;
