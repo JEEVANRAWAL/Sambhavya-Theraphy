@@ -107,12 +107,14 @@
 
 {{-- modal --}}
 <div class="modal" id="overlay" onclick="handleOverlayClick(event)">
+  @if(isset($heroContents) && Count($heroContents) > 0)
+  <form action="{{ route('hero_section.update', $heroContents[0]->id) }}" method="POST">
+  @csrf
   <div class="modal-content" id="modal-content">
     <div class="modal-header">
       <p class="modal-title">Edit hero section</p>
-      <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+      <button type="button" class="modal-close" onclick="closeModal()">&#x2715;</button>
     </div>
-    @if(isset($heroContents) && Count($heroContents) > 0)
       @foreach ( $heroContents as $heroContent)
         <div class="modal-body">
           <div class="modal-section"> 
@@ -171,14 +173,15 @@
           </div>
         </div>
       @endforeach
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" type="submit">Save changes</button>
+      </div>
+    </div>
+  </form>
     @else
       <p style="margin-top: 1rem; color: var(--color-text-secondary)">No content found.</p>
     @endif    
-    <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-      <button class="btn-save" onclick="saveChanges()">Save changes</button>
-    </div>
-  </div>
 </div>
 
 @endsection

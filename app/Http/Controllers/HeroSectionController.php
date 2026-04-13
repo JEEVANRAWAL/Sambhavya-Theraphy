@@ -53,7 +53,16 @@ class HeroSectionController extends Controller
      */
     public function update(Request $request, Hero_section $hero_section)
     {
-        //
+        $request->validate([
+            'hero_eyebrow' => 'required|string',
+            'hero_heading' => 'required|string',
+            'highlighted_doctor' => 'required|array',
+            'highlighted_doctor.*.name' => 'required|string',
+            'highlighted_doctor.*.position' => 'required|string',
+            'highlighted_doctor.*.expertise' => 'required|string',
+        ]);
+        $hero_section->update($request->all());
+        return back()->with('success','Hero section updated successfully!');
     }
 
     /**
