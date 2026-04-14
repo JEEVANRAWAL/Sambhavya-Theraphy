@@ -2,6 +2,7 @@
 
 //test routes
 
+use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\HeroSectionController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,8 +12,13 @@ Route::post('logout', [UserController::class, 'logout'])->name('logout');
 Route::get('change-password', [UserController::class, 'showChangePasswordForm'])->name('change.password');
 Route::post('update-password', [UserController::class, 'changePassword'])->name('update.password');
 
+// hero section
 Route::get('hero-section', [HeroSectionController::class, 'index'])->name('hero_section.index');
 Route::post('hero-section/update/{hero_section}', [HeroSectionController::class, 'update'])->name('hero_section.update');
+
+// banner section
+Route::get('banner-section', [BannerSectionController::class, 'index'])->name('banner_section.index');
+Route::post('banner-section/update/{banner_section}', [BannerSectionController::class,''])->name('banner_section.update');
 
 Route::get('test', function () {
   return view('admin.pages.hero_section.index');
