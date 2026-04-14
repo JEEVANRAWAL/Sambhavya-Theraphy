@@ -2,6 +2,7 @@
 
 //test routes
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\HeroSectionController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,10 @@ Route::post('hero-section/update/{hero_section}', [HeroSectionController::class,
 // banner section
 Route::get('banner-section', [BannerSectionController::class, 'index'])->name('banner_section.index');
 Route::post('banner-section/update/{banner_section}', [BannerSectionController::class,'update'])->name('banner_section.update');
+
+// about section
+Route::get('about-section', [AboutController::class, 'index'])->name('about_section.index');
+Route::post('about-section/update/{about}', [AboutController::class,'update'])->name('about_section.update');
 
 Route::get('test', function () {
   return view('admin.pages.hero_section.index');
