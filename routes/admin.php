@@ -18,7 +18,7 @@ Route::post('hero-section/update/{hero_section}', [HeroSectionController::class,
 
 // banner section
 Route::get('banner-section', [BannerSectionController::class, 'index'])->name('banner_section.index');
-Route::post('banner-section/update/{banner_section}', [BannerSectionController::class,''])->name('banner_section.update');
+Route::post('banner-section/update/{banner_section}', [BannerSectionController::class,'update'])->name('banner_section.update');
 
 Route::get('test', function () {
   return view('admin.pages.hero_section.index');

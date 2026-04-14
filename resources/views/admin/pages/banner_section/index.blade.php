@@ -22,7 +22,7 @@
           <div style="flex: 1">
             <p class="content-label">Banner Heading</p>
             <div style="margin-top: 4px">
-              <span class="content-value">{{ $bannerContent->banner_heading }}</span>
+              <span class="content-value heading">{{ $bannerContent->banner_heading }}</span>
             </div>
           </div>
           <button class="edit-btn" onclick="openModal()">
@@ -51,7 +51,7 @@
           "
         >
           <p class="content-label">Banner Description</p>
-          <p class="content-value heading" id="view-heading">
+          <p class="content-value" id="view-heading">
             {{ $bannerContent->banner_content }}
           </p>
         </div>
@@ -90,7 +90,7 @@
               <label>Banner Description</label>
               <textarea
                 id="edit-heading"
-                rows="2"
+                rows="8"
                 placeholder="banner description"
                 name="banner_content"
               >{{ $bannerContent->banner_content }}</textarea>
