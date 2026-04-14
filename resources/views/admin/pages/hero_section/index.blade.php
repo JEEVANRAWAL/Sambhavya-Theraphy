@@ -187,5 +187,5 @@
 @endsection
 
 @push('js')
-<script src="{{ asset('admin/js/hero_section.js') }}"></script>
+<script src="{{ asset('admin/js/modal_handler.js') }}"></script>
 @endpush
