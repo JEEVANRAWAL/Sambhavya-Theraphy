@@ -68,9 +68,9 @@
                         @endif
                     </tr>
                 </thead>
-                <tbody class="table-border-bottom-0">
+                <tbody class="table-border-bottom-0" id="sortable-table">
                     @foreach ($values as $value)
-                        <tr>
+                        <tr data-id="{{ $value->id }}">
                             <td>{{ $loop->iteration }}</td>
                             @foreach ($columns as $key => $title)
                                 @unless (in_array($key, $hidden_fields, true))
