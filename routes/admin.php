@@ -5,6 +5,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\HeroSectionController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,7 @@ Route::get('why-choose-us-section', [WhyChooseUsController::class, 'index'])->na
 Route::post('why-choose-us-section/update/{why_choose_us}', [WhyChooseUsController::class,'update'])->name('why_choose_us_section.update');
 
 
+Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
 
 
 Route::get('test', function () {
