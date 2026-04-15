@@ -6,6 +6,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,15 @@ Route::post('about-section/update/{about}', [AboutController::class,'update'])->
 // why choose us section
 Route::get('why-choose-us-section', [WhyChooseUsController::class, 'index'])->name('why_choose_us_section.index');
 Route::post('why-choose-us-section/update/{why_choose_us}', [WhyChooseUsController::class,'update'])->name('why_choose_us_section.update');
+
+// services blog section
+Route::get('services-blogs', [ServiceController::class, 'index'])->name('services_blog.index');
+Route::get('services-blog/create', [ServiceController::class, 'create'])->name('services_blog.add');
+Route::post('services-blog/store', [ServiceController::class, 'store'])->name('services_blog.store');
+Route::get('services-blog/show/{service}', [ServiceController::class, 'show'])->name('services_blog.show');
+Route::get('services-blog/edit/{service}', [ServiceController::class, 'edit'])->name('services_blog.edit');
+Route::post('services-blog/update/{service}', [ServiceController::class, 'update'])->name('services_blog.update');
+Route::get('services-blog/delete/{service}', [ServiceController::class, 'delete'])->name('services_blog.delete');
 
 
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

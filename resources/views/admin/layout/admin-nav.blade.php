@@ -28,9 +28,9 @@
                 <i class="mdi mdi-map menu-icon"></i>
             </a>
         </li>
-        <li class="nav-item @if (str_contains(url()->current(), #)) inactive @endif">
-            <a class="nav-link" href="#">
-                <span class="menu-title">Our Process</span>
+        <li class="nav-item @if (str_contains(url()->current(), route('services_blog.index'))) active @endif">
+            <a class="nav-link" href="{{ route('services_blog.index') }}" style="display: flex; gap: 35px;">
+                <span class="menu-title">Services Blog</span>
                 <i class="mdi mdi-map menu-icon"></i>
             </a>
         </li>
