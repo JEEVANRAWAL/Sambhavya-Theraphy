@@ -5,6 +5,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\HeroSectionController;
+use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\WhyChooseUsController;
@@ -41,7 +42,16 @@ Route::get('services-blog/edit/{service}', [ServiceController::class, 'edit'])->
 Route::post('services-blog/update/{service}', [ServiceController::class, 'update'])->name('services_blog.update');
 Route::get('services-blog/delete/{service}', [ServiceController::class, 'destroy'])->name('services_blog.delete');
 
+// how we work steps section
+Route::get('how-we-work-steps-section', [HowWeWorkStepController::class, 'index'])->name('how_we_work_step.index');
+Route::get('how-we-work-step/create', [HowWeWorkStepController::class, 'create'])->name('how_we_work_step.add');
+Route::post('how-we-work-step/store', [HowWeWorkStepController::class, 'store'])->name('how_we_work_step.store');
+Route::get('how-we-work-step/show/{howWeWork_step}', [HowWeWorkStepController::class, 'show'])->name('how_we_work_step.show');
+Route::get('how-we-work-step/edit/{howWeWork_step}', [HowWeWorkStepController::class, 'edit'])->name('how_we_work_step.edit');
+Route::post('how-we-work-step/update/{howWeWork_step}', [HowWeWorkStepController::class, 'update'])->name('how_we_work_step.update');
+Route::get('how-we-work-step/delete/{howWeWork_step}', [HowWeWorkStepController::class, 'destroy'])->name('how_we_work_step.delete');
 
+// media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
 
 
