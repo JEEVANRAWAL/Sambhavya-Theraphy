@@ -30,6 +30,9 @@ Route::post('about-section/update/{about}', [AboutController::class,'update'])->
 Route::get('why-choose-us-section', [WhyChooseUsController::class, 'index'])->name('why_choose_us_section.index');
 Route::post('why-choose-us-section/update/{why_choose_us}', [WhyChooseUsController::class,'update'])->name('why_choose_us_section.update');
 
+
+
+
 Route::get('test', function () {
   return view('admin.pages.hero_section.index');
 })->name('test.index');
