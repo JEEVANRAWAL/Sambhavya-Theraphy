@@ -15,3 +15,38 @@
     ])
     @endcomponent
 @endsection
+
+@push('js')
+    <script>
+        new Sortable(document.getElementById('sortable-table'), {
+            animation: 150,
+            onEnd: function (evt) {
+                let rows = document.querySelectorAll('#sortable-table tr');
+
+                let order = [];
+                rows.forEach((row, index) => {
+                    order.push({
+                        id: row.dataset.id,
+                        order: index + 1
+                    });
+                });
+
+                $.ajax({
+                    url: "{{ route('how_we_work_step.update_order') }}",
+                    method: 'POST',
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        order: order
+                    },
+                    success: function (response) {
+                        window.location.reload();
+                    },
+                    error: function (xhr) {
+                        console.error('Error updating order:', xhr.responseText);
+                    }
+                })
+                // console.log(order);
+            }
+        });
+    </script>
+@endpush

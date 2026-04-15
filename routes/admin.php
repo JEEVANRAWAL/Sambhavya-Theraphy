@@ -50,6 +50,7 @@ Route::get('how-we-work-step/show/{howWeWork_step}', [HowWeWorkStepController::c
 Route::get('how-we-work-step/edit/{howWeWork_step}', [HowWeWorkStepController::class, 'edit'])->name('how_we_work_step.edit');
 Route::post('how-we-work-step/update/{howWeWork_step}', [HowWeWorkStepController::class, 'update'])->name('how_we_work_step.update');
 Route::get('how-we-work-step/delete/{howWeWork_step}', [HowWeWorkStepController::class, 'destroy'])->name('how_we_work_step.delete');
+Route::post('how-we-work-step/update-order', [HowWeWorkStepController::class, 'updateOrder'])->name('how_we_work_step.update_order');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

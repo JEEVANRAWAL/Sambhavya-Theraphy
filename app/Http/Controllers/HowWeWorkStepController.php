@@ -5,11 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\HowWeWork_step;
 use Illuminate\Http\Request;
 
+use function PHPSTORM_META\map;
+
 class HowWeWorkStepController extends Controller
 {
     public function index()
     {
-        $howWeWorkSteps = HowWeWork_step::all();
+        $howWeWorkSteps = HowWeWork_step::all()->sortBy('order');
+        
         return view('admin.pages.howWeWorkStep_section.index', compact('howWeWorkSteps'));
     }
 
@@ -66,5 +69,15 @@ class HowWeWorkStepController extends Controller
         $howWeWork_step->delete();
         
         return redirect()->route('how_we_work_step.index')->with('success', 'Step deleted successfully.');
+    }
+
+    public function updateOrder(Request $request)
+    {
+        $orderList = $request->input('order');
+ 
+        foreach ($orderList as $data) {
+            HowWeWork_step::where('id', $data['id'])->update(['order' => $data['order']]);
+        }
+        return response()->json(['message' => 'Order updated successfully']);
     }
 }
