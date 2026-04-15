@@ -123,7 +123,82 @@
     <script src="{{ asset('admin/js/todolist.js') }}"></script>
     <script src="{{ asset('admin/js/jquery.cookie.js') }}"></script>
     
+    <script src="{{ asset('js/admin/ckeditor/ckeditor.js') }}"></script>
+    <script>
+        var editor_config = {
+            toolbar: [{
+                    name: 'document',
+                    groups: ['mode', 'document', 'doctools']
+                },
+                {
+                    name: 'clipboard',
+                    groups: ['clipboard', 'undo'],
+                    items: ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Undo', 'Redo']
+                },
+                {
+                    name: 'editing',
+                    groups: ['find', 'selection', 'spellchecker'],
+                    items: ['Find', 'Replace', '-', 'SelectAll', '-', 'Scayt']
+                },
+                {
+                    name: 'basicstyles',
+                    groups: ['basicstyles', 'cleanup'],
+                    items: ['Bold', 'Italic', 'Underline', '-', 'RemoveFormat']
+                },
+                {
+                    name: 'paragraph',
+                    groups: ['list', 'indent', 'blocks', 'align', 'bidi'],
+                    items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', '-', 'JustifyLeft',
+                        'JustifyCenter', 'JustifyRight', 'JustifyBlock'
+                    ]
+                },
+                {
+                    name: 'links',
+                    items: ['Link']
+                },
+                {
+                    name: 'insert',
+                    items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar']
+                },
+                '/',
+                {
+                    name: 'styles',
+                    items: ['Styles', 'Format', 'Font', 'FontSize']
+                },
+                {
+                    name: 'colors',
+                    items: ['TextColor']
+                }
+            ],
+            width: '100%', // Set the width to 100%
+            
+        };
 
+
+        function initCkEditor() {
+            const editorElements = document.querySelectorAll('.ckeditor-here');
+            editorElements.forEach((element) => {
+                if (!element.classList.contains('ckeditor-initialized')) {
+                    CKEDITOR.replace(element, editor_config);
+                    element.classList.add('ckeditor-initialized');
+                }
+            });
+        }
+
+        // Call initCkEditor on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initCkEditor();
+        });
+
+        // Reinitialize CKEditor when new elements are added dynamically
+        document.addEventListener('DOMNodeInserted', (event) => {
+            if (event.target.classList?.contains('ckeditor-here')) {
+                initCkEditor();
+            }
+        });
+
+
+    </script>
     @stack('js')
 
 </body>

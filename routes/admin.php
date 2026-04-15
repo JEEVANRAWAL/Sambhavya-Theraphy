@@ -5,6 +5,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\HeroSectionController;
+use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -24,6 +25,10 @@ Route::post('banner-section/update/{banner_section}', [BannerSectionController::
 // about section
 Route::get('about-section', [AboutController::class, 'index'])->name('about_section.index');
 Route::post('about-section/update/{about}', [AboutController::class,'update'])->name('about_section.update');
+
+// why choose us section
+Route::get('why-choose-us-section', [WhyChooseUsController::class, 'index'])->name('why_choose_us_section.index');
+Route::post('why-choose-us-section/update/{why_choose_us}', [WhyChooseUsController::class,'update'])->name('why_choose_us_section.update');
 
 Route::get('test', function () {
   return view('admin.pages.hero_section.index');
