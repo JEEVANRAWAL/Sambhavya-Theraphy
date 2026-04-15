@@ -39,7 +39,7 @@ Route::post('services-blog/store', [ServiceController::class, 'store'])->name('s
 Route::get('services-blog/show/{service}', [ServiceController::class, 'show'])->name('services_blog.show');
 Route::get('services-blog/edit/{service}', [ServiceController::class, 'edit'])->name('services_blog.edit');
 Route::post('services-blog/update/{service}', [ServiceController::class, 'update'])->name('services_blog.update');
-Route::get('services-blog/delete/{service}', [ServiceController::class, 'delete'])->name('services_blog.delete');
+Route::get('services-blog/delete/{service}', [ServiceController::class, 'destroy'])->name('services_blog.delete');
 
 
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
