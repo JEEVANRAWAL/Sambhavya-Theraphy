@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('heading');
             $table->longText('description');
-            $table->string('image');
+            $table->string('image')->nullable();
             $table->json('content');
             $table->timestamps();
         });
