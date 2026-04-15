@@ -35,9 +35,9 @@
             </a>
         </li>
 
-        <li class="nav-item @if (str_contains(url()->current(), #)) inactive @endif">
-            <a class="nav-link" href="#">
-                <span class="menu-title">Brand Case Studies</span>
+        <li class="nav-item @if (str_contains(url()->current(), route('how_we_work_step.index'))) active @endif">
+            <a class="nav-link" href="{{ route('how_we_work_step.index') }}" style="display: flex; gap: 35px;">
+                <span class="menu-title">How We Work Steps</span>
                 <i class="mdi mdi-map menu-icon"></i>
             </a>
         </li>

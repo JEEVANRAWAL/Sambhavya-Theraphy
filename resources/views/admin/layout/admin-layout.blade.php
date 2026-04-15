@@ -18,12 +18,13 @@
 
     <!-- Layout styles -->
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
-    <!-- End layout styles -->
-    <link rel="shortcut icon" href="{{ asset('images/m.png') }}" />
+    
     {{-- script ck editor --}}
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
         integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
 
     <link rel="stylesheet" href="{{ asset('admin/css/adminGlobal.css') }}">
 
