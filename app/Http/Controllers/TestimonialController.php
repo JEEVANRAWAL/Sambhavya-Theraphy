@@ -76,6 +76,9 @@ class TestimonialController extends Controller
 
     public function destroy(Testimonial $testimonial)
     {
+        if ($testimonial->image) {
+            Storage::disk('public')->delete(str_replace('storage/', '', $testimonial->image));
+        }
         $testimonial->delete();
         return redirect()->route('testimonial.index')->with('success', 'Testimonial deleted successfully.');
     }
