@@ -9,7 +9,7 @@ class MediaController extends Controller
     public function upload(Request $request)
     {
         $request->validate([
-            'upload' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'upload' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:8048',
         ]);
 
         // $imageName = time() . '.' . $request->file('upload')->getClientOriginalExtension();
