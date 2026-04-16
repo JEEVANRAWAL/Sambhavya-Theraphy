@@ -17,7 +17,8 @@ return new class extends Migration
             $table->string('thumbnail');
             $table->longText('description');
             $table->string('slug')->unique();
-            $table->string('tag');
+            $table->unsignedBigInteger('tag_id');
+            $table->foreign('tag_id')->references('id')->on('tags')->onDelete('cascade');
             $table->timestamps();
         });
     }
