@@ -8,6 +8,7 @@ use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
@@ -61,6 +62,15 @@ Route::get('testimonials/show/{testimonial}', [TestimonialController::class,'sho
 Route::get('testimonials/edit/{testimonial}', [TestimonialController::class,'edit'])->name('testimonial.edit');
 Route::post('testimonials/update/{testimonial}', [TestimonialController::class,'update'])->name('testimonial.update');
 Route::get('testimonials/delete/{testimonial}', [TestimonialController::class,'destroy'])->name('testimonial.delete');
+
+// tags section
+Route::get('tags', [TagController::class, 'index'])->name('tag.index');
+Route::get('tags/create', [TagController::class,'create'])->name('tag.add');
+Route::post('tags/store', [TagController::class,'store'])->name('tag.store');
+Route::get('tags/show/{tag}', [TagController::class,'show'])->name('tag.show');
+Route::get('tags/edit/{tag}', [TagController::class,'edit'])->name('tag.edit');
+Route::post('tags/update/{tag}', [TagController::class,'update'])->name('tag.update');
+Route::get('tags/delete/{tag}', [TagController::class,'destroy'])->name('tag.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

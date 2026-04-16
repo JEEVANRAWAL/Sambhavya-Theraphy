@@ -49,9 +49,9 @@
             </a>
         </li>
 
-        <li class="nav-item @if (str_contains(url()->current(), #)) inactive @endif">
-            <a class="nav-link" href="#">
-                <span class="menu-title">Testimonials</span>
+        <li class="nav-item @if (str_contains(url()->current(), route('tag.index'))) active @endif">
+            <a class="nav-link" href="{{ route('tag.index') }}" style="display: flex; gap: 35px;">
+                <span class="menu-title">Tags</span>
                 <i class="mdi mdi-map menu-icon"></i>
             </a>
         </li>
