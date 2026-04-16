@@ -8,6 +8,7 @@ use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,15 @@ Route::get('how-we-work-step/edit/{howWeWork_step}', [HowWeWorkStepController::c
 Route::post('how-we-work-step/update/{howWeWork_step}', [HowWeWorkStepController::class, 'update'])->name('how_we_work_step.update');
 Route::get('how-we-work-step/delete/{howWeWork_step}', [HowWeWorkStepController::class, 'destroy'])->name('how_we_work_step.delete');
 Route::post('how-we-work-step/update-order', [HowWeWorkStepController::class, 'updateOrder'])->name('how_we_work_step.update_order');
+
+// testimonials section
+Route::get('testimonials', [TestimonialController::class, 'index'])->name('testimonial.index');
+Route::get('testimonials/create', [TestimonialController::class,'create'])->name('testimonial.add');
+Route::post('testimonials/store', [TestimonialController::class,'store'])->name('testimonial.store');
+Route::get('testimonials/show/{testimonial}', [TestimonialController::class,'show'])->name('testimonial.show');
+Route::get('testimonials/edit/{testimonial}', [TestimonialController::class,'edit'])->name('testimonial.edit');
+Route::post('testimonials/update/{testimonial}', [TestimonialController::class,'update'])->name('testimonial.update');
+Route::get('testimonials/delete/{testimonial}', [TestimonialController::class,'destroy'])->name('testimonial.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
