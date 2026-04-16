@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Blog extends Model
 {
-    //
+    
+
+   public function tag()
+   {
+    return $this->belongsTo(Tag::class);
+   }
 }
