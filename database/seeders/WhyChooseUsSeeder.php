@@ -13,7 +13,7 @@ class WhyChooseUsSeeder extends Seeder
      */
     public function run(): void
     {
-        Why_choose_us::create([
+        Why_choose_us::updateOrCreate([
             'heading' => 'Why Choose Us',
             'description' => 'Discover the unparalleled benefits of choosing Sambhavya Therapy for your mental well-being. Our expert therapists, personalized treatment plans, and holistic approach ensure that you receive the highest quality care tailored to your unique needs. Experience a supportive and compassionate environment where your mental health is our top priority.',
             'image' => null,

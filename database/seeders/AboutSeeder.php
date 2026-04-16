@@ -13,7 +13,7 @@ class AboutSeeder extends Seeder
      */
     public function run(): void
     {
-        About::create([
+        About::updateOrCreate([
             'about_heading' => 'We Provide Professional, Dedicated, And Experienced Psychological Support',
             'about_content' => "It is a trusted counseling and therapy center, staffed by experienced professionals dedicated to listening, supporting, and guiding you. We believe in everyone's potential to heal and grow with the right care.",
         ]);
