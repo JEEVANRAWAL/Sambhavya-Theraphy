@@ -4,6 +4,7 @@
 
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
@@ -71,6 +72,15 @@ Route::get('tags/show/{tag}', [TagController::class,'show'])->name('tag.show');
 Route::get('tags/edit/{tag}', [TagController::class,'edit'])->name('tag.edit');
 Route::post('tags/update/{tag}', [TagController::class,'update'])->name('tag.update');
 Route::get('tags/delete/{tag}', [TagController::class,'destroy'])->name('tag.delete');
+
+// blogs section
+Route::get('blogs', [BlogController::class, 'index'])->name('blog.index');
+Route::get('blogs/create', [BlogController::class, 'create'])->name('blog.add');
+Route::post('blogs/store', [BlogController::class, 'store'])->name('blog.store');
+Route::get('blogs/show/{blog}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('blogs/edit/{blog}', [BlogController::class, 'edit'])->name('blog.edit');
+Route::post('blogs/update/{blog}', [BlogController::class, 'update'])->name('blog.update');
+Route::get('blogs/delete/{blog}', [BlogController::class, 'destroy'])->name('blog.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

@@ -56,9 +56,9 @@
             </a>
         </li>
 
-        <li class="nav-item @if (str_contains(url()->current(), #)) inactive @endif">
-            <a class="nav-link" href="#">
-                <span class="menu-title">Calendly</span>
+        <li class="nav-item @if (str_contains(url()->current(), route('blog.index'))) active @endif">
+            <a class="nav-link" href="{{ route('blog.index') }}" style="display: flex; gap: 35px;">
+                <span class="menu-title">Blogs</span>
                 <i class="mdi mdi-map menu-icon"></i>
             </a>
         </li>

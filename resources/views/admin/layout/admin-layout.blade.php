@@ -172,6 +172,8 @@
                 }
             ],
             width: '100%', // Set the width to 100%
+            filebrowserUploadUrl: "{{ route('ckeditor.upload', ['_token' => csrf_token()]) }}",
+            filebrowserUploadMethod: 'post'
             
         };
 
