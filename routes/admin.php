@@ -8,6 +8,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TestimonialController;
@@ -81,6 +82,11 @@ Route::get('blogs/show/{blog}', [BlogController::class, 'show'])->name('blog.sho
 Route::get('blogs/edit/{blog}', [BlogController::class, 'edit'])->name('blog.edit');
 Route::post('blogs/update/{blog}', [BlogController::class, 'update'])->name('blog.update');
 Route::get('blogs/delete/{blog}', [BlogController::class, 'destroy'])->name('blog.delete');
+
+// organization routes
+Route::get('organization', [OrganizationController::class, 'organization'])->name('organization.index');
+Route::get('organization/edit{organization}', [OrganizationController::class, 'organizationEdit'])->name('admin.organization.edit');
+Route::post('organization/{organization}/update', [OrganizationController::class, 'organizationUpdate'])->name('admin.organization.update');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
