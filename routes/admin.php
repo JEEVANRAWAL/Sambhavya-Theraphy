@@ -10,6 +10,7 @@ use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TestimonialController;
@@ -92,6 +93,15 @@ Route::post('organization/{organization}/update', [OrganizationController::class
 // contact routes
 Route::get('contact', [ContactController::class, 'index'])->name('contact.index');
 Route::get('contact/show/{contact}', [ContactController::class, 'show'])->name('contact.show');
+
+// publication routes
+Route::get('publications', [PublicationController::class, 'index'])->name('publication.index');
+Route::get('publications/create', [PublicationController::class, 'create'])->name('publication.add');
+Route::post('publications/store', [PublicationController::class, 'store'])->name('publication.store');
+Route::get('publications/show/{publication}', [PublicationController::class, 'show'])->name('publication.show');
+Route::get('publications/edit/{publication}', [PublicationController::class,'edit'])->name('publication.edit');
+Route::post('publications/update/{publication}', [PublicationController::class,'update'])->name('publication.update');
+Route::get('publications/delete/{publication}', [PublicationController::class,'destroy'])->name('publication.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
