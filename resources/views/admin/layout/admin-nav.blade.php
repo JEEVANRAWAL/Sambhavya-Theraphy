@@ -69,5 +69,12 @@
                 <i class="mdi mdi-map menu-icon"></i>
             </a>
         </li>
+        
+        <li class="nav-item @if (str_contains(url()->current(), route('contact.index'))) active @endif">
+            <a class="nav-link" href="{{ route('contact.index') }}" style="display: flex; gap: 35px;">
+                <span class="menu-title">Contact Messages</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
     </ul>
 </nav>

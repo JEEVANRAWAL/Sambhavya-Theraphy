@@ -5,6 +5,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
@@ -87,6 +88,10 @@ Route::get('blogs/delete/{blog}', [BlogController::class, 'destroy'])->name('blo
 Route::get('organization', [OrganizationController::class, 'organization'])->name('organization.index');
 Route::get('organization/edit{organization}', [OrganizationController::class, 'organizationEdit'])->name('admin.organization.edit');
 Route::post('organization/{organization}/update', [OrganizationController::class, 'organizationUpdate'])->name('admin.organization.update');
+
+// contact routes
+Route::get('contact', [ContactController::class, 'index'])->name('contact.index');
+Route::get('contact/show/{contact}', [ContactController::class, 'show'])->name('contact.show');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
