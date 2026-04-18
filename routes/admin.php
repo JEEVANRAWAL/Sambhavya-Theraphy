@@ -11,6 +11,7 @@ use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TestimonialController;
@@ -102,6 +103,15 @@ Route::get('publications/show/{publication}', [PublicationController::class, 'sh
 Route::get('publications/edit/{publication}', [PublicationController::class,'edit'])->name('publication.edit');
 Route::post('publications/update/{publication}', [PublicationController::class,'update'])->name('publication.update');
 Route::get('publications/delete/{publication}', [PublicationController::class,'destroy'])->name('publication.delete');
+
+// report routes
+Route::get('reports', [ReportController::class, 'index'])->name('report.index');
+Route::get('reports/create', [ReportController::class, 'create'])->name('report.add');
+Route::post('reports/store', [ReportController::class, 'store'])->name('report.store');
+Route::get('reports/show/{report}', [ReportController::class, 'show'])->name('report.show');
+Route::get('reports/edit/{report}', [ReportController::class,'edit'])->name('report.edit');
+Route::post('reports/update/{report}', [ReportController::class,'update'])->name('report.update');
+Route::get('reports/delete/{report}', [ReportController::class,'destroy'])->name('report.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

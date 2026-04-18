@@ -1,5 +1,5 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
-    <ul class="nav" style="position: fixed;">
+    <ul class="nav" style="position: fixed; height: 100vh;">
 
         <li class="nav-item @if (str_contains(url()->current(), route('hero_section.index'))) active @endif">
             <a class="nav-link" href="{{ route('hero_section.index') }}" style="display: flex; gap: 35px;">
@@ -80,6 +80,13 @@
         <li class="nav-item @if (str_contains(url()->current(), route('publication.index'))) active @endif">
             <a class="nav-link" href="{{ route('publication.index') }}" style="display: flex; gap: 35px;">
                 <span class="menu-title">Publications</span>
+                <i class="mdi mdi-map menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item @if (str_contains(url()->current(), route('report.index'))) active @endif">
+            <a class="nav-link" href="{{ route('report.index') }}" style="display: flex; gap: 35px;">
+                <span class="menu-title">Reports</span>
                 <i class="mdi mdi-map menu-icon"></i>
             </a>
         </li>
