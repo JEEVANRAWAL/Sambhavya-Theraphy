@@ -7,9 +7,9 @@
                  src="{{ asset('img/user.png') }}" alt="logo" style="object-fit: contain;" /></a>
      </div>
      <div class="navbar-menu-wrapper d-flex align-items-stretch">
-         <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+         {{-- <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
              <span class="mdi mdi-menu"></span>
-         </button>
+         </button> --}}
 
          <ul class="navbar-nav navbar-nav-right">
              <li class="nav-item nav-profile dropdown">

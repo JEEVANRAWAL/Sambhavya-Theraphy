@@ -27,6 +27,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
 
     <link rel="stylesheet" href="{{ asset('admin/css/adminGlobal.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/sideNavbar.css') }}">
 
     @stack('css')
 </head>
