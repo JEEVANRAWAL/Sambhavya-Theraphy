@@ -8,6 +8,16 @@ class Resource extends Model
 {
     protected $table = 'resources';
 
+    protected $fillable = [
+        'title',
+        'description',
+        'thumbnail',
+        'resource__category_id',
+        'type',
+        'extra',
+        'slug',
+    ];
+
     public function category()
     {
         return $this->belongsTo(Resource_Category::class, 'resource__category_id');
