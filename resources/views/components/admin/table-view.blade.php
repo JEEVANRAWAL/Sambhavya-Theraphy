@@ -68,6 +68,18 @@
                 </div>
             @endif
 
+            @if(isset($values->extra['file']))
+                <div class="mx-3">
+                    <x-admin.pdf-view :pdfurl="$values->extra['file']" title="File" />
+                </div>
+            @endif
+
+            @if(isset($values->extra['image']))
+                <div class="mx-3">
+                    <x-admin.image-view :imageurl="$values->extra['image']" title="Image" />
+                </div>
+            @endif
+
             <div class="d-flex justify-content-end mt-3">
                 <a href="{{ url()->previous() }}" class="btn px-3 mx-2 btn-sm btn-info"><span
                         class="mdi mdi-arrow-left"></span></a>

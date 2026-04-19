@@ -76,7 +76,7 @@
                 </div>
 
                 <div id="tab-detail" class="tab-content active">
-                    <x-admin.input-textarea :ckeditor="true" name="description" label="Description" />
+                    <x-admin.input-textarea :ckeditor="true" name="description" label="Description" :required="true"/>
                 </div>
 
                 <div id="tab-file" class="tab-content">
@@ -107,6 +107,24 @@
         btn.classList.add("active");
 
         document.getElementById("tab-" + name).classList.add("active");
+
+        $textarea = document.querySelector("textarea[name='description']");
+        $fileInput = document.querySelector("input[name='file']");
+        $imageInput = document.querySelector("input[name='image']");
+
+        if (name == "detail") {
+            $textarea.setAttribute("required", "required");
+            $fileInput.removeAttribute("required");
+            $imageInput.removeAttribute("required");
+        } else if (name == "file") {
+            $fileInput.setAttribute("required", "required");
+            $textarea.removeAttribute("required");
+            $imageInput.removeAttribute("required");
+        } else if (name == "gallery") {
+            $imageInput.setAttribute("required", "required");
+            $textarea.removeAttribute("required");
+            $fileInput.removeAttribute("required");
+        }
 
         if (name !== "detail") {
             const editor = CKEDITOR.instances['description'];

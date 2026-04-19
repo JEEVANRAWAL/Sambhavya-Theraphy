@@ -18,6 +18,10 @@ class Resource extends Model
         'slug',
     ];
 
+    protected $casts = [
+        'extra' => 'array',
+    ];
+
     public function category()
     {
         return $this->belongsTo(Resource_Category::class, 'resource__category_id');
