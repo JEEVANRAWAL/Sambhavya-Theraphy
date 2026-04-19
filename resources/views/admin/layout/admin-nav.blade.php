@@ -22,7 +22,8 @@
                     str_contains(url()->current(), route('contact.index')) ||
                     str_contains(url()->current(), route('publication.index')) ||
                     str_contains(url()->current(), route('report.index')) ||
-                    str_contains(url()->current(), route('resource-category.index'))
+                    str_contains(url()->current(), route('resource-category.index')) ||
+                    str_contains(url()->current(), route('resource.index'))
                 ) show @endif
             " id="cmsMenu">
 
@@ -82,6 +83,10 @@
 
                     <li class="nav-item @if (str_contains(url()->current(), route('resource-category.index'))) active @endif">
                         <a class="nav-link" href="{{ route('resource-category.index') }}">Resource Categories</a>
+                    </li>
+
+                    <li class="nav-item @if (str_contains(url()->current(), route('resource.index'))) active @endif">
+                        <a class="nav-link" href="{{ route('resource.index') }}">Resources</a>
                     </li>
 
                 </ul>
