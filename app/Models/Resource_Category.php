@@ -14,6 +14,6 @@ class Resource_Category extends Model
 
     public function resources()
     {
-        return $this->hasMany(Resource::class);
+        return $this->hasMany(Resource::class,'resource__category_id', 'id');
     }
 }
