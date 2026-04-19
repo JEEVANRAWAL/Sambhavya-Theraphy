@@ -13,6 +13,7 @@ use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResourceCategoryController;
+use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TestimonialController;
@@ -122,6 +123,15 @@ Route::get('resource-categories/show/{resource_category}', [ResourceCategoryCont
 Route::get('resource-categories/edit/{resource_category}', [ResourceCategoryController::class, 'edit'])->name('resource-category.edit');
 Route::post('resource-categories/update/{resource_category}', [ResourceCategoryController::class, 'update'])->name('resource-category.update');
 Route::get('resource-categories/delete/{resource_category}', [ResourceCategoryController::class, 'destroy'])->name('resource-category.delete');
+
+// resource routes
+Route::get('resources', [ResourceController::class, 'index'])->name('resource.index');
+Route::get('resources/create', [ResourceController::class, 'create'])->name('resource.create');
+Route::post('resources/store', [ResourceController::class, 'store'])->name('resource.store');
+Route::get('resources/show/{resource}', [ResourceController::class, 'show'])->name('resource.show');
+Route::get('resources/edit/{resource}', [ResourceController::class,'edit'])->name('resource.edit');
+Route::post('resources/update/{resource}', [ResourceController::class,'update'])->name('resource.update');
+Route::get('resources/delete/{resource}', [ResourceController::class,'destroy'])->name('resource.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
