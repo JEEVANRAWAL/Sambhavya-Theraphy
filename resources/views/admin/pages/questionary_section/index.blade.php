@@ -1,33 +1,36 @@
 @extends('admin.layout.admin-layout')
 @push('css')
+
     <style>
         :root {
-        --bg: #0f1117;
-        --bg2: #161820;
-        --bg3: #1e2028;
-        --bg4: #252730;
+        --bg: #f8f8f5;
+        --bg2: #ffffff;
+        --bg3: #f0f0ee;
+        --bg4: #e0ddd8;
         --border: rgba(255, 255, 255, 0.07);
         --border2: rgba(255, 255, 255, 0.12);
         --accent: #4ade9a;
         --accent2: #22c76e;
         --accent-bg: rgba(74, 222, 154, 0.08);
         --accent-border: rgba(74, 222, 154, 0.25);
-        --text: #f0f0ee;
-        --text2: #9a9ca8;
-        --text3: #5e6070;
+        --text: #1a2e25;
+        --text2: #5e6070;
+        --text3: #7a8c85;
         --danger: #f87171;
         --danger-bg: rgba(248, 113, 113, 0.1);
         --warning: #fbbf24;
         --radius: 10px;
         --radius-lg: 14px;
       }
-      
+
         .main {
         flex: 1;
         display: flex;
         flex-direction: column;
         min-height: 100vh;
         overflow: hidden;
+        border-radius: var(--radius);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
       }
 
       .topbar {
@@ -522,30 +525,30 @@
 
       .preview-card {
         width: 100%;
-        background: #fff;
+        background: #161820;
         border-radius: 16px;
         padding: 24px 22px 20px;
-        color: #1a2e25;
+        color: #fff;
       }
       .preview-tag {
         font-size: 10px;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 1px;
-        color: #5c9178;
+        color: #fff;
         margin-bottom: 10px;
       }
       .preview-title {
         font-family: "Syne", sans-serif;
         font-size: 18px;
         font-weight: 700;
-        color: #1a2e25;
+        color: #fff;
         line-height: 1.3;
         margin-bottom: 6px;
       }
       .preview-sub {
         font-size: 12px;
-        color: #7a8c85;
+        color: #fff;
         margin-bottom: 18px;
       }
       .preview-options {
@@ -804,11 +807,11 @@
           type: "single",
           required: true,
           options: [
-            { emoji: "😔", text: "I'm struggling with depression or low mood" },
-            { emoji: "😰", text: "I'm dealing with anxiety or stress" },
-            { emoji: "💔", text: "I'm having relationship difficulties" },
-            { emoji: "🌀", text: "I want to improve my overall wellbeing" },
-            { emoji: "💬", text: "Something else" },
+            {  text: "I'm struggling with depression or low mood" },
+            {  text: "I'm dealing with anxiety or stress" },
+            {  text: "I'm having relationship difficulties" },
+            {  text: "I want to improve my overall wellbeing" },
+            {  text: "Something else" },
           ],
         },
         {
@@ -819,10 +822,10 @@
           type: "single",
           required: true,
           options: [
-            { emoji: "✅", text: "Yes, and it was helpful" },
-            { emoji: "🔄", text: "Yes, but I want a different experience" },
-            { emoji: "🆕", text: "No, this is my first time" },
-            { emoji: "🤷", text: "I'm not sure what I'm looking for" },
+            {  text: "Yes, and it was helpful" },
+            {  text: "Yes, but I want a different experience" },
+            {  text: "No, this is my first time" },
+            {  text: "I'm not sure what I'm looking for" },
           ],
         },
         {
@@ -833,10 +836,10 @@
           type: "single",
           required: false,
           options: [
-            { emoji: "🚻", text: "No preference" },
-            { emoji: "👩", text: "I prefer a female therapist" },
-            { emoji: "👨", text: "I prefer a male therapist" },
-            { emoji: "⚧", text: "I prefer a non-binary therapist" },
+            {  text: "No preference" },
+            {  text: "I prefer a female therapist" },
+            {  text: "I prefer a male therapist" },
+            {  text: "I prefer a non-binary therapist" },
           ],
         },
         {
@@ -847,14 +850,14 @@
           type: "multi",
           required: true,
           options: [
-            { emoji: "🧠", text: "Anxiety" },
-            { emoji: "😴", text: "Sleep issues" },
-            { emoji: "😡", text: "Anger management" },
-            { emoji: "💞", text: "Relationships" },
-            { emoji: "🎯", text: "Self-esteem" },
-            { emoji: "🌿", text: "Trauma" },
-            { emoji: "👨‍👩‍👧", text: "Family issues" },
-            { emoji: "🌐", text: "Other" },
+            {  text: "Anxiety" },
+            {  text: "Sleep issues" },
+            {  text: "Anger management" },
+            {  text: "Relationships" },
+            {  text: "Self-esteem" },
+            {  text: "Trauma" },
+            {  text: "Family issues" },
+            {  text: "Other" },
           ],
         },
         {
@@ -865,10 +868,10 @@
           type: "single",
           required: true,
           options: [
-            { emoji: "💬", text: "Text & messaging anytime" },
-            { emoji: "📞", text: "Live phone sessions" },
-            { emoji: "📹", text: "Live video sessions" },
-            { emoji: "🔀", text: "A mix of all of the above" },
+            {  text: "Text & messaging anytime" },
+            {  text: "Live phone sessions" },
+            {  text: "Live video sessions" },
+            {  text: "A mix of all of the above" },
           ],
         },
         {
@@ -879,12 +882,12 @@
           type: "multi",
           required: false,
           options: [
-            { emoji: "🌅", text: "Early morning" },
-            { emoji: "☀️", text: "Morning" },
-            { emoji: "🌤️", text: "Afternoon" },
-            { emoji: "🌆", text: "Evening" },
-            { emoji: "🌙", text: "Late night" },
-            { emoji: "📅", text: "Weekends only" },
+            {  text: "Early morning" },
+            {  text: "Morning" },
+            {  text: "Afternoon" },
+            {  text: "Evening" },
+            {  text: "Late night" },
+            {  text: "Weekends only" },
           ],
         },
         {
@@ -895,10 +898,10 @@
           type: "single",
           required: false,
           options: [
-            { emoji: "🏫", text: "Student" },
-            { emoji: "💼", text: "Working professional" },
-            { emoji: "🏡", text: "Parent or caregiver" },
-            { emoji: "🌍", text: "Prefer not to say" },
+            {  text: "Student" },
+            {  text: "Working professional" },
+            {  text: "Parent or caregiver" },
+            {  text: "Prefer not to say" },
           ],
         },
         {
@@ -909,9 +912,9 @@
           type: "single",
           required: true,
           options: [
-            { emoji: "🚨", text: "I need help as soon as possible" },
-            { emoji: "📆", text: "Within the next few weeks" },
-            { emoji: "🔍", text: "I'm just exploring options" },
+            {  text: "I need help as soon as possible" },
+            {  text: "Within the next few weeks" },
+            {  text: "I'm just exploring options" },
           ],
         },
       ];
@@ -927,13 +930,13 @@
           const div = document.createElement("div");
           div.className = "q-item" + (q.id === activeId ? " active" : "");
           div.innerHTML = `
-      <div class="q-item-num">${i + 1}</div>
-      <div class="q-item-body">
-        <div class="q-item-title">${q.title || "Untitled question"}</div>
-        <div class="q-item-meta">${q.options.length} options · ${q.type === "multi" ? "Multi-select" : "Single"}</div>
-      </div>
-      <div class="q-item-drag" title="Drag to reorder">⠿</div>
-    `;
+            <div class="q-item-num">${i + 1}</div>
+            <div class="q-item-body">
+                <div class="q-item-title">${q.title || "Untitled question"}</div>
+                <div class="q-item-meta">${q.options.length} options · ${q.type === "multi" ? "Multi-select" : "Single"}</div>
+            </div>
+            <div class="q-item-drag" title="Drag to reorder">⠿</div>
+            `;
           div.onclick = () => {
             activeId = q.id;
             render();
@@ -948,99 +951,60 @@
         if (!q) return;
 
         document.getElementById("editor-content").innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
-      <div>
-        <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;">Edit Question</div>
-        <div style="font-size:12px;color:var(--text3);margin-top:3px;">Question ${questions.indexOf(q) + 1} of ${questions.length}</div>
-      </div>
-      <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})">🗑 Delete</button>
-    </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+            <div>
+                <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;">Edit Question</div>
+                <div style="font-size:12px;color:var(--text3);margin-top:3px;">Question ${questions.indexOf(q) + 1} of ${questions.length}</div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})" style="color: black;">🗑 Delete</button>
+            </div>
 
-    <div class="editor-section">
-      <div class="field-label">Section Label</div>
-      <input class="field-input" placeholder="e.g. Getting started" value="${q.label}" oninput="updateField(${q.id},'label',this.value)" />
-    </div>
+            <div class="editor-section">
+            <div class="field-label">Section Label</div>
+            <input class="field-input" placeholder="e.g. Getting started" value="${q.label}" oninput="updateField(${q.id},'label',this.value)" />
+            </div>
 
-    <div class="editor-section">
-      <div class="field-label">Question Title</div>
-      <textarea class="field-input" rows="2" placeholder="Type your question..." oninput="updateField(${q.id},'title',this.value)">${q.title}</textarea>
-    </div>
+            <div class="editor-section">
+            <div class="field-label">Question Title</div>
+            <textarea class="field-input" rows="2" placeholder="Type your question..." oninput="updateField(${q.id},'title',this.value)">${q.title}</textarea>
+            </div>
 
-    <div class="editor-section">
-      <div class="field-label">Helper Text <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></div>
-      <input class="field-input" placeholder="Short description shown below the title..." value="${q.sub}" oninput="updateField(${q.id},'sub',this.value)" />
-    </div>
+            <div class="editor-section">
+            <div class="field-label">Helper Text <span style="color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></div>
+            <input class="field-input" placeholder="Short description shown below the title..." value="${q.sub}" oninput="updateField(${q.id},'sub',this.value)" />
+            </div>
 
-    <div class="editor-section">
-      <div class="field-label">Answer Type</div>
-      <div class="type-grid">
-        <div class="type-card ${q.type === "single" ? "selected" : ""}" onclick="setType(${q.id},'single')">
-          <div class="type-card-icon">☑️</div>
-          <div class="type-card-label">Single select</div>
-        </div>
-        <div class="type-card ${q.type === "multi" ? "selected" : ""}" onclick="setType(${q.id},'multi')">
-          <div class="type-card-icon">☑️✅</div>
-          <div class="type-card-label">Multi-select</div>
-        </div>
-        <div class="type-card ${q.type === "text" ? "selected" : ""}" onclick="setType(${q.id},'text')">
-          <div class="type-card-icon">✏️</div>
-          <div class="type-card-label">Free text</div>
-        </div>
-      </div>
-    </div>
+            <div class="editor-section">
+            <div class="field-label">Answer Type</div>
+            <div class="type-grid">
+                <div class="type-card ${q.type === "single" ? "selected" : ""}" onclick="setType(${q.id},'single')">
+                <div class="type-card-icon">☑️</div>
+                <div class="type-card-label">Single select</div>
+                </div>
+                <div class="type-card ${q.type === "multi" ? "selected" : ""}" onclick="setType(${q.id},'multi')">
+                <div class="type-card-icon">☑️✅</div>
+                <div class="type-card-label">Multi-select</div>
+                </div>
+            </div>
+            </div>
 
-    <div class="editor-section" id="options-section" ${q.type === "text" ? 'style="display:none"' : ""}>
-      <div class="field-label">Answer Options</div>
-      <div class="options-list" id="options-list">
-        ${q.options.map((opt, i) => renderOptionRow(q.id, opt, i)).join("")}
-      </div>
-      <button class="add-option-btn" onclick="addOption(${q.id})">＋ Add option</button>
-    </div>
-
-    <div class="editor-section">
-      <div class="field-label">Settings</div>
-      <div class="toggle-row">
-        <div>
-          <div class="toggle-label">Required</div>
-          <div class="toggle-sub">User must answer to continue</div>
-        </div>
-        <div class="toggle ${q.required ? "on" : ""}" onclick="toggleRequired(${q.id})"></div>
-      </div>
-      <div class="toggle-row">
-        <div>
-          <div class="toggle-label">Show progress bar</div>
-          <div class="toggle-sub">Display step counter on this slide</div>
-        </div>
-        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
-      </div>
-    </div>
-
-    <div class="editor-section">
-      <div class="field-label">Order</div>
-      <div class="field-row">
-        <div class="field-group">
-          <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="moveQuestion(${q.id},-1)">↑ Move up</button>
-        </div>
-        <div class="field-group">
-          <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="moveQuestion(${q.id},1)">↓ Move down</button>
-        </div>
-        <div class="field-group">
-          <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="duplicateQuestion(${q.id})">⧉ Duplicate</button>
-        </div>
-      </div>
-    </div>
-  `;
+            <div class="editor-section" id="options-section" ${q.type === "text" ? 'style="display:none"' : ""}>
+            <div class="field-label">Answer Options</div>
+            <div class="options-list" id="options-list">
+                ${q.options.map((opt, i) => renderOptionRow(q.id, opt, i)).join("")}
+            </div>
+            <button class="add-option-btn" onclick="addOption(${q.id})">＋ Add option</button>
+            </div>
+        `;
       }
 
       function renderOptionRow(qId, opt, i) {
         return `
-    <div class="option-row" id="opt-row-${qId}-${i}">
-      <span class="option-drag">⠿</span>
-      <div class="option-emoji-btn" onclick="openEmojiPicker(event,${qId},${i})" title="Pick emoji">${opt.emoji}</div>
-      <input class="option-input" value="${opt.text}" placeholder="Option text..." oninput="updateOption(${qId},${i},this.value)" />
-      <button class="option-delete" onclick="removeOption(${qId},${i})">✕</button>
-    </div>
-  `;
+            <div class="option-row" id="opt-row-${qId}-${i}">
+            <input class="option-input" value="${opt.text}" placeholder="Option text..." oninput="updateOption(${qId},${i},this.value)" />
+            <button class="option-delete" onclick="removeOption(${qId},${i})">✕</button>
+            </div>
+        `;
       }
 
       // ── Render preview ────────────────────────────────────────
@@ -1057,22 +1021,22 @@
           optionsHtml = `<textarea style="width:100%;background:#f5f3ee;border:1.5px solid #e0ddd8;border-radius:10px;padding:12px;font-family:'DM Sans',sans-serif;font-size:13px;color:#1a2e25;outline:none;resize:none;height:80px" placeholder="Type your answer..."></textarea>`;
         } else if (isMulti) {
           optionsHtml = `<div class="preview-multi-grid">
-      ${q.options.map((o) => `<div class="preview-multi-item"><div class="preview-multi-icon">${o.emoji}</div>${o.text}</div>`).join("")}
-    </div>`;
-        } else {
-          optionsHtml = `<div class="preview-options">
-      ${q.options.map((o) => `<div class="preview-option"><div class="preview-option-icon">${o.emoji}</div>${o.text}</div>`).join("")}
-    </div>`;
+            ${q.options.map((o) => `<div class="preview-multi-item">${o.text}</div>`).join("")}
+            </div>`;
+                } else {
+                optionsHtml = `<div class="preview-options">
+            ${q.options.map((o) => `<div class="preview-option">${o.text}</div>`).join("")}
+            </div>`;
         }
 
         wrap.innerHTML = `
-    <div class="preview-card">
-      <div class="preview-tag">${q.label || "Question"}</div>
-      <div class="preview-title">${q.title || "Your question goes here"}</div>
-      ${q.sub ? `<div class="preview-sub">${q.sub}</div>` : '<div style="margin-bottom:14px"></div>'}
-      ${optionsHtml}
-    </div>
-  `;
+            <div class="preview-card">
+            <div class="preview-tag">${q.label || "Question"}</div>
+            <div class="preview-title">${q.title || "Your question goes here"}</div>
+            ${q.sub ? `<div class="preview-sub">${q.sub}</div>` : '<div style="margin-bottom:14px"></div>'}
+            ${optionsHtml}
+            </div>
+        `;
       }
 
       // ── Mutations ─────────────────────────────────────────────

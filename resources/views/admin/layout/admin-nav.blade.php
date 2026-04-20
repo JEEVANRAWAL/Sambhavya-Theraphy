@@ -91,6 +91,13 @@
 
                 </ul>
             </div>
+
+        </li>
+        <li class="nav-item @if (str_contains(url()->current(), route('questionary.index'))) active @endif">
+            <a class="nav-link" href="{{ route('questionary.index') }}" style="display:flex; justify-content:space-between;">
+                <span class="menu-title">Questionary</span>
+                <i class="mdi mdi-book"></i>
+            </a>
         </li>
     </ul>
 </nav>

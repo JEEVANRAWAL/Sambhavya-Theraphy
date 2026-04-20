@@ -11,6 +11,7 @@ use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\QuestionaryController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResourceCategoryController;
 use App\Http\Controllers\ResourceController;
@@ -132,6 +133,10 @@ Route::get('resources/show/{resource}', [ResourceController::class, 'show'])->na
 Route::get('resources/edit/{resource}', [ResourceController::class,'edit'])->name('resource.edit');
 Route::post('resources/update/{resource}', [ResourceController::class,'update'])->name('resource.update');
 Route::get('resources/delete/{resource}', [ResourceController::class,'destroy'])->name('resource.delete');
+
+// questionary routes
+Route::get('questionaries', [QuestionaryController::class, 'index'])->name('questionary.index');
+Route::post('questionaries/update', [QuestionaryController::class, 'update'])->name('questionary.update');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
