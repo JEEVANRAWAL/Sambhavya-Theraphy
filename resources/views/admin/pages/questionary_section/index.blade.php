@@ -724,9 +724,6 @@
           <div class="topbar-sub">Onboarding questionnaire · 8 questions</div>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-ghost" onclick="previewFunnel()">
-            👁 Preview
-          </button>
           <button
             class="btn btn-ghost btn-sm"
             id="discard-btn"
@@ -780,20 +777,6 @@
     <div class="toast" id="toast">
       <div class="toast-dot"></div>
       <span id="toast-msg">Saved!</span>
-    </div>
-
-    <!-- Emoji picker (shared) -->
-    <div class="emoji-picker" id="emoji-picker">
-      <span>😔</span><span>😰</span><span>💔</span><span>🌀</span
-      ><span>💬</span> <span>✅</span><span>🔄</span><span>🆕</span
-      ><span>🤷</span><span>🧠</span> <span>😴</span><span>😡</span
-      ><span>💞</span><span>🎯</span><span>🌿</span> <span>👨‍👩‍👧</span
-      ><span>🌐</span><span>📞</span><span>📹</span><span>🔀</span>
-      <span>🌅</span><span>☀️</span><span>🌤️</span><span>🌆</span
-      ><span>🌙</span> <span>📅</span><span>🏫</span><span>💼</span
-      ><span>🏡</span><span>🚨</span> <span>📆</span><span>🔍</span
-      ><span>🚻</span><span>👩</span><span>👨</span> <span>⚧</span
-      ><span>🎉</span><span>❤️</span><span>⭐</span><span>🔥</span>
     </div>
 @endsection
 @push('js')
@@ -956,7 +939,7 @@
                 <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;">Edit Question</div>
                 <div style="font-size:12px;color:var(--text3);margin-top:3px;">Question ${questions.indexOf(q) + 1} of ${questions.length}</div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})" style="color: black;">🗑 Delete</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteQuestion(${q.id})" style="color: black;"><i class="mdi mdi-delete-outline"></i> Delete</button>
             </div>
 
             <div class="editor-section">
@@ -978,11 +961,11 @@
             <div class="field-label">Answer Type</div>
             <div class="type-grid">
                 <div class="type-card ${q.type === "single" ? "selected" : ""}" onclick="setType(${q.id},'single')">
-                <div class="type-card-icon">☑️</div>
+                <i class="mdi mdi-check"></i>
                 <div class="type-card-label">Single select</div>
                 </div>
                 <div class="type-card ${q.type === "multi" ? "selected" : ""}" onclick="setType(${q.id},'multi')">
-                <div class="type-card-icon">☑️✅</div>
+                <i class="mdi mdi-check-all"></i>
                 <div class="type-card-label">Multi-select</div>
                 </div>
             </div>
@@ -1156,53 +1139,12 @@
         render();
       }
 
-      // ── Emoji picker ──────────────────────────────────────────
-      function openEmojiPicker(e, qId, optIdx) {
-        e.stopPropagation();
-        emojiTarget = { qId, optIdx };
-        const picker = document.getElementById("emoji-picker");
-        picker.classList.add("open");
-        const rect = e.target.getBoundingClientRect();
-        picker.style.position = "fixed";
-        picker.style.top = rect.bottom + 6 + "px";
-        picker.style.left = rect.left + "px";
-      }
-
-      document
-        .getElementById("emoji-picker")
-        .querySelectorAll("span")
-        .forEach((s) => {
-          s.addEventListener("click", () => {
-            if (!emojiTarget) return;
-            const q = questions.find((x) => x.id === emojiTarget.qId);
-            if (q && q.options[emojiTarget.optIdx]) {
-              q.options[emojiTarget.optIdx].emoji = s.textContent;
-              const btn = document.querySelector(
-                `#opt-row-${emojiTarget.qId}-${emojiTarget.optIdx} .option-emoji-btn`,
-              );
-              if (btn) btn.textContent = s.textContent;
-              renderPreview();
-            }
-            document.getElementById("emoji-picker").classList.remove("open");
-            emojiTarget = null;
-          });
-        });
-
-      document.addEventListener("click", () => {
-        document.getElementById("emoji-picker").classList.remove("open");
-      });
-
       // ── Toast ─────────────────────────────────────────────────
       function showToast(msg) {
         const t = document.getElementById("toast");
         document.getElementById("toast-msg").textContent = msg;
         t.classList.add("show");
         setTimeout(() => t.classList.remove("show"), 2500);
-      }
-
-      function previewFunnel() {
-        window.open("betterhelp-funnel.html", "_blank");
-        showToast("Opening preview…");
       }
 
       // ── Master render ─────────────────────────────────────────
