@@ -721,19 +721,19 @@
       <div class="topbar">
         <div>
           <div class="topbar-title">Funnel Builder</div>
-          <div class="topbar-sub">Onboarding questionnaire · 8 questions</div>
+          <div class="topbar-sub">Onboarding questionnaire · {{ $questionary ? count($questionary) : 0 }} questions</div>
         </div>
         <div class="topbar-actions">
           <button
             class="btn btn-ghost btn-sm"
             id="discard-btn"
-            onclick="showToast('Changes discarded')"
+            onclick="discardChanges()"
           >
             Discard
           </button>
           <button
             class="btn btn-primary"
-            onclick="showToast('Funnel saved successfully ✓')"
+            onclick="saveToDatabase()"
           >
             Save Changes
           </button>
@@ -745,7 +745,7 @@
         <div class="q-list-panel">
           <div class="panel-head">
             <span class="panel-head-title">Questions</span>
-            <span class="tag tag-green">8 active</span>
+            <span class="tag tag-green">{{ $questionary ? count($questionary) : 0 }} active</span>
           </div>
           <div class="q-list" id="q-list"></div>
           <button class="q-add-btn" onclick="addQuestion()">
@@ -781,128 +781,129 @@
 @endsection
 @push('js')
     <script>
-        let questions = [
-        {
-          id: 1,
-          label: "Getting started",
-          title: "Why are you looking for help today?",
-          sub: "Select the option that best describes your situation.",
-          type: "single",
-          required: true,
-          options: [
-            {  text: "I'm struggling with depression or low mood" },
-            {  text: "I'm dealing with anxiety or stress" },
-            {  text: "I'm having relationship difficulties" },
-            {  text: "I want to improve my overall wellbeing" },
-            {  text: "Something else" },
-          ],
-        },
-        {
-          id: 2,
-          label: "Your background",
-          title: "Have you been in therapy before?",
-          sub: "This helps us set the right expectations for your sessions.",
-          type: "single",
-          required: true,
-          options: [
-            {  text: "Yes, and it was helpful" },
-            {  text: "Yes, but I want a different experience" },
-            {  text: "No, this is my first time" },
-            {  text: "I'm not sure what I'm looking for" },
-          ],
-        },
-        {
-          id: 3,
-          label: "Your preferences",
-          title: "What type of therapist do you prefer?",
-          sub: "You can always change this later.",
-          type: "single",
-          required: false,
-          options: [
-            {  text: "No preference" },
-            {  text: "I prefer a female therapist" },
-            {  text: "I prefer a male therapist" },
-            {  text: "I prefer a non-binary therapist" },
-          ],
-        },
-        {
-          id: 4,
-          label: "Areas of focus",
-          title: "What topics would you like to explore?",
-          sub: "Select all that apply.",
-          type: "multi",
-          required: true,
-          options: [
-            {  text: "Anxiety" },
-            {  text: "Sleep issues" },
-            {  text: "Anger management" },
-            {  text: "Relationships" },
-            {  text: "Self-esteem" },
-            {  text: "Trauma" },
-            {  text: "Family issues" },
-            {  text: "Other" },
-          ],
-        },
-        {
-          id: 5,
-          label: "Your schedule",
-          title: "How would you prefer to meet with your therapist?",
-          sub: "All options are available on any device.",
-          type: "single",
-          required: true,
-          options: [
-            {  text: "Text & messaging anytime" },
-            {  text: "Live phone sessions" },
-            {  text: "Live video sessions" },
-            {  text: "A mix of all of the above" },
-          ],
-        },
-        {
-          id: 6,
-          label: "Availability",
-          title: "When are you usually available for sessions?",
-          sub: "Choose your preferred time windows.",
-          type: "multi",
-          required: false,
-          options: [
-            {  text: "Early morning" },
-            {  text: "Morning" },
-            {  text: "Afternoon" },
-            {  text: "Evening" },
-            {  text: "Late night" },
-            {  text: "Weekends only" },
-          ],
-        },
-        {
-          id: 7,
-          label: "About you",
-          title: "How would you describe yourself?",
-          sub: "This helps us match you with someone who understands your life experience.",
-          type: "single",
-          required: false,
-          options: [
-            {  text: "Student" },
-            {  text: "Working professional" },
-            {  text: "Parent or caregiver" },
-            {  text: "Prefer not to say" },
-          ],
-        },
-        {
-          id: 8,
-          label: "Final step",
-          title: "How urgent is getting support for you right now?",
-          sub: "We'll prioritize your match accordingly.",
-          type: "single",
-          required: true,
-          options: [
-            {  text: "I need help as soon as possible" },
-            {  text: "Within the next few weeks" },
-            {  text: "I'm just exploring options" },
-          ],
-        },
-      ];
+        let questions = @json($questionary ?? []);
+    //     [
+    //     {
+    //       id: 1,
+    //       label: "Getting started",
+    //       title: "Why are you looking for help today?",
+    //       sub: "Select the option that best describes your situation.",
+    //       type: "single",
+    //       required: true,
+    //       options: [
+    //         {  text: "I'm struggling with depression or low mood" },
+    //         {  text: "I'm dealing with anxiety or stress" },
+    //         {  text: "I'm having relationship difficulties" },
+    //         {  text: "I want to improve my overall wellbeing" },
+    //         {  text: "Something else" },
+    //       ],
+    //     },
+    //     {
+    //       id: 2,
+    //       label: "Your background",
+    //       title: "Have you been in therapy before?",
+    //       sub: "This helps us set the right expectations for your sessions.",
+    //       type: "single",
+    //       required: true,
+    //       options: [
+    //         {  text: "Yes, and it was helpful" },
+    //         {  text: "Yes, but I want a different experience" },
+    //         {  text: "No, this is my first time" },
+    //         {  text: "I'm not sure what I'm looking for" },
+    //       ],
+    //     },
+    //     {
+    //       id: 3,
+    //       label: "Your preferences",
+    //       title: "What type of therapist do you prefer?",
+    //       sub: "You can always change this later.",
+    //       type: "single",
+    //       required: false,
+    //       options: [
+    //         {  text: "No preference" },
+    //         {  text: "I prefer a female therapist" },
+    //         {  text: "I prefer a male therapist" },
+    //         {  text: "I prefer a non-binary therapist" },
+    //       ],
+    //     },
+    //     {
+    //       id: 4,
+    //       label: "Areas of focus",
+    //       title: "What topics would you like to explore?",
+    //       sub: "Select all that apply.",
+    //       type: "multi",
+    //       required: true,
+    //       options: [
+    //         {  text: "Anxiety" },
+    //         {  text: "Sleep issues" },
+    //         {  text: "Anger management" },
+    //         {  text: "Relationships" },
+    //         {  text: "Self-esteem" },
+    //         {  text: "Trauma" },
+    //         {  text: "Family issues" },
+    //         {  text: "Other" },
+    //       ],
+    //     },
+    //     {
+    //       id: 5,
+    //       label: "Your schedule",
+    //       title: "How would you prefer to meet with your therapist?",
+    //       sub: "All options are available on any device.",
+    //       type: "single",
+    //       required: true,
+    //       options: [
+    //         {  text: "Text & messaging anytime" },
+    //         {  text: "Live phone sessions" },
+    //         {  text: "Live video sessions" },
+    //         {  text: "A mix of all of the above" },
+    //       ],
+    //     },
+    //     {
+    //       id: 6,
+    //       label: "Availability",
+    //       title: "When are you usually available for sessions?",
+    //       sub: "Choose your preferred time windows.",
+    //       type: "multi",
+    //       required: false,
+    //       options: [
+    //         {  text: "Early morning" },
+    //         {  text: "Morning" },
+    //         {  text: "Afternoon" },
+    //         {  text: "Evening" },
+    //         {  text: "Late night" },
+    //         {  text: "Weekends only" },
+    //       ],
+    //     },
+    //     {
+    //       id: 7,
+    //       label: "About you",
+    //       title: "How would you describe yourself?",
+    //       sub: "This helps us match you with someone who understands your life experience.",
+    //       type: "single",
+    //       required: false,
+    //       options: [
+    //         {  text: "Student" },
+    //         {  text: "Working professional" },
+    //         {  text: "Parent or caregiver" },
+    //         {  text: "Prefer not to say" },
+    //       ],
+    //     },
+    //     {
+    //       id: 8,
+    //       label: "Final step",
+    //       title: "How urgent is getting support for you right now?",
+    //       sub: "We'll prioritize your match accordingly.",
+    //       type: "single",
+    //       required: true,
+    //       options: [
+    //         {  text: "I need help as soon as possible" },
+    //         {  text: "Within the next few weeks" },
+    //         {  text: "I'm just exploring options" },
+    //       ],
+    //     },
+    //   ];
 
-      let activeId = 1;
+      let activeId = {{ $questionary[0]->id ?? 0 }};
       let emojiTarget = null; // {qId, optIdx}
 
       // ── Render sidebar list ───────────────────────────────────
@@ -1048,14 +1049,6 @@
         }
       }
 
-      function toggleRequired(id) {
-        const q = questions.find((x) => x.id === id);
-        if (q) {
-          q.required = !q.required;
-          const tog = document.querySelector(".toggle-row:first-child .toggle");
-          if (tog) tog.classList.toggle("on", q.required);
-        }
-      }
 
       function addOption(id) {
         const q = questions.find((x) => x.id === id);
@@ -1115,28 +1108,32 @@
         showToast("Question deleted");
       }
 
-      function duplicateQuestion(id) {
-        const q = questions.find((x) => x.id === id);
-        if (!q) return;
-        const newId = Math.max(...questions.map((x) => x.id)) + 1;
-        const idx = questions.indexOf(q);
-        const copy = JSON.parse(JSON.stringify(q));
-        copy.id = newId;
-        copy.title = copy.title + " (copy)";
-        questions.splice(idx + 1, 0, copy);
-        activeId = newId;
-        render();
-        showToast("Question duplicated");
+      function saveToDatabase(){
+        console.log("Saving to database...", questions);
+        $.ajax({
+          url: '{{ route("questionary.update") }}',
+          method: 'POST',
+          data: {
+            questions: JSON.stringify(questions),
+            _token: '{{ csrf_token() }}'
+          },
+          success: function(response) {
+            console.log(response);
+            showToast(response.message);
+            window.location.reload();
+          },
+          error: function(xhr) {
+                console.log("ERROR:", xhr.responseText);
+                console.log(xhr.responseJSON);
+                showToast(xhr.responseJSON.message);
+          }
+        });
       }
 
-      function moveQuestion(id, dir) {
-        const idx = questions.findIndex((q) => q.id === id);
-        const newIdx = idx + dir;
-        if (newIdx < 0 || newIdx >= questions.length) return;
-        const tmp = questions[idx];
-        questions[idx] = questions[newIdx];
-        questions[newIdx] = tmp;
-        render();
+      function discardChanges() {
+        if (confirm("Are you sure you want to discard all changes?")) {
+          window.location.reload();
+        }
       }
 
       // ── Toast ─────────────────────────────────────────────────
