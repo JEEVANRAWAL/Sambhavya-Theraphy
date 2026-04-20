@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('questionaries', function (Blueprint $table) {
             $table->id();
+            $table->string('label');
+            $table->string('title');
+            $table->string('sub')->nullable();
+            $table->string('type')->default('single');
+            $table->boolean('required')->default(true);
+            $table->json('options')->nullable();
             $table->timestamps();
         });
     }
