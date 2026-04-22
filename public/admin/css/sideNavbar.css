@@ -28,3 +28,24 @@ nav .nav-item .sub-menu .nav-item:hover {
     background-color: #d9d9da !important;
     border-radius: 5px;
 }
+
+/* Sidebar wrapper */
+.sidebar {
+    height: 80vh;
+    overflow: hidden;
+}
+
+/* The nav ul inside */
+.sidebar .nav {
+    height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Hide scrollbar visually but keep it functional */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.sidebar .nav::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}

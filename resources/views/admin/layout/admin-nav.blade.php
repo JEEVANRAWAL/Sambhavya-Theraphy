@@ -1,5 +1,5 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
-    <ul class="nav" style="position: fixed; width: 260px; height: 100vh;">
+    <ul class="nav">
 
         <li class="nav-item">
             <a class="nav-link" data-bs-toggle="collapse" href="#cmsMenu" role="button" aria-expanded="false" aria-controls="cmsMenu" style="display:flex; justify-content:space-between;">
@@ -7,9 +7,9 @@
                 <i class="mdi mdi-chevron-down menu-icon"></i>
             </a>
 
-            <div class="collapse show" id="cmsMenu">
+            <div class="collapse" id="cmsMenu">
 
-                <ul class="nav flex-column sub-menu">
+                <ul class="nav flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
 
                     <li class="nav-item @if (str_contains(url()->current(), route('hero_section.index'))) active @endif">
                         <a class="nav-link" href="{{ route('hero_section.index') }}">Hero Section</a>
