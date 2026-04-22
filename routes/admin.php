@@ -19,6 +19,7 @@ use App\Http\Controllers\ResourceCategoryController;
 use App\Http\Controllers\ResourceController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
@@ -153,6 +154,15 @@ Route::get('departments/show/{department}', [DepartmentController::class, 'show'
 Route::get('departments/edit/{department}', [DepartmentController::class, 'edit'])->name('department.edit');
 Route::post('departments/update/{department}', [DepartmentController::class, 'update'])->name('department.update');
 Route::get('departments/delete/{department}', [DepartmentController::class, 'destroy'])->name('department.delete');
+
+// team routes
+Route::get('teams', [TeamController::class, 'index'])->name('team.index');
+Route::get('teams/create', [TeamController::class, 'create'])->name('team.create');
+Route::post('teams/store', [TeamController::class, 'store'])->name('team.store');
+Route::get('teams/show/{team}', [TeamController::class, 'show'])->name('team.show');
+Route::get('teams/edit/{team}', [TeamController::class,'edit'])->name('team.edit');
+Route::post('teams/update/{team}', [TeamController::class,'update'])->name('team.update');
+Route::get('teams/delete/{team}', [TeamController::class,'destroy'])->name('team.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
