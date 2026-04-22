@@ -5,6 +5,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
@@ -137,6 +138,11 @@ Route::get('resources/delete/{resource}', [ResourceController::class,'destroy'])
 // questionary routes
 Route::get('questionaries', [QuestionaryController::class, 'index'])->name('questionary.index');
 Route::post('questionaries/update', [QuestionaryController::class, 'update'])->name('questionary.update');
+
+// booking routes
+Route::get('bookings', [BookingController::class, 'index'])->name('booking.index');
+Route::get('bookings/show/{booking}', [BookingController::class, 'show'])->name('booking.show');
+Route::get('bookings/delete/{booking}', [BookingController::class, 'destroy'])->name('booking.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
