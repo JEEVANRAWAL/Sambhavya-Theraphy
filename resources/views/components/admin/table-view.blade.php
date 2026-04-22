@@ -32,6 +32,24 @@
                                             {{ $values->parent()->first()->title }}
                                         @endisset
                                     </td>
+                                @elseif(is_array(json_decode($value, true)))
+                                    <td>
+                                        @foreach (json_decode($value, true) as $key => $item)
+                                            <span class="badge bg-secondary text-light mb-1">{{ $key + 1 }}</span>
+                                            <span class="badge bg-secondary text-light mb-1">{{ $item['question'] }}</span>
+
+                                            @if(!is_array($item['answer']))
+
+                                                <span class="badge bg-secondary text-light mb-1">{{ $item['answer'] }}</span>
+                                            @else
+                                                @foreach ($item['answer'] as $answer)
+                                                    <span class="badge bg-secondary text-light mb-1">{{ $answer }}</span>
+                                                @endforeach
+                                            @endif
+                                            <br>
+                                        @endforeach
+                                        
+                                    </td>
                                 @else
                                     <td class="text-wrap">
                                         {!! $value !!}
