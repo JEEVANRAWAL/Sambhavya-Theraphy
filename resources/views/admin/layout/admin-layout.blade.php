@@ -124,6 +124,8 @@
     <script src="{{ asset('admin/js/settings.js') }}"></script>
     <script src="{{ asset('admin/js/todolist.js') }}"></script>
     <script src="{{ asset('admin/js/jquery.cookie.js') }}"></script>
+    <script src="{{ asset('admin/js/sideNavBarStateManagement.js') }}"></script>
+
     
     <script src="{{ asset('js/admin/ckeditor/ckeditor.js') }}"></script>
     <script>
