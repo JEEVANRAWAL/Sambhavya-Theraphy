@@ -12,7 +12,7 @@
     <!-- Layout styles -->
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
     <!-- End layout styles -->
-    <link rel="shortcut icon" href="{{ asset('images/user.png') }}" />
+    <link rel="shortcut icon" href="{{ asset('img/user.png') }}" />
 </head>
 
 <body>
@@ -23,7 +23,7 @@
                     <div class="col-lg-4 mx-auto">
                         <div class="auth-form-light text-left p-5">
                             <div class="brand-logo text-center">
-                                <img src="{{ asset('images/user.png') }}">
+                                <img src="{{ asset('img/user.png') }}">
                             </div>
                             <h4 style="text-align: center;">Admin Panel </h4>
                             <form class="pt-3" method="POST" action="{{ route('admin.auth') }}">
