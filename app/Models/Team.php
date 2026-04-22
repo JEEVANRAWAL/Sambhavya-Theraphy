@@ -6,5 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class Team extends Model
 {
-    //
+    protected $fillable = [
+        'department_id',
+        'name',
+        'image',
+        'email',
+        'phone',
+        'position',
+        'expertise'
+    ];
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
+    }
 }
