@@ -83,6 +83,12 @@
             </div>
 
         </li>
+        <li class="nav-item @if (str_contains(url()->current(), route('dashboard'))) active @endif">
+            <a class="nav-link" href="{{ route('dashboard') }}" style="display:flex; justify-content:space-between;">
+                <span class="menu-title">Dashboard</span>
+                <i class="mdi mdi-home"></i>
+            </a>
+        </li>
         <li class="nav-item @if (str_contains(url()->current(), route('questionary.index'))) active @endif">
             <a class="nav-link" href="{{ route('questionary.index') }}" style="display:flex; justify-content:space-between;">
                 <span class="menu-title">Questionary</span>

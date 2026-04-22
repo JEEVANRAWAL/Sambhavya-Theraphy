@@ -3,10 +3,12 @@
 //test routes
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
@@ -26,9 +28,13 @@ use Illuminate\Support\Facades\Route;
 
 
 // new routes
-Route::post('logout', [UserController::class, 'logout'])->name('logout');
-Route::get('change-password', [UserController::class, 'showChangePasswordForm'])->name('change.password');
-Route::post('update-password', [UserController::class, 'changePassword'])->name('update.password');
+Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+
+Route::get('change-password', [AuthController::class, 'showChangePasswordForm'])->name('change.password');
+Route::post('update-password', [AuthController::class, 'changePassword'])->name('update.password');
+
+Route::get('dashboard', [DashboardController::class,'index'])->name('dashboard');
 
 // hero section
 Route::get('hero-section', [HeroSectionController::class, 'index'])->name('hero_section.index');

@@ -1,6 +1,10 @@
 @extends('admin.layout.admin-layout')
 @section('body')
     <x-admin.page-header title="How We Work Steps" />
+    <div class="alert d-flex align-items-center gap-2 mb-3" style="background-color:#eef2ff; border-left: 4px solid #6366f1; color:#3730a3;">
+        <i class="mdi mdi-drag fs-5"></i>
+        <span>You can <strong>drag and drop</strong> rows to rearrange the how we work steps order.</span>
+    </div>
     @component('components.admin.data-table', [
         'values' => $howWeWorkSteps,
         'add_route' => 'how_we_work_step.add',
