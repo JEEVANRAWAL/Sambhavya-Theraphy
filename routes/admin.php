@@ -7,6 +7,7 @@ use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
@@ -143,6 +144,15 @@ Route::post('questionaries/update', [QuestionaryController::class, 'update'])->n
 Route::get('bookings', [BookingController::class, 'index'])->name('booking.index');
 Route::get('bookings/show/{booking}', [BookingController::class, 'show'])->name('booking.show');
 Route::get('bookings/delete/{booking}', [BookingController::class, 'destroy'])->name('booking.delete');
+
+// department routes
+Route::get('departments', [DepartmentController::class, 'index'])->name('department.index');
+Route::get('departments/create', [DepartmentController::class, 'create'])->name('department.create');
+Route::post('departments/store', [DepartmentController::class, 'store'])->name('department.store');
+Route::get('departments/show/{department}', [DepartmentController::class, 'show'])->name('department.show');
+Route::get('departments/edit/{department}', [DepartmentController::class, 'edit'])->name('department.edit');
+Route::post('departments/update/{department}', [DepartmentController::class, 'update'])->name('department.update');
+Route::get('departments/delete/{department}', [DepartmentController::class, 'destroy'])->name('department.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

@@ -71,6 +71,10 @@
                         <a class="nav-link" href="{{ route('resource.index') }}">Resources</a>
                     </li>
 
+                    <li class="nav-item @if (str_contains(url()->current(), route('department.index'))) active @endif">
+                        <a class="nav-link" href="{{ route('department.index') }}">Departments</a>
+                    </li>
+
                 </ul>
             </div>
 
