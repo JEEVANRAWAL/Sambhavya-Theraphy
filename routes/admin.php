@@ -166,8 +166,3 @@ Route::get('teams/delete/{team}', [TeamController::class,'destroy'])->name('team
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
-
-
-Route::get('test', function () {
-  return view('admin.pages.hero_section.index');
-})->name('test.index');
