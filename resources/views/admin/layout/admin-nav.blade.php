@@ -7,25 +7,7 @@
                 <i class="mdi mdi-chevron-down menu-icon"></i>
             </a>
 
-            <div class="collapse 
-                @if (
-                    str_contains(url()->current(), route('hero_section.index')) ||
-                    str_contains(url()->current(), route('banner_section.index')) ||
-                    str_contains(url()->current(), route('about_section.index')) ||
-                    str_contains(url()->current(), route('why_choose_us_section.index')) ||
-                    str_contains(url()->current(), route('services_blog.index')) ||
-                    str_contains(url()->current(), route('how_we_work_step.index')) ||
-                    str_contains(url()->current(), route('testimonial.index')) ||
-                    str_contains(url()->current(), route('tag.index')) ||
-                    str_contains(url()->current(), route('blog.index')) ||
-                    str_contains(url()->current(), route('organization.index')) ||
-                    str_contains(url()->current(), route('contact.index')) ||
-                    str_contains(url()->current(), route('publication.index')) ||
-                    str_contains(url()->current(), route('report.index')) ||
-                    str_contains(url()->current(), route('resource-category.index')) ||
-                    str_contains(url()->current(), route('resource.index'))
-                ) show @endif
-            " id="cmsMenu">
+            <div class="collapse show" id="cmsMenu">
 
                 <ul class="nav flex-column sub-menu">
 
@@ -97,6 +79,12 @@
             <a class="nav-link" href="{{ route('questionary.index') }}" style="display:flex; justify-content:space-between;">
                 <span class="menu-title">Questionary</span>
                 <i class="mdi mdi-book"></i>
+            </a>
+        </li>
+        <li class="nav-item @if (str_contains(url()->current(), route('booking.index'))) active @endif">
+            <a class="nav-link" href="{{ route('booking.index') }}" style="display:flex; justify-content:space-between;">
+                <span class="menu-title">Bookings</span>
+                <i class="mdi mdi-calendar-check"></i>
             </a>
         </li>
     </ul>
