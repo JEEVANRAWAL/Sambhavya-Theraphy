@@ -246,7 +246,7 @@
                         data-widget_type="heading.default">
                         <div class="elementor-widget-container">
                           <p class="elementor-heading-title elementor-size-default">
-                            Or Call Us: {{ $organization[0]['phone'] }}
+                            Or Call Us: {{ $global_organization[0]['phone'] }}
                           </p>
                         </div>
                       </div>
@@ -871,19 +871,19 @@
                   <span class="elementor-icon-list-icon">
                     <i aria-hidden="true" class="icon-healingy-mail"></i>
                   </span>
-                  <span class="elementor-icon-list-text">example@gmail.com</span>
+                  <span class="elementor-icon-list-text">{{ $global_organization[0]['email'] }}</span>
                 </li>
                 <li class="elementor-icon-list-item">
                   <span class="elementor-icon-list-icon">
                     <i aria-hidden="true" class="icon-healingy-phone"></i>
                   </span>
-                  <span class="elementor-icon-list-text">9863 456 789</span>
+                  <span class="elementor-icon-list-text">{{ $global_organization[0]['phone'] }}</span>
                 </li>
                 <li class="elementor-icon-list-item">
                   <span class="elementor-icon-list-icon">
                     <i aria-hidden="true" class="icon-healingy-map"></i>
                   </span>
-                  <span class="elementor-icon-list-text">koteshwor, Kathmandu
+                  <span class="elementor-icon-list-text">{{ $global_organization[0]['address'] }}
                   </span>
                 </li>
               </ul>
@@ -953,40 +953,40 @@
                             aria-invalid="false" placeholder="Subject" value="" type="tel"
                             name="tel-694" /></span>
                         <!-- <div class="select-form">
-                                                                                                                                                                                                                                            <span
-                                                                                                                                                                                                                                              class="wpcf7-form-control-wrap"
-                                                                                                                                                                                                                                              data-name="select-532"
-                                                                                                                                                                                                                                              ><select
-                                                                                                                                                                                                                                                class="wpcf7-form-control wpcf7-select input-group"
-                                                                                                                                                                                                                                                aria-invalid="false"
-                                                                                                                                                                                                                                                name="select-532"
-                                                                                                                                                                                                                                              >
-                                                                                                                                                                                                                                                <option value="">
-                                                                                                                                                                                                                                                  Choose Services
-                                                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                                                <option value="Individual Counseling">
-                                                                                                                                                                                                                                                  Individual Counseling
-                                                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                                                <option value="Family Therapy">
-                                                                                                                                                                                                                                                  Family Therapy
-                                                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                                                <option value="Couples Therapy">
-                                                                                                                                                                                                                                                  Couples Therapy
-                                                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                                                <option value="Group Therapy">
-                                                                                                                                                                                                                                                  Group Therapy
-                                                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                                                <option
-                                                                                                                                                                                                                                                  value="Child &amp; Adolescent Therapy"
-                                                                                                                                                                                                                                                >
-                                                                                                                                                                                                                                                  Child &amp; Adolescent Therapy
-                                                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                                                <option value="Trauma Counseling">
-                                                                                                                                                                                                                                                  Trauma Counseling
-                                                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                                              </select></span
-                                                                                                                                                                                                                                            >
-                                                                                                                                                                                                                                          </div> -->
+                                                                                                                                                                                                                                                    <span
+                                                                                                                                                                                                                                                      class="wpcf7-form-control-wrap"
+                                                                                                                                                                                                                                                      data-name="select-532"
+                                                                                                                                                                                                                                                      ><select
+                                                                                                                                                                                                                                                        class="wpcf7-form-control wpcf7-select input-group"
+                                                                                                                                                                                                                                                        aria-invalid="false"
+                                                                                                                                                                                                                                                        name="select-532"
+                                                                                                                                                                                                                                                      >
+                                                                                                                                                                                                                                                        <option value="">
+                                                                                                                                                                                                                                                          Choose Services
+                                                                                                                                                                                                                                                        </option>
+                                                                                                                                                                                                                                                        <option value="Individual Counseling">
+                                                                                                                                                                                                                                                          Individual Counseling
+                                                                                                                                                                                                                                                        </option>
+                                                                                                                                                                                                                                                        <option value="Family Therapy">
+                                                                                                                                                                                                                                                          Family Therapy
+                                                                                                                                                                                                                                                        </option>
+                                                                                                                                                                                                                                                        <option value="Couples Therapy">
+                                                                                                                                                                                                                                                          Couples Therapy
+                                                                                                                                                                                                                                                        </option>
+                                                                                                                                                                                                                                                        <option value="Group Therapy">
+                                                                                                                                                                                                                                                          Group Therapy
+                                                                                                                                                                                                                                                        </option>
+                                                                                                                                                                                                                                                        <option
+                                                                                                                                                                                                                                                          value="Child &amp; Adolescent Therapy"
+                                                                                                                                                                                                                                                        >
+                                                                                                                                                                                                                                                          Child &amp; Adolescent Therapy
+                                                                                                                                                                                                                                                        </option>
+                                                                                                                                                                                                                                                        <option value="Trauma Counseling">
+                                                                                                                                                                                                                                                          Trauma Counseling
+                                                                                                                                                                                                                                                        </option>
+                                                                                                                                                                                                                                                      </select></span
+                                                                                                                                                                                                                                                    >
+                                                                                                                                                                                                                                                  </div> -->
                         <span class="wpcf7-form-control-wrap" data-name="textarea-872">
                           <textarea cols="40" rows="10" maxlength="2000" class="wpcf7-form-control wpcf7-textarea input-group"
                             aria-invalid="false" placeholder="Your mesage" name="textarea-872"></textarea>
