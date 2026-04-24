@@ -25,12 +25,12 @@ class HomePageController extends Controller
         $bannerSection = Banner_section::all();
         $aboutSection = About::all();
         $whyChooseUs = Why_choose_us::all();
-        $serviceBlog = Service::all();
-        $howWeWork = HowWeWork_step::all();
+        $serviceBlogs = Service::all();
+        $howWeWork = HowWeWork_step::all()->sortBy('order');
         $testimonials = Testimonial::all();
         $blogs = Blog::all();
 
         
-        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlog', 'howWeWork', 'testimonials', 'blogs'));
+        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs'));
     }
 }
