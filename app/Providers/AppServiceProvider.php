@@ -27,10 +27,10 @@ class AppServiceProvider extends ServiceProvider
     {
         View::composer('*', function ($view){
             $view->with([
-                'publications' => Cache::remember('publications', 3600, fn() => Publication::all()->toArray()),
-                'departments' => Cache::remember('departments', 3600, fn() => Department::all()->toArray()),
-                'resourceCategories' => Cache::remember('resourceCategories', 3600, fn() => Resource_Category::all()->toArray()),
-                'organization' => Cache::remember('organization', 3600, fn() => Organization::all()->toArray()),
+                'global_publications' => Cache::remember('publications', 3600, fn() => Publication::all()->toArray()),
+                'global_departments' => Cache::remember('departments', 3600, fn() => Department::all()->toArray()),
+                'global_resourceCategories' => Cache::remember('resourceCategories', 3600, fn() => Resource_Category::all()->toArray()),
+                'global_organization' => Cache::remember('organization', 3600, fn() => Organization::all()->toArray()),
                 ]);
         });
     }
