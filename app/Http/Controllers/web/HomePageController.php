@@ -28,7 +28,7 @@ class HomePageController extends Controller
         $serviceBlogs = Service::all();
         $howWeWork = HowWeWork_step::all()->sortBy('order');
         $testimonials = Testimonial::all();
-        $blogs = Blog::all();
+        $blogs = Blog::all()->sortByDesc('created_at')->take(4);
 
         
         return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs'));
