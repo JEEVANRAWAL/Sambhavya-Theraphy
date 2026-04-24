@@ -759,136 +759,63 @@
       </div>
     </div>
   @endif
-  <div class="elementor-element elementor-element-67c8549 e-flex e-con-boxed e-con e-parent" data-id="67c8549"
-    data-element_type="container">
-    <div class="e-con-inner">
-      <div class="elementor-element elementor-element-199e882 e-con-full e-flex e-con e-child" data-id="199e882"
-        data-element_type="container">
-        <div
-          class="elementor-element elementor-element-f48fb74 elementor-invisible elementor-widget elementor-widget-tf-title-section"
-          data-id="f48fb74" data-element_type="widget" data-settings='{"_animation":"fadeInUp","_animation_delay":100}'
-          data-widget_type="tf-title-section.default">
-          <div class="elementor-widget-container">
-            <div id="tf-title-section-f48fb74" class="tf-title-section" data-tabid="f48fb74">
-              <div class="title-section">
-                <div class="sub-title">Favourite Topics</div>
-                <h2 class="heading">Healingy Blog & Resources</h2>
-                <p class="descrition">
-                  Your go-to source for mental health insights, tools,
-                  and advice.
-                </p>
+  @if (isset($blogs) && count($blogs) > 0)
+    <div class="elementor-element elementor-element-67c8549 e-flex e-con-boxed e-con e-parent" data-id="67c8549"
+      data-element_type="container">
+      <div class="e-con-inner">
+        <div class="elementor-element elementor-element-199e882 e-con-full e-flex e-con e-child" data-id="199e882"
+          data-element_type="container">
+          <div
+            class="elementor-element elementor-element-f48fb74 elementor-invisible elementor-widget elementor-widget-tf-title-section"
+            data-id="f48fb74" data-element_type="widget"
+            data-settings='{"_animation":"fadeInUp","_animation_delay":100}'
+            data-widget_type="tf-title-section.default">
+            <div class="elementor-widget-container">
+              <div id="tf-title-section-f48fb74" class="tf-title-section" data-tabid="f48fb74">
+                <div class="title-section">
+                  <div class="sub-title">Favourite Topics</div>
+                  <h2 class="heading">Healingy Blog & Resources</h2>
+                  <p class="descrition">
+                    Your go-to source for mental health insights, tools,
+                    and advice.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-        <div
-          class="elementor-element elementor-element-b00466c elementor-widget__width-initial elementor-widget elementor-widget-tfposts"
-          data-id="b00466c" data-element_type="widget" data-widget_type="tfposts.default">
-          <div class="elementor-widget-container">
-            <div id="tf-posts-b00466c" class="tf-posts style1 column-4 tablet-column-2 mobile-column-1 has-carousel"
-              data-tabid="b00466c" data-loop="no" data-auto="no" data-column="4" data-column2="2" data-column3="1"
-              data-prev_icon="" data-next_icon="" data-arrow="no" data-bullets="">
-              <div class="owl-carousel">
-                <div class="item">
-                  <div class="entry blog-post">
-                    <div class="featured-post">
-                      <a
-                        href="2024/11/03/mindfulness-for-better-mental-health-simple-practices-for-daily-peace-2/index.html">
-                        <img decoding="async" src="wp-content/uploads/2024/11/blog1.jpg" alt="image" />
-                      </a>
-                      <div class="post-date-item">
-                        <a href="2024/11/03/index.html">03 Nov</a>
+          <div
+            class="elementor-element elementor-element-b00466c elementor-widget__width-initial elementor-widget elementor-widget-tfposts"
+            data-id="b00466c" data-element_type="widget" data-widget_type="tfposts.default">
+            <div class="elementor-widget-container">
+              <div id="tf-posts-b00466c" class="tf-posts style1 column-4 tablet-column-2 mobile-column-1 has-carousel"
+                data-tabid="b00466c" data-loop="no" data-auto="no" data-column="4" data-column2="2" data-column3="1"
+                data-prev_icon="" data-next_icon="" data-arrow="no" data-bullets="">
+                <div class="owl-carousel">
+                  @foreach ($blogs as $blog)
+                    <div class="item">
+                      <div class="entry blog-post">
+                        <div class="featured-post">
+                          <a href="#">
+                            <img decoding="async" src="{{ $blog->thumbnail }}" alt="image" />
+                          </a>
+                          <div class="post-date-item">
+                            <a href="2024/11/03/index.html">{{ Date::parse($blog->created_at)->format('d') }}
+                              {{ Date::parse($blog->created_at)->format('M') }}</a>
+                          </div>
+                        </div>
+
+                        <div class="content">
+                          <div class="post-category">
+                            <a href="#" rel="category tag">{{ $blog->tag->name }}</a>
+                          </div>
+
+                          <h5 class="title">
+                            <a href="" title="{{ $blog->title }}">{{ $blog->title }}</a>
+                          </h5>
+                        </div>
                       </div>
                     </div>
-
-                    <div class="content">
-                      <div class="post-category">
-                        <a href="category/therapy/index.html" rel="category tag">Therapy</a>
-                      </div>
-
-                      <h5 class="title">
-                        <a href="2024/11/03/mindfulness-for-better-mental-health-simple-practices-for-daily-peace-2/index.html"
-                          title="Mindfulness For Better Mental Health: Simple Practices for Daily Peace">Mindfulness
-                          For Better Mental Health:
-                          Simple Practices for Daily Peace</a>
-                      </h5>
-                    </div>
-                  </div>
-                </div>
-                <div class="item">
-                  <div class="entry blog-post">
-                    <div class="featured-post">
-                      <a href="2024/11/03/strengthening-relationships-through-communication-1/index.html">
-                        <img decoding="async" src="wp-content/uploads/2024/11/blog2.jpg" alt="image" />
-                      </a>
-                      <div class="post-date-item">
-                        <a href="2024/11/03/index.html">03 Nov</a>
-                      </div>
-                    </div>
-
-                    <div class="content">
-                      <div class="post-category">
-                        <a href="category/emotional-healing/index.html" rel="category tag">Emotional Healing</a>
-                      </div>
-
-                      <h5 class="title">
-                        <a href="2024/11/03/strengthening-relationships-through-communication-1/index.html"
-                          title="Strengthening Relationships Through Communication">Strengthening
-                          Relationships Through
-                          Communication</a>
-                      </h5>
-                    </div>
-                  </div>
-                </div>
-                <div class="item">
-                  <div class="entry blog-post">
-                    <div class="featured-post">
-                      <a href="2024/11/03/self-care-for-emotional-well-being-key-steps-to-feeling-balanced-1/index.html">
-                        <img decoding="async" src="wp-content/uploads/2024/11/blog3.jpg" alt="image" />
-                      </a>
-                      <div class="post-date-item">
-                        <a href="2024/11/03/index.html">03 Nov</a>
-                      </div>
-                    </div>
-
-                    <div class="content">
-                      <div class="post-category">
-                        <a href="category/wellness/index.html" rel="category tag">Wellness</a>
-                      </div>
-
-                      <h5 class="title">
-                        <a href="2024/11/03/self-care-for-emotional-well-being-key-steps-to-feeling-balanced-1/index.html"
-                          title="Self-Care for Emotional Well-being: Key Steps to Feeling Balanced">Self-Care
-                          for Emotional Well-being: Key
-                          Steps to Feeling Balanced</a>
-                      </h5>
-                    </div>
-                  </div>
-                </div>
-                <div class="item">
-                  <div class="entry blog-post">
-                    <div class="featured-post">
-                      <a href="2024/11/03/how-therapy-helps-with-trauma-pathways-to-long-term-healing-1/index.html">
-                        <img decoding="async" src="wp-content/uploads/2024/11/blog4.jpg" alt="image" />
-                      </a>
-                      <div class="post-date-item">
-                        <a href="2024/11/03/index.html">03 Nov</a>
-                      </div>
-                    </div>
-
-                    <div class="content">
-                      <div class="post-category">
-                        <a href="category/wellness/index.html" rel="category tag">Wellness</a>
-                      </div>
-
-                      <h5 class="title">
-                        <a href="2024/11/03/how-therapy-helps-with-trauma-pathways-to-long-term-healing-1/index.html"
-                          title="How Therapy Helps with Trauma: Pathways to Long-Term Healing">How
-                          Therapy Helps with Trauma: Pathways to
-                          Long-Term Healing</a>
-                      </h5>
-                    </div>
-                  </div>
+                  @endforeach
                 </div>
               </div>
             </div>
@@ -896,7 +823,7 @@
         </div>
       </div>
     </div>
-  </div>
+  @endif
   <div class="elementor-element elementor-element-ae37c95 e-flex e-con-boxed e-con e-parent" data-id="ae37c95"
     data-element_type="container">
     <div class="e-con-inner">
@@ -1026,40 +953,40 @@
                             aria-invalid="false" placeholder="Subject" value="" type="tel"
                             name="tel-694" /></span>
                         <!-- <div class="select-form">
-                                                                                                                                                                                                            <span
-                                                                                                                                                                                                              class="wpcf7-form-control-wrap"
-                                                                                                                                                                                                              data-name="select-532"
-                                                                                                                                                                                                              ><select
-                                                                                                                                                                                                                class="wpcf7-form-control wpcf7-select input-group"
-                                                                                                                                                                                                                aria-invalid="false"
-                                                                                                                                                                                                                name="select-532"
-                                                                                                                                                                                                              >
-                                                                                                                                                                                                                <option value="">
-                                                                                                                                                                                                                  Choose Services
-                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                <option value="Individual Counseling">
-                                                                                                                                                                                                                  Individual Counseling
-                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                <option value="Family Therapy">
-                                                                                                                                                                                                                  Family Therapy
-                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                <option value="Couples Therapy">
-                                                                                                                                                                                                                  Couples Therapy
-                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                <option value="Group Therapy">
-                                                                                                                                                                                                                  Group Therapy
-                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                <option
-                                                                                                                                                                                                                  value="Child &amp; Adolescent Therapy"
-                                                                                                                                                                                                                >
-                                                                                                                                                                                                                  Child &amp; Adolescent Therapy
-                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                                <option value="Trauma Counseling">
-                                                                                                                                                                                                                  Trauma Counseling
-                                                                                                                                                                                                                </option>
-                                                                                                                                                                                                              </select></span
-                                                                                                                                                                                                            >
-                                                                                                                                                                                                          </div> -->
+                                                                                                                                                                                                                                            <span
+                                                                                                                                                                                                                                              class="wpcf7-form-control-wrap"
+                                                                                                                                                                                                                                              data-name="select-532"
+                                                                                                                                                                                                                                              ><select
+                                                                                                                                                                                                                                                class="wpcf7-form-control wpcf7-select input-group"
+                                                                                                                                                                                                                                                aria-invalid="false"
+                                                                                                                                                                                                                                                name="select-532"
+                                                                                                                                                                                                                                              >
+                                                                                                                                                                                                                                                <option value="">
+                                                                                                                                                                                                                                                  Choose Services
+                                                                                                                                                                                                                                                </option>
+                                                                                                                                                                                                                                                <option value="Individual Counseling">
+                                                                                                                                                                                                                                                  Individual Counseling
+                                                                                                                                                                                                                                                </option>
+                                                                                                                                                                                                                                                <option value="Family Therapy">
+                                                                                                                                                                                                                                                  Family Therapy
+                                                                                                                                                                                                                                                </option>
+                                                                                                                                                                                                                                                <option value="Couples Therapy">
+                                                                                                                                                                                                                                                  Couples Therapy
+                                                                                                                                                                                                                                                </option>
+                                                                                                                                                                                                                                                <option value="Group Therapy">
+                                                                                                                                                                                                                                                  Group Therapy
+                                                                                                                                                                                                                                                </option>
+                                                                                                                                                                                                                                                <option
+                                                                                                                                                                                                                                                  value="Child &amp; Adolescent Therapy"
+                                                                                                                                                                                                                                                >
+                                                                                                                                                                                                                                                  Child &amp; Adolescent Therapy
+                                                                                                                                                                                                                                                </option>
+                                                                                                                                                                                                                                                <option value="Trauma Counseling">
+                                                                                                                                                                                                                                                  Trauma Counseling
+                                                                                                                                                                                                                                                </option>
+                                                                                                                                                                                                                                              </select></span
+                                                                                                                                                                                                                                            >
+                                                                                                                                                                                                                                          </div> -->
                         <span class="wpcf7-form-control-wrap" data-name="textarea-872">
                           <textarea cols="40" rows="10" maxlength="2000" class="wpcf7-form-control wpcf7-textarea input-group"
                             aria-invalid="false" placeholder="Your mesage" name="textarea-872"></textarea>
