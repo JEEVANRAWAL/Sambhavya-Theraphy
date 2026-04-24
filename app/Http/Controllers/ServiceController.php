@@ -23,7 +23,7 @@ class ServiceController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'thumbnail' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'thumbnail' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:100048',
         ]);
 
         $final_data = $request->all();
@@ -55,7 +55,7 @@ class ServiceController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'thumbnail' => 'image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'thumbnail' => 'image|mimes:jpeg,png,jpg,gif,webp|max:100048',
         ]);
 
         $final_data = $request->all();
