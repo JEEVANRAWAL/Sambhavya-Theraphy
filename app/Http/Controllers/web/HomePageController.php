@@ -29,6 +29,7 @@ class HomePageController extends Controller
         $howWeWork = HowWeWork_step::all();
         $testimonials = Testimonial::all();
         $blogs = Blog::all();
+
         
         return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlog', 'howWeWork', 'testimonials', 'blogs'));
     }
