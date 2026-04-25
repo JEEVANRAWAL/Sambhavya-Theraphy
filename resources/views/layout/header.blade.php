@@ -20,7 +20,7 @@
     }
   </style>
 
-  @stack('css');
+  @stack('css')
 
   <!-- google fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
