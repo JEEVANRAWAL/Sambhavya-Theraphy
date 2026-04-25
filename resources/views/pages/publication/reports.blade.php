@@ -56,164 +56,69 @@
       <div data-elementor-type="wp-page" data-elementor-id="1565" class="elementor elementor-1565">
         <div class="elementor-element elementor-element-ada0336 e-flex e-con-boxed e-con e-parent" data-id="ada0336"
           data-element_type="container">
-          <div class="e-con-inner">
-            <div class="elementor-element elementor-element-f8c4ec0 e-con-full e-flex e-con e-child" data-id="f8c4ec0"
-              data-element_type="container">
-              <div class="elementor-element elementor-element-591ab7b elementor-widget elementor-widget-tf-title-section"
-                data-id="591ab7b" data-element_type="widget" data-widget_type="tf-title-section.default">
-                <div class="elementor-widget-container">
-                  <div id="tf-title-section-591ab7b" class="tf-title-section" data-tabid="591ab7b">
+          @if (isset($publications) && count($publications) > 0)
+            @foreach ($publications as $publication)
+              <div class="e-con-inner">
+                <div class="elementor-element elementor-element-f8c4ec0 e-con-full e-flex e-con e-child" data-id="f8c4ec0"
+                  data-element_type="container">
+                  <div
+                    class="elementor-element elementor-element-591ab7b elementor-widget elementor-widget-tf-title-section"
+                    data-id="591ab7b" data-element_type="widget" data-widget_type="tf-title-section.default">
+                    <div class="elementor-widget-container">
+                      <div id="tf-title-section-591ab7b" class="tf-title-section" data-tabid="591ab7b">
 
-                    <div class="title-section">
+                        <div class="title-section">
 
-                      <h2 class="heading">Counseling & Therapy Services</h2>
-                      {{-- <p class="descrition">We offer a wide range of services to meet your personal needs</p> --}}
+                          <h2 class="heading">{{ $publication->name }}</h2>
+                          {{-- <p class="descrition">We offer a wide range of services to meet your personal needs</p> --}}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div class="elementor-element elementor-element-a3aabe7 e-con-full e-flex e-con e-child" data-id="a3aabe7"
-              data-element_type="container">
-              <div class="elementor-element elementor-element-2914f8f elementor-widget elementor-widget-tf-service"
-                data-id="2914f8f" data-element_type="widget" data-widget_type="tf-service.default">
-                <div class="elementor-widget-container">
-                  <div class="tf-services-wrap themesflat-services-taxonomy style2" data-tabid="2914f8f">
+                <div class="elementor-element elementor-element-a3aabe7 e-con-full e-flex e-con e-child"
+                  data-id="a3aabe7" data-element_type="container">
+                  <div class="elementor-element elementor-element-2914f8f elementor-widget elementor-widget-tf-service"
+                    data-id="2914f8f" data-element_type="widget" data-widget_type="tf-service.default">
+                    <div class="elementor-widget-container">
+                      <div class="tf-services-wrap themesflat-services-taxonomy style2" data-tabid="2914f8f">
 
 
 
-                    <div class="wrap-services-post row owl-carousel column-3 ">
-                      <div class="item">
-                        <div class="services-post ">
-                          <div class="content">
-                            <h5 class="title">
-                              <a href="../services/trauma-counseling-2/index.html">Trauma Counseling</a>
-                            </h5>
-                            <p class="description">Focused therapy to help you heal from past trauma and</p>
-                          </div>
-                          <div class="featured-post">
-                            <a href="../services/trauma-counseling-2/index.html">
-                              <img decoding="async" src="../wp-content/uploads/2024/11/IMG-11.jpg" alt="image"> </a>
-                          </div>
+                        <div class="wrap-services-post row owl-carousel column-3 ">
+                          @if (isset($publication->reports) && count($publication->reports) > 0)
+                            @foreach ($publication->reports as $report)
+                              <div class="item">
+                                <div class="services-post ">
+                                  <div class="content">
+                                    <h5 class="title">
+                                      <a href="#">{{ $report->title }}</a>
+                                    </h5>
+                                    <p class="description">{!! Str::limit($report->description, 80, '...') !!}</p>
+                                  </div>
+                                  <div class="featured-post">
+                                    <a href="#">
+                                      <img decoding="async" src="{{ $report->thumbnail }}" alt="image">
+                                    </a>
+                                  </div>
 
-                          <div class="tf-button-container">
-                            <a href="../services/trauma-counseling-2/index.html" class="tf-button">
-                              <span>Read more</span>
-                              <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="item">
-                        <div class="services-post ">
-                          <div class="content">
-                            <h5 class="title">
-                              <a href="../services/child-adolescent-therapy-2/index.html">Child &#038; Adolescent
-                                Therapy</a>
-                            </h5>
-                            <p class="description">Specialized support for children and teens, helping them navigate
-                              emotional</p>
-                          </div>
-                          <div class="featured-post">
-                            <a href="../services/child-adolescent-therapy-2/index.html">
-                              <img decoding="async" src="../wp-content/uploads/2024/11/IMG-10.jpg" alt="image"> </a>
-                          </div>
-
-                          <div class="tf-button-container">
-                            <a href="../services/child-adolescent-therapy-2/index.html" class="tf-button">
-                              <span>Read more</span>
-                              <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="item">
-                        <div class="services-post ">
-                          <div class="content">
-                            <h5 class="title">
-                              <a href="../services/group-therapy-2/index.html">Group Therapy</a>
-                            </h5>
-                            <p class="description">Join others with similar challenges, sharing experiences and support
-                              in</p>
-                          </div>
-                          <div class="featured-post">
-                            <a href="../services/group-therapy-2/index.html">
-                              <img decoding="async" src="../wp-content/uploads/2024/11/IMG-9.jpg" alt="image"> </a>
-                          </div>
-
-                          <div class="tf-button-container">
-                            <a href="../services/group-therapy-2/index.html" class="tf-button">
-                              <span>Read more</span>
-                              <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="item">
-                        <div class="services-post ">
-                          <div class="content">
-                            <h5 class="title">
-                              <a href="../services/couples-therapy-2/index.html">Couples Therapy</a>
-                            </h5>
-                            <p class="description">Enhance understanding affection between couples, helping to strengthen
-                              the relationship.</p>
-                          </div>
-                          <div class="featured-post">
-                            <a href="../services/couples-therapy-2/index.html">
-                              <img decoding="async" src="../wp-content/uploads/2024/11/IMG-8.jpg" alt="image"> </a>
-                          </div>
-
-                          <div class="tf-button-container">
-                            <a href="../services/couples-therapy-2/index.html" class="tf-button">
-                              <span>Read more</span>
-                              <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="item">
-                        <div class="services-post ">
-                          <div class="content">
-                            <h5 class="title">
-                              <a href="../services/family-therapy-2/index.html">Family Therapy</a>
-                            </h5>
-                            <p class="description">Improve family relationships, resolve conflicts, and build a healthy
-                              living</p>
-                          </div>
-                          <div class="featured-post">
-                            <a href="../services/family-therapy-2/index.html">
-                              <img decoding="async" src="../wp-content/uploads/2024/11/IMG-7.jpg" alt="image"> </a>
-                          </div>
-
-                          <div class="tf-button-container">
-                            <a href="../services/family-therapy-2/index.html" class="tf-button">
-                              <span>Read more</span>
-                              <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="item">
-                        <div class="services-post ">
-                          <div class="content">
-                            <h5 class="title">
-                              <a href="../services/individual-counseling-2/index.html">Individual Counseling</a>
-                            </h5>
-                            <p class="description">Focused therapy to help you heal from past trauma and</p>
-                          </div>
-                          <div class="featured-post">
-                            <a href="../services/individual-counseling-2/index.html">
-                              <img decoding="async" src="../wp-content/uploads/2024/11/IMG-6.jpg" alt="image"> </a>
-                          </div>
-
-                          <div class="tf-button-container">
-                            <a href="../services/individual-counseling-2/index.html" class="tf-button">
-                              <span>Read more</span>
-                              <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
-                          </div>
+                                  <div class="tf-button-container">
+                                    <a href="#" class="tf-button">
+                                      <span>Read more</span>
+                                      <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
+                                  </div>
+                                </div>
+                              </div>
+                            @endforeach
+                          @endif
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            @endforeach
+          @endif
         </div>
         <div class="elementor-element elementor-element-5ec0a66 e-flex e-con-boxed e-con e-parent" data-id="5ec0a66"
           data-element_type="container">
