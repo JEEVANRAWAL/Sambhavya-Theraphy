@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\web\HomePageController;
 use App\Http\Controllers\web\PublicationController;
+use App\Http\Controllers\web\ReportController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -21,3 +22,6 @@ Route::post('contact/store', [ContactController::class,'store'])->name('web.cont
 // publication-reports routes
 Route::get('publications', [PublicationController::class,'index'])->name('web.publication.index');
 Route::get('publication-reports/{publication}', [PublicationController::class,'show'])->name('web.publication.reports');
+
+// report routes
+Route::get('reports/{slug}', [ReportController::class,'show'])->name('web.report.show');
