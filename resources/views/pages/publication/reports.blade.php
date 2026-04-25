@@ -92,18 +92,18 @@
                                 <div class="services-post ">
                                   <div class="content">
                                     <h5 class="title">
-                                      <a href="#">{{ $report->title }}</a>
+                                      <a href="{{ route('web.report.show', $report->slug) }}">{{ $report->title }}</a>
                                     </h5>
                                     <p class="description">{!! Str::limit($report->description, 80, '...') !!}</p>
                                   </div>
                                   <div class="featured-post">
-                                    <a href="#">
+                                    <a href="{{ route('web.report.show', $report->slug) }}">
                                       <img decoding="async" src="{{ $report->thumbnail }}" alt="image">
                                     </a>
                                   </div>
 
                                   <div class="tf-button-container">
-                                    <a href="#" class="tf-button">
+                                    <a href="{{ route('web.report.show', $report->slug) }}" class="tf-button">
                                       <span>Read more</span>
                                       <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
                                   </div>
