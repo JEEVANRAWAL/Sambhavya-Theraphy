@@ -915,7 +915,7 @@
               data-id="b5307f4" data-element_type="widget" data-widget_type="heading.default">
               <div class="elementor-widget-container">
                 <h3 class="elementor-heading-title elementor-size-default">
-                  Get a free consultation
+                  Connect With Us
                 </h3>
               </div>
             </div>
@@ -923,80 +923,31 @@
               data-id="4ec8295" data-element_type="widget" data-widget_type="shortcode.default">
               <div class="elementor-widget-container">
                 <div class="elementor-shortcode">
-                  <div class="wpcf7 no-js" id="wpcf7-f1446-p1168-o1" lang="en-US" dir="ltr"
-                    data-wpcf7-id="1446">
-                    <div class="screen-reader-response">
-                      <p role="status" aria-live="polite" aria-atomic="true"></p>
-                      <ul></ul>
-                    </div>
-                    <form action="#" method="post" class="wpcf7-form init" aria-label="Contact form"
-                      novalidate="novalidate" data-status="init">
-                      <fieldset class="hidden-fields-container">
-                        <input type="hidden" name="_wpcf7" value="1446" /><input type="hidden"
-                          name="_wpcf7_version" value="6.1.2" /><input type="hidden" name="_wpcf7_locale"
-                          value="en_US" /><input type="hidden" name="_wpcf7_unit_tag"
-                          value="wpcf7-f1446-p1168-o1" /><input type="hidden" name="_wpcf7_container_post"
-                          value="1168" /><input type="hidden" name="_wpcf7_posted_data_hash" value="" />
-                      </fieldset>
-                      <div class="form-tf-healingy form-service">
-                        <span class="wpcf7-form-control-wrap" data-name="text-395"><input size="40"
-                            maxlength="400" class="wpcf7-form-control wpcf7-text input-group" aria-invalid="false"
-                            placeholder="Your Name" value="" type="text" name="text-395" /></span>
-                        <span class="wpcf7-form-control-wrap" data-name="tel-694"><input size="40"
-                            maxlength="400"
-                            class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-tel input-group"
-                            aria-invalid="false" placeholder="Phone Number" value="" type="tel"
-                            name="tel-694" /></span>
-                        <span class="wpcf7-form-control-wrap" data-name="tel-694"><input size="40"
-                            maxlength="400"
-                            class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-tel input-group"
-                            aria-invalid="false" placeholder="Subject" value="" type="tel"
-                            name="tel-694" /></span>
-                        <!-- <div class="select-form">
-                                                                                                                                                                                                                                                    <span
-                                                                                                                                                                                                                                                      class="wpcf7-form-control-wrap"
-                                                                                                                                                                                                                                                      data-name="select-532"
-                                                                                                                                                                                                                                                      ><select
-                                                                                                                                                                                                                                                        class="wpcf7-form-control wpcf7-select input-group"
-                                                                                                                                                                                                                                                        aria-invalid="false"
-                                                                                                                                                                                                                                                        name="select-532"
-                                                                                                                                                                                                                                                      >
-                                                                                                                                                                                                                                                        <option value="">
-                                                                                                                                                                                                                                                          Choose Services
-                                                                                                                                                                                                                                                        </option>
-                                                                                                                                                                                                                                                        <option value="Individual Counseling">
-                                                                                                                                                                                                                                                          Individual Counseling
-                                                                                                                                                                                                                                                        </option>
-                                                                                                                                                                                                                                                        <option value="Family Therapy">
-                                                                                                                                                                                                                                                          Family Therapy
-                                                                                                                                                                                                                                                        </option>
-                                                                                                                                                                                                                                                        <option value="Couples Therapy">
-                                                                                                                                                                                                                                                          Couples Therapy
-                                                                                                                                                                                                                                                        </option>
-                                                                                                                                                                                                                                                        <option value="Group Therapy">
-                                                                                                                                                                                                                                                          Group Therapy
-                                                                                                                                                                                                                                                        </option>
-                                                                                                                                                                                                                                                        <option
-                                                                                                                                                                                                                                                          value="Child &amp; Adolescent Therapy"
-                                                                                                                                                                                                                                                        >
-                                                                                                                                                                                                                                                          Child &amp; Adolescent Therapy
-                                                                                                                                                                                                                                                        </option>
-                                                                                                                                                                                                                                                        <option value="Trauma Counseling">
-                                                                                                                                                                                                                                                          Trauma Counseling
-                                                                                                                                                                                                                                                        </option>
-                                                                                                                                                                                                                                                      </select></span
-                                                                                                                                                                                                                                                    >
-                                                                                                                                                                                                                                                  </div> -->
-                        <span class="wpcf7-form-control-wrap" data-name="textarea-872">
-                          <textarea cols="40" rows="10" maxlength="2000" class="wpcf7-form-control wpcf7-textarea input-group"
-                            aria-invalid="false" placeholder="Your mesage" name="textarea-872"></textarea>
-                        </span>
-                        <input class="wpcf7-form-control wpcf7-submit has-spinner btn-submit" type="submit"
-                          value="Submit" />
-                      </div>
-                      <div class="wpcf7-response-output" aria-hidden="true"></div>
-                    </form>
+                  <div class="screen-reader-response">
+                    <p role="status" aria-live="polite" aria-atomic="true"></p>
+                    <ul></ul>
                   </div>
+                  <form action="{{ route('web.contact.store') }}" method="post">
+                    <div class="form-tf-healingy form-service">
+                      <span class="wpcf7-form-control-wrap" data-name="text-395"><input size="40" maxlength="400"
+                          class="wpcf7-form-control wpcf7-text input-group" aria-invalid="false"
+                          placeholder="Your Name" type="text" name="name" /></span>
+                      <span class="wpcf7-form-control-wrap" data-name="tel-694"><input size="40" maxlength="400"
+                          class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-tel input-group"
+                          aria-invalid="false" placeholder="Your Email" type="tel" name="email" /></span>
+                      <span class="wpcf7-form-control-wrap" data-name="tel-694"><input size="40" maxlength="400"
+                          class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-tel input-group"
+                          aria-invalid="false" placeholder="Phone Number" type="tel" name="phone" /></span>
+                      <span class="wpcf7-form-control-wrap" data-name="tel-694"><input size="40" maxlength="400"
+                          class="wpcf7-form-control wpcf7-tel wpcf7-text wpcf7-validates-as-tel input-group"
+                          aria-invalid="false" placeholder="Subject" type="tel" name="subject" /></span>
+                      <span class="wpcf7-form-control-wrap" data-name="textarea-872">
+                        <textarea cols="40" rows="10" maxlength="2000" class="wpcf7-form-control wpcf7-textarea input-group"
+                          aria-invalid="false" placeholder="Your mesage" name="message"></textarea>
+                      </span>
+                      <input class="btn-submit" type="submit" value="submit" style="color: white !important;" />
+                    </div>
+                  </form>
                 </div>
               </div>
             </div>
