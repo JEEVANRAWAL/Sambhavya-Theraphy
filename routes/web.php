@@ -5,6 +5,8 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\web\HomePageController;
 use App\Http\Controllers\web\PublicationController;
 use App\Http\Controllers\web\ReportController;
+use App\Http\Controllers\web\ResourceCategoryController;
+use App\Http\Controllers\web\ResourceController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -13,7 +15,6 @@ Route::get('/nag/login', [AuthController::class, 'login'])->name('login');
 Route::post('authenticate', [AuthController::class, 'authentication'])->name('admin.auth');
 
 Route::get('/', [HomePageController::class,'index'])->name('home.index');
-Route::get('resourceCategory-resources/{resource_category}', [ResourceCategoryController::class,'showResources'])->name('web.resourceCategory.resources');
 Route::get('department-teams/{department}', [DepartmentController::class,'showTeams'])->name('web.department.teams');
 Route::get('blogs', [BlogController::class,'index'])->name('web.blog.index');
 Route::get('contact', [HomePageController::class,'contact'])->name('web.contact.index');
@@ -25,3 +26,8 @@ Route::get('publication-reports/{publication}', [PublicationController::class,'s
 
 // report routes
 Route::get('reports/{slug}', [ReportController::class,'show'])->name('web.report.show');
+
+// resource route
+Route::get('resourceCategories', [ResourceCategoryController::class,'index'])->name('web.resourceCategory.index');
+Route::get('resourceCategory-resources/{resource_category}', [ResourceCategoryController::class,'show'])->name('web.resourceCategory.resources');
+Route::get('resource/{slug}', [ResourceController::class,'show'])->name('web.resource.show');
