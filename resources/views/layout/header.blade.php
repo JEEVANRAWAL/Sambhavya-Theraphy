@@ -20,6 +20,8 @@
     }
   </style>
 
+  @stack('css');
+
   <!-- google fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2187,7 +2189,7 @@
                             </li>
                             <li id="menu-item-13"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13">
-                              <a href="#">Publications</a>
+                              <a href="{{ route('web.publication.index') }}">Publications</a>
                               @if (isset($global_publications) && count($global_publications) > 0)
                                 <ul class="sub-menu">
                                   @foreach ($global_publications as $publication)
@@ -2405,7 +2407,7 @@
     </div>
     <!-- Page Title -->
     <!-- Page title -->
-    <header class="page-header">
+    {{-- <header class="page-header">
       <div class="page-title default center">
         <div class="overlay"></div>
         <div class="container">
@@ -2425,5 +2427,5 @@
         <!-- /.container -->
       </div>
       <!-- /.page-title -->
-    </header>
+    </header> --}}
     <!-- /.page-header -->
