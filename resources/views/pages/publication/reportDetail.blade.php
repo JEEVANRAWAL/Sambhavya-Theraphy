@@ -52,10 +52,10 @@
                     <div class="info" style="margin-bottom: 50px;">
                       <h5>Infomation</h5>
                       <ul class="list-info" style="margin-bottom: 20px;">
-                        <li><i class="icon-healingy-mail"></i> <a href="#">example@gmail.com
+                        <li><i class="icon-healingy-mail"></i> <a href="#">{{ $global_organization[0]['email'] }}
                           </a></li>
-                        <li><i class="icon-healingy-phone"></i>1-333-345-6868</li>
-                        <li><i class="icon-healingy-map"></i>101 E 129th St, East Chicago, IN 46312, US </li>
+                        <li><i class="icon-healingy-phone"></i>{{ $global_organization[0]['phone'] }}</li>
+                        <li><i class="icon-healingy-map"></i>{{ $global_organization[0]['address'] }} </li>
                       </ul>
                       <a class="wpcf7-form-control wpcf7-submit has-spinner btn-submit"
                         style="color: white !important; cursor: pointer;">Get
