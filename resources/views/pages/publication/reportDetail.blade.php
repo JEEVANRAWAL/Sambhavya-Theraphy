@@ -1,63 +1,50 @@
 @extends('layout.main')
 @section('content')
-  {{-- <header class="page-header">
-    <div class="page-title default center " style="display: block">
-
-      <div class="overlay"></div>
-      <div class="container">
-        <div class="row">
-          <div class="page-title-container">
-            <h1 class="page-title-heading">Trauma Counseling</h1>
-            <div role="navigation" aria-label="Breadcrumbs" class="breadcrumb-trail breadcrumbs">
-              <div class="trail-items"><span class="trail-item trail-begin"><a href="../../index.html"
-                    rel="home"><span>Home</span></a></span><span class="sep">/</span><span class="trail-item"><a
-                    href="../index.html"><span>Services</span></a></span><span class="sep">/</span><span
-                  class="trail-item trail-end"><span><span>Trauma Counseling</span></span></span></div>
-            </div>
-          </div><!-- /.col-md-12 -->
-        </div><!-- /.row -->
-      </div><!-- /.container -->
-    </div><!-- /.page-title -->
-  </header><!-- /.page-header --> --}}
-
-  <div id="main-content" class="site-main clearfix" style="margin-top: 50px;">
+  <div id="main-content" class="site-main clearfix" style="margin-top: 50px; margin-bottom: 50px;">
     <div id="themesflat-content" class="page-wrap sidebar-right">
       <div class="container">
         <div class="row">
           <div class="col-md-12">
             <div class="wrap-content-area">
-              <div id="primary" class="content-area">
-                <main id="main" class="main-content" role="main">
-                  <div class="entry-content">
+              @if (!empty($report))
+                <div id="primary" class="content-area">
+                  <main id="main" class="main-content" role="main">
+                    <div class="entry-content">
 
-                    <div class="featured-post" style="width: 100%; max-width: 704.72px;"><img fetchpriority="high"
-                        width="100%" height="399" src="../../wp-content/uploads/2024/11/IMG-11.jpg"
-                        class="attachment-themesflat-service-single size-themesflat-service-single wp-post-image"
-                        alt="" decoding="async" /></div>
+                      <div class="featured-post" style="width: 100%; max-width: 704.72px;"><img fetchpriority="high"
+                          width="100%" height="399" src="{{ asset($report->thumbnail) }}"
+                          class="attachment-themesflat-service-single size-themesflat-service-single wp-post-image"
+                          alt="" decoding="async" /></div>
 
 
-                    <h4 class="post-title">Trauma Counseling</h4>
+                      <h4 class="post-title">{{ $report->title }}</h4>
 
-                    <div data-elementor-type="wp-post" data-elementor-id="1500" class="elementor elementor-1500">
-                      <div class="elementor-element elementor-element-1a3ecb29 e-flex e-con-boxed e-con e-parent"
-                        data-id="1a3ecb29" data-element_type="container">
-                        <div class="e-con-inner">
-                          <div
-                            class="elementor-element elementor-element-e05e21e elementor-widget elementor-widget-text-editor"
-                            data-id="e05e21e" data-element_type="widget" data-widget_type="text-editor.default">
-                            <div class="elementor-widget-container">
+                      <div data-elementor-type="wp-post" data-elementor-id="1500" class="elementor elementor-1500">
+                        <div class="elementor-element elementor-element-1a3ecb29 e-flex e-con-boxed e-con e-parent"
+                          data-id="1a3ecb29" data-element_type="container">
+                          <div class="e-con-inner">
+                            <div
+                              class="elementor-element elementor-element-e05e21e elementor-widget elementor-widget-text-editor"
+                              data-id="e05e21e" data-element_type="widget" data-widget_type="text-editor.default">
+                              <div class="elementor-widget-container">
 
-                              <p>Focused therapy to help you heal from past trauma and regain control over your life.
-                                wdfsa fasdf etew</p>
+                                <p>{!! $report->description !!}</p>
+
+                                @if ($report->file)
+                                  <iframe src="{{ asset($report->file) }}" width="auto" height="900px"
+                                    style="border: 1px solid #ccc;">
+                                  </iframe>
+                                @endif
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
-                    </div>
 
-                  </div><!-- ./entry-content -->
-                </main><!-- #main -->
-              </div><!-- #primary -->
+                    </div><!-- ./entry-content -->
+                  </main><!-- #main -->
+                </div><!-- #primary -->
+              @endif
 
               <div id="secondary" class="widget-area" role="complementary">
                 <div class="sidebar">
