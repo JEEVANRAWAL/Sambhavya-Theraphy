@@ -2204,7 +2204,7 @@
                             </li>
                             <li id="menu-item-12"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
-                              <a href="#">Resources</a>
+                              <a href="{{ route('web.resourceCategory.index') }}">Resources</a>
                               @if (isset($global_resourceCategories) && count($global_resourceCategories) > 0)
                                 <ul class="sub-menu">
                                   @foreach ($global_resourceCategories as $category)
