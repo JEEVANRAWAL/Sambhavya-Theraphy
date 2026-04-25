@@ -2194,7 +2194,7 @@
                                     <li id="menu-item-1605"
                                       class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1605">
                                       <a
-                                        href="{{ route('publication.reports', $publication['id']) }}">{{ $publication['name'] }}</a>
+                                        href="{{ route('web.publication.reports', $publication['id']) }}">{{ $publication['name'] }}</a>
                                     </li>
                                   @endforeach
                                 </ul>
@@ -2209,7 +2209,7 @@
                                     <li id="menu-item-1606"
                                       class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
                                       <a
-                                        href="{{ route('resourceCategory.resources', $category['id']) }}">{{ $category['name'] }}</a>
+                                        href="{{ route('web.resourceCategory.resources', $category['id']) }}">{{ $category['name'] }}</a>
                                     </li>
                                   @endforeach
                                 </ul>
@@ -2228,7 +2228,7 @@
                                     <li id="menu-item-1606"
                                       class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
                                       <a
-                                        href="{{ route('department.teams', $department['id']) }}">{{ $department['name'] }}</a>
+                                        href="{{ route('web.department.teams', $department['id']) }}">{{ $department['name'] }}</a>
                                     </li>
                                   @endforeach
                                 </ul>
@@ -2298,7 +2298,7 @@
                       @foreach ($global_publications as $publication)
                         <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1605">
                           <a
-                            href="{{ route('publication.reports', $publication['id']) }}">{{ $publication['name'] }}</a>
+                            href="{{ route('web.publication.reports', $publication['id']) }}">{{ $publication['name'] }}</a>
                         </li>
                       @endforeach
                     </ul>
@@ -2312,7 +2312,7 @@
                       @foreach ($global_resourceCategories as $category)
                         <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
                           <a
-                            href="{{ route('resourceCategory.resources', $category['id']) }}">{{ $category['name'] }}</a>
+                            href="{{ route('web.resourceCategory.resources', $category['id']) }}">{{ $category['name'] }}</a>
                         </li>
                       @endforeach
                     </ul>
@@ -2330,7 +2330,8 @@
                       @foreach ($global_departments as $department)
                         <li id="menu-item-1606"
                           class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
-                          <a href="{{ route('department.teams', $department['id']) }}">{{ $department['name'] }}</a>
+                          <a
+                            href="{{ route('web.department.teams', $department['id']) }}">{{ $department['name'] }}</a>
                         </li>
                       @endforeach
                     </ul>
