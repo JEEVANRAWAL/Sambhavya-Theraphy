@@ -41,7 +41,7 @@
           <div class="page-title-container">
             <h1 class="page-title-heading">Reports</h1>
             <div role="navigation" aria-label="Breadcrumbs" class="breadcrumb-trail breadcrumbs">
-              <div class="trail-items"><span class="trail-item trail-begin"><a href="../index.html"
+              <div class="trail-items"><span class="trail-item trail-begin"><a href="{{ route('home.index') }}"
                     rel="home"><span>Home</span></a></span><span class="sep">/</span><span
                   class="trail-item trail-end"><span><span>Reports</span></span></span></div>
             </div>
