@@ -13,4 +13,9 @@ class DepartmentController extends Controller
         $departments = Department::with('teams')->get();
         return view('pages.team.index', compact('departments'));
     }
+
+    public function show(Department $department)
+    {
+        return view('pages.team.teamsByDepartment', compact('department'));
+    }
 }
