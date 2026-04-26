@@ -13,7 +13,12 @@ class Team extends Model
         'email',
         'phone',
         'position',
-        'expertise'
+        'expertise',
+        'facebook',
+        'twitter',
+        'linkedIn',
+        'instagram',
+        'description',
     ];
 
     public function department()
