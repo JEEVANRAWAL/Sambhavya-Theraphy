@@ -2219,7 +2219,7 @@
                             </li>
                             <li id="menu-item-15"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-15">
-                              <a href="{{ route('blog.index') }}">Blogs </a>
+                              <a href="{{ route('web.blog.index') }}">Blogs </a>
                             </li>
                             <li id="menu-item-12"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
@@ -2322,7 +2322,7 @@
                 </li>
                 <li
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-15">
-                  <a href="{{ route('blog.index') }}">Blogs</a>
+                  <a href="{{ route('web.blog.index') }}">Blogs</a>
                 </li>
                 <li id="menu-item-12"
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">

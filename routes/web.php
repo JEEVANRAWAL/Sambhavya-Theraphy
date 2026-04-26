@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\web\BlogController;
 use App\Http\Controllers\web\DepartmentController;
 use App\Http\Controllers\web\HomePageController;
 use App\Http\Controllers\web\PublicationController;
@@ -17,8 +18,6 @@ Route::get('/nag/login', [AuthController::class, 'login'])->name('login');
 Route::post('authenticate', [AuthController::class, 'authentication'])->name('admin.auth');
 
 Route::get('/', [HomePageController::class,'index'])->name('home.index');
-Route::get('department-teams/{department}', [DepartmentController::class,'showTeams'])->name('web.department.teams');
-Route::get('blogs', [BlogController::class,'index'])->name('web.blog.index');
 Route::get('contact', [HomePageController::class,'contact'])->name('web.contact.index');
 Route::post('contact/store', [ContactController::class,'store'])->name('web.contact.store');
 
@@ -38,3 +37,7 @@ Route::get('resource/{slug}', [ResourceController::class,'show'])->name('web.res
 Route::get('department', [DepartmentController::class, 'index'])->name('web.department.index');
 Route::get('department-teams/{department}', [DepartmentController::class, 'show'])->name('web.department.teams');
 Route::get('team/{team}', [TeamController::class, 'show'])->name('web.team.show');
+
+// blog routes
+Route::get('blogs', [BlogController::class, 'index'])->name('web.blog.index');
+Route::get('blog/{slug}', [BlogController::class, 'show'])->name('web.blog.details');
