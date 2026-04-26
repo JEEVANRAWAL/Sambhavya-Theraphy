@@ -2223,7 +2223,7 @@
                             </li>
                             <li id="menu-item-12"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
-                              <a href="#">Teams</a>
+                              <a href="{{ route('web.department.index') }}">Teams</a>
                               @if (isset($global_departments) && count($global_departments) > 0)
                                 <ul class="sub-menu">
                                   @foreach ($global_departments as $department)

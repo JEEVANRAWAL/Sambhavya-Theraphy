@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\web\DepartmentController;
 use App\Http\Controllers\web\HomePageController;
 use App\Http\Controllers\web\PublicationController;
 use App\Http\Controllers\web\ReportController;
 use App\Http\Controllers\web\ResourceCategoryController;
 use App\Http\Controllers\web\ResourceController;
+use App\Http\Controllers\web\TeamController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -31,3 +33,8 @@ Route::get('reports/{slug}', [ReportController::class,'show'])->name('web.report
 Route::get('resourceCategories', [ResourceCategoryController::class,'index'])->name('web.resourceCategory.index');
 Route::get('resourceCategory-resources/{resource_category}', [ResourceCategoryController::class,'show'])->name('web.resourceCategory.resources');
 Route::get('resource/{slug}', [ResourceController::class,'show'])->name('web.resource.show');
+
+// department team route
+Route::get('department', [DepartmentController::class, 'index'])->name('web.department.index');
+Route::get('department-teams/{department}', [DepartmentController::class, 'show'])->name('web.department.teams');
+Route::get('team/{team}', [TeamController::class, 'show'])->name('web.team.show');
