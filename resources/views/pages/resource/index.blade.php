@@ -89,7 +89,7 @@
                           @if (isset($category->resources) && count($category->resources) > 0)
                             @foreach ($category->resources as $resource)
                               <div class="item">
-                                <div class="services-post ">
+                                <div class="services-post " style="min-height: 506.98px;">
                                   <div class="content">
                                     <h5 class="title">
                                       <a
@@ -101,7 +101,7 @@
                                   </div>
                                   <div class="featured-post">
                                     <a href="{{ route('web.resource.show', $resource->slug) }}">
-                                      <img decoding="async" src="{{ $resource->thumbnail }}" alt="image">
+                                      <img decoding="async" src="{{ asset($resource->thumbnail) }}" alt="image">
                                     </a>
                                   </div>
 
