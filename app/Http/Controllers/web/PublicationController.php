@@ -13,4 +13,9 @@ class PublicationController extends Controller
         $publications = Publication::with("reports")->get();
         return view('pages.publication.reports', compact('publications'));
     }
+
+    public function show(Publication $publication)
+    {
+        return view('pages.publication.reportsByPublication', compact('publication'));
+    }
 }

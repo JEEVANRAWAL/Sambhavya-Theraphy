@@ -89,7 +89,7 @@
                           @if (isset($publication->reports) && count($publication->reports) > 0)
                             @foreach ($publication->reports as $report)
                               <div class="item">
-                                <div class="services-post ">
+                                <div class="services-post " style="min-height: 506.98px;">
                                   <div class="content">
                                     <h5 class="title">
                                       <a href="{{ route('web.report.show', $report->slug) }}">{{ $report->title }}</a>
@@ -98,7 +98,7 @@
                                   </div>
                                   <div class="featured-post">
                                     <a href="{{ route('web.report.show', $report->slug) }}">
-                                      <img decoding="async" src="{{ $report->thumbnail }}" alt="image">
+                                      <img decoding="async" src="{{ asset($report->thumbnail) }}" alt="image">
                                     </a>
                                   </div>
 
