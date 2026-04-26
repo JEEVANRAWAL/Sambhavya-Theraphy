@@ -58,68 +58,70 @@
           data-element_type="container">
           @if (isset($categories) && count($categories) > 0)
             @foreach ($categories as $category)
-              <div class="e-con-inner">
-                <div class="elementor-element elementor-element-f8c4ec0 e-con-full e-flex e-con e-child" data-id="f8c4ec0"
-                  data-element_type="container">
-                  <div
-                    class="elementor-element elementor-element-591ab7b elementor-widget elementor-widget-tf-title-section"
-                    data-id="591ab7b" data-element_type="widget" data-widget_type="tf-title-section.default">
-                    <div class="elementor-widget-container">
-                      <div id="tf-title-section-591ab7b" class="tf-title-section" data-tabid="591ab7b">
+              @if (!empty($category->resources) && count($category->resources) > 0)
+                <div class="e-con-inner">
+                  <div class="elementor-element elementor-element-f8c4ec0 e-con-full e-flex e-con e-child"
+                    data-id="f8c4ec0" data-element_type="container">
+                    <div
+                      class="elementor-element elementor-element-591ab7b elementor-widget elementor-widget-tf-title-section"
+                      data-id="591ab7b" data-element_type="widget" data-widget_type="tf-title-section.default">
+                      <div class="elementor-widget-container">
+                        <div id="tf-title-section-591ab7b" class="tf-title-section" data-tabid="591ab7b">
 
-                        <div class="title-section">
+                          <div class="title-section">
 
-                          <h2 class="heading">{{ $category->name }}</h2>
-                          {{-- <p class="descrition">We offer a wide range of services to meet your personal needs</p> --}}
+                            <h2 class="heading">{{ $category->name }}</h2>
+                            {{-- <p class="descrition">We offer a wide range of services to meet your personal needs</p> --}}
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                <div class="elementor-element elementor-element-a3aabe7 e-con-full e-flex e-con e-child"
-                  data-id="a3aabe7" data-element_type="container">
-                  <div class="elementor-element elementor-element-2914f8f elementor-widget elementor-widget-tf-service"
-                    data-id="2914f8f" data-element_type="widget" data-widget_type="tf-service.default">
-                    <div class="elementor-widget-container">
-                      <div class="tf-services-wrap themesflat-services-taxonomy style2" data-tabid="2914f8f">
+                  <div class="elementor-element elementor-element-a3aabe7 e-con-full e-flex e-con e-child"
+                    data-id="a3aabe7" data-element_type="container">
+                    <div class="elementor-element elementor-element-2914f8f elementor-widget elementor-widget-tf-service"
+                      data-id="2914f8f" data-element_type="widget" data-widget_type="tf-service.default">
+                      <div class="elementor-widget-container">
+                        <div class="tf-services-wrap themesflat-services-taxonomy style2" data-tabid="2914f8f">
 
 
 
-                        <div class="wrap-services-post row owl-carousel column-3 ">
-                          @if (isset($category->resources) && count($category->resources) > 0)
-                            @foreach ($category->resources as $resource)
-                              <div class="item">
-                                <div class="services-post " style="min-height: 506.98px;">
-                                  <div class="content">
-                                    <h5 class="title">
-                                      <a
-                                        href="{{ route('web.resource.show', $resource->slug) }}">{{ $resource->title }}</a>
-                                    </h5>
-                                    @if ($resource->type == 'detail')
-                                      <p class="description">{!! Str::limit($resource->description, 80, '...') !!}</p>
-                                    @endif
-                                  </div>
-                                  <div class="featured-post">
-                                    <a href="{{ route('web.resource.show', $resource->slug) }}">
-                                      <img decoding="async" src="{{ asset($resource->thumbnail) }}" alt="image">
-                                    </a>
-                                  </div>
+                          <div class="wrap-services-post row owl-carousel column-3 ">
+                            @if (isset($category->resources) && count($category->resources) > 0)
+                              @foreach ($category->resources as $resource)
+                                <div class="item">
+                                  <div class="services-post " style="min-height: 506.98px;">
+                                    <div class="content">
+                                      <h5 class="title">
+                                        <a
+                                          href="{{ route('web.resource.show', $resource->slug) }}">{{ $resource->title }}</a>
+                                      </h5>
+                                      @if ($resource->type == 'detail')
+                                        <p class="description">{!! Str::limit($resource->description, 80, '...') !!}</p>
+                                      @endif
+                                    </div>
+                                    <div class="featured-post">
+                                      <a href="{{ route('web.resource.show', $resource->slug) }}">
+                                        <img decoding="async" src="{{ asset($resource->thumbnail) }}" alt="image">
+                                      </a>
+                                    </div>
 
-                                  <div class="tf-button-container">
-                                    <a href="{{ route('web.resource.show', $resource->slug) }}" class="tf-button">
-                                      <span>Read more</span>
-                                      <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
+                                    <div class="tf-button-container">
+                                      <a href="{{ route('web.resource.show', $resource->slug) }}" class="tf-button">
+                                        <span>Read more</span>
+                                        <i aria-hidden="true" class="icon-healingy-right1"></i> </a>
+                                    </div>
                                   </div>
                                 </div>
-                              </div>
-                            @endforeach
-                          @endif
+                              @endforeach
+                            @endif
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              @endif
             @endforeach
           @endif
         </div>
