@@ -30,6 +30,11 @@ class TeamController extends Controller
             'phone' => 'required|string|max:20',
             'position' => 'nullable|string|max:255',
             'expertise' => 'nullable|string',
+            'facebook' => 'nullable',
+            'twitter' => 'nullable',
+            'linkedin' => 'nullable',
+            'instagram' => 'nullable',
+            'description' => 'nullable',
         ]);
 
         // Handle image upload
@@ -63,6 +68,11 @@ class TeamController extends Controller
             'phone' => 'required|string|max:20',
             'position' => 'nullable|string|max:255',
             'expertise' => 'nullable|string',
+            'facebook'=> 'nullable',
+            'twitter'=> 'nullable',
+            'linkedin'=> 'nullable',
+            'instagram'=> 'nullable',
+            'description'=> 'nullable',
         ]);
 
         // Handle image upload
