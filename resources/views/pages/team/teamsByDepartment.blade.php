@@ -99,25 +99,27 @@
                                   <img decoding="async" src="{{ asset($team->image) }}" alt="image">
                                   <ul class="list-social">
                                     <li>
-                                      <a href="#"><i class="icon-healingy-facebook"></i></a>
+                                      <a href="{{ $team->facebook ? 'https://' . ltrim($team->facebook, 'https://') : 'https://www.facebook.com' }}"
+                                        target="_blank"><i class="icon-healingy-facebook"></i></a>
                                     </li>
                                     <li>
-                                      <a href="#"><i class="icon-healingy-twitter"></i></a>
+                                      <a href="{{ $team->twitter ? 'https://' . ltrim($team->twitter, 'https://') : 'https://www.twitter.com' }}"
+                                        target="_blank"><i class="icon-healingy-twitter"></i></a>
                                     </li>
                                     <li>
-                                      <a href="#"><i class="icon-healingy-linkedin2"></i></a>
-                                    </li>
-                                    <li>
-                                      <a href="#"><i class="icon-healingy-youtube"></i></a>
+                                      <a href="{{ $team->linkedIn ? 'https://' . ltrim($team->linkedIn, 'https://') : 'https://www.linkedin.com' }}"
+                                        target="_blank">
+                                        <i class="icon-healingy-linkedin2"></i>
+                                      </a>
                                     </li>
                                   </ul>
                                 </div>
                                 <div class="content">
                                   <h5 class="title">
-                                    <a href="{{ route('team.show', $team->id) }}">{{ $team->name }}</a>
+                                    <a href="{{ route('web.team.show', $team->id) }}">{{ $team->name }}</a>
                                   </h5>
                                   <div class="category-therapists">
-                                    <a href="{{ route('team.show', $team->id) }}"
+                                    <a href="{{ route('web.team.show', $team->id) }}"
                                       rel="tag">{{ $team->position }}</a>
                                   </div>
                                 </div>
