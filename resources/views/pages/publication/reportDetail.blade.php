@@ -62,40 +62,24 @@
                         Your
                         Consult </a>
                     </div>
-                    <h4 class="widget-title">More Services</h4>
+                    <h4 class="widget-title">More Reports</h4>
                     <ul class="recent-services clearfix">
-                      <li class="item">
-                        <div class="text">
-                          <h6><a href="index.html" rel="bookmark">Trauma Counseling</a></h6>
-                        </div><!-- /.text -->
-                      </li>
-                      <li class="item">
-                        <div class="text">
-                          <h6><a href="../child-adolescent-therapy-2/index.html" rel="bookmark">Child &#038; Adolescent
-                              Therapy</a></h6>
-                        </div><!-- /.text -->
-                      </li>
-                      <li class="item">
-                        <div class="text">
-                          <h6><a href="../group-therapy-2/index.html" rel="bookmark">Group Therapy</a></h6>
-                        </div><!-- /.text -->
-                      </li>
-                      <li class="item">
-                        <div class="text">
-                          <h6><a href="../couples-therapy-2/index.html" rel="bookmark">Couples Therapy</a></h6>
-                        </div><!-- /.text -->
-                      </li>
-                      <li class="item">
-                        <div class="text">
-                          <h6><a href="../family-therapy-2/index.html" rel="bookmark">Family Therapy</a></h6>
-                        </div><!-- /.text -->
-                      </li>
-                      <li class="item">
-                        <div class="text">
-                          <h6><a href="../individual-counseling-2/index.html" rel="bookmark">Individual Counseling</a>
-                          </h6>
-                        </div><!-- /.text -->
-                      </li>
+                      @if (isset($reports) && count($reports) > 0)
+                        @foreach ($reports as $report)
+                          <li class="item">
+                            <div class="text">
+                              <h6><a href="{{ route('web.report.show', $report->slug) }}"
+                                  rel="bookmark">{{ $report->title }}</a></h6>
+                            </div><!-- /.text -->
+                          </li>
+                        @endforeach
+                      @else
+                        <li class="item">
+                          <div class="text">
+                            <h6><a href="{{ route('web.publication.reports') }}" rel="bookmark">No Reports</a></h6>
+                          </div><!-- /.text -->
+                        </li>
+                      @endif
 
                     </ul>
                   </div>
