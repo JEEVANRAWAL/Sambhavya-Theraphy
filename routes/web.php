@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\web\BlogController;
+use App\Http\Controllers\web\ContactController as WebContactController;
 use App\Http\Controllers\web\DepartmentController;
 use App\Http\Controllers\web\HomePageController;
 use App\Http\Controllers\web\PublicationController;
@@ -41,3 +42,6 @@ Route::get('team/{team}', [TeamController::class, 'show'])->name('web.team.show'
 // blog routes
 Route::get('blogs', [BlogController::class, 'index'])->name('web.blog.index');
 Route::get('blog/{slug}', [BlogController::class, 'show'])->name('web.blog.details');
+
+// contact routes
+Route::get('contact', [WebContactController::class, 'index'])->name('web.contact.index');

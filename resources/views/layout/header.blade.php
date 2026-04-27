@@ -2238,7 +2238,7 @@
                             </li>
                             <li id="menu-item-1847"
                               class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
-                              <a href="{{ route('contact.index') }}">Contact</a>
+                              <a href="{{ route('web.contact.index') }}">Contact</a>
                             </li>
                           </ul>
                         </nav>
@@ -2340,7 +2340,7 @@
                   @endif
                 </li>
                 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
-                  <a href="{{ route('contact.index') }}">Contact</a>
+                  <a href="{{ route('web.contact.index') }}">Contact</a>
                 </li>
               </ul>
             </nav>
