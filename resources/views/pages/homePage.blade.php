@@ -38,7 +38,7 @@
                   <p class="therapy-label">Choose your path</p>
                   <div class="cards-row">
                     <!-- Individual -->
-                    <a href="funnel-slide.html" class="card">
+                    <a data-type="individual" href="funnel-slide.html" class="card">
                       <div class="card-icon">
                         <svg viewBox="0 0 24 24">
                           <path
@@ -55,7 +55,7 @@
                     </a>
 
                     <!-- Couples -->
-                    <a href="#" class="card">
+                    <a data-type="couple" href="#" class="card">
                       <div class="card-icon">
                         <svg viewBox="0 0 24 24">
                           <path
@@ -72,7 +72,7 @@
                     </a>
 
                     <!-- Teen -->
-                    <a href="#" class="card">
+                    <a data-type="teen" href="#" class="card">
                       <div class="card-icon">
                         <svg viewBox="0 0 24 24">
                           <path
@@ -965,3 +965,14 @@
   </div>
   <!-- #main-content -->
 @endsection
+@push('js')
+  <script>
+    const card = document.querySelectorAll('.card');
+    card.forEach((item) => {
+      item.addEventListener('click', () => {
+        let type = item.getAttribute('data-type');
+        localStorage.setItem('type', type);
+      });
+    });
+  </script>
+@endpush
