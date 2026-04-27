@@ -10,6 +10,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\FunnelCategoryController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\TheraphyTypeController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
 
@@ -143,7 +145,18 @@ Route::get('resources/edit/{resource}', [ResourceController::class,'edit'])->nam
 Route::post('resources/update/{resource}', [ResourceController::class,'update'])->name('resource.update');
 Route::get('resources/delete/{resource}', [ResourceController::class,'destroy'])->name('resource.delete');
 
+// theraphy types routes
+Route::get('theraphy-types', [TheraphyTypeController::class,'index'])->name('theraphy-type.index');
+Route::get('theraphy-types/create', [TheraphyTypeController::class,'create'])->name('theraphy-type.create');
+Route::post('theraphy-types/store', [TheraphyTypeController::class,'store'])->name('theraphy-type.store');
+Route::get('theraphy-types/show/{theraphy_type}', [TheraphyTypeController::class,'show'])->name('theraphy-type.show');
+Route::get('theraphy-types/edit/{theraphy_type}', [TheraphyTypeController::class,'edit'])->name('theraphy-type.edit');
+Route::post('theraphy-types/update/{theraphy_type}', [TheraphyTypeController::class,'update'])->name('theraphy-type.update');
+Route::get('theraphy-types/delete/{theraphy_type}', [TheraphyTypeController::class,'destroy'])->name('theraphy-type.delete');
+
+
 // questionary routes
+Route::get('funnel-categories', [FunnelCategoryController::class, 'index'])->name('funnel-category.index');
 Route::get('questionaries', [QuestionaryController::class, 'index'])->name('questionary.index');
 Route::post('questionaries/update', [QuestionaryController::class, 'update'])->name('questionary.update');
 
