@@ -8,7 +8,12 @@ class Theraphy_type extends Model
 {
     protected $fillable = [
         'name',
-        'label'
+        'label',
+        'status',
+    ];
+
+    protected $casts = [
+        'status' => 'boolean',
     ];
 
     public function questionaries()
