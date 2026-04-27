@@ -1,0 +1,13 @@
+@extends('admin.layout.admin-layout')
+@section('body')
+  <x-admin.page-header title="Theraphy Types" />
+  @component('components.admin.data-table', [
+      'values' => $theraphyTypes,
+      'add_route' => 'theraphy-type.create',
+      'view_route' => 'theraphy-type.show',
+      'edit_route' => 'theraphy-type.edit',
+      'delete_route' => 'theraphy-type.delete',
+      'hidden_fields' => ['id', 'created_at', 'updated_at'],
+  ])
+  @endcomponent
+@endsection
