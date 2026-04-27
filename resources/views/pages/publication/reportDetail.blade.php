@@ -76,7 +76,7 @@
                       @else
                         <li class="item">
                           <div class="text">
-                            <h6><a href="{{ route('web.publication.reports') }}" rel="bookmark">No Reports</a></h6>
+                            <h6><a href="{{ route('web.publication.index') }}" rel="bookmark">No Reports</a></h6>
                           </div><!-- /.text -->
                         </li>
                       @endif
