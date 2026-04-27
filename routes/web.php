@@ -10,6 +10,7 @@ use App\Http\Controllers\web\PublicationController;
 use App\Http\Controllers\web\ReportController;
 use App\Http\Controllers\web\ResourceCategoryController;
 use App\Http\Controllers\web\ResourceController;
+use App\Http\Controllers\web\ServiceController;
 use App\Http\Controllers\web\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -45,3 +46,7 @@ Route::get('blog/{slug}', [BlogController::class, 'show'])->name('web.blog.detai
 
 // contact routes
 Route::get('contact', [WebContactController::class, 'index'])->name('web.contact.index');
+
+// service routes
+Route::get('services', [ServiceController::class, 'index'])->name('web.service.index');
+Route::get('service/{id}', [ServiceController::class, 'show'])->name('web.service.show');

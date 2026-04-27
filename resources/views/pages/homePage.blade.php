@@ -441,7 +441,7 @@
                     <div class="elementor-widget-container">
                       <div id="tf-step-6d7b9e2" class="wrap-tf-button" data-tabid="6d7b9e2">
                         <div class="wrap-tf-button2">
-                          <a href="#" class="tf-button2 tf-button3 tf-btn">
+                          <a href="{{ route('web.service.index') }}" class="tf-button2 tf-button3 tf-btn">
                             <span>Explore Our Services</span>
                           </a>
                         </div>
