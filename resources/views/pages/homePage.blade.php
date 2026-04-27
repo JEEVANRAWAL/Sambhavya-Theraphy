@@ -38,7 +38,7 @@
                   <p class="therapy-label">Choose your path</p>
                   <div class="cards-row">
                     <!-- Individual -->
-                    <a data-type="individual" href="funnel-slide.html" class="card">
+                    <a data-type="individual" data-id="1" href="{{ route('web.funnel.index') }}" class="card">
                       <div class="card-icon">
                         <svg viewBox="0 0 24 24">
                           <path
