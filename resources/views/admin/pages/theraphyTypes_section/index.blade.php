@@ -8,6 +8,14 @@
       'edit_route' => 'theraphy-type.edit',
       'delete_route' => 'theraphy-type.delete',
       'hidden_fields' => ['id', 'created_at', 'updated_at'],
+      'custom_render' => [
+          'status' => function ($value, $row) {
+              return view('components.admin.publish', [
+                  'route' => route('theraphy-type.change-status', $row->id),
+                  'data' => $row,
+              ]);
+          },
+      ],
   ])
   @endcomponent
 @endsection

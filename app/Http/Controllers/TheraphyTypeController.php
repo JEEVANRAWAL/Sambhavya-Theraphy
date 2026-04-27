@@ -57,4 +57,12 @@ class TheraphyTypeController extends Controller
         $theraphy_type->delete();
         return redirect()->route('theraphy-type.index')->with('success', 'Theraphy type deleted successfully.');
     }
+
+    public function changeStatus($id)
+    {
+        $theraphy_type = Theraphy_type::find($id);
+        $theraphy_type->status = !$theraphy_type->status;
+        $theraphy_type->save();
+        return redirect()->route('theraphy-type.index')->with('success', 'Theraphy type status updated successfully.');
+    }
 }

@@ -153,6 +153,8 @@ Route::get('theraphy-types/show/{theraphy_type}', [TheraphyTypeController::class
 Route::get('theraphy-types/edit/{theraphy_type}', [TheraphyTypeController::class,'edit'])->name('theraphy-type.edit');
 Route::post('theraphy-types/update/{theraphy_type}', [TheraphyTypeController::class,'update'])->name('theraphy-type.update');
 Route::get('theraphy-types/delete/{theraphy_type}', [TheraphyTypeController::class,'destroy'])->name('theraphy-type.delete');
+Route::get('theraphy-types/change-status/{id}', [TheraphyTypeController::class, 'changeStatus'])->name('theraphy-type.change-status');
+
 
 
 // questionary routes

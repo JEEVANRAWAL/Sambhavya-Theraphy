@@ -832,6 +832,7 @@
 @push('js')
   <script>
     let questions = @json($questionary ?? []);
+    let theraphyTypeId = localStorage.getItem("theraphy_type_id") ?? 0;
 
     let activeId = {{ $questionary[0]->id ?? 0 }};
     let emojiTarget = null; // {qId, optIdx}
@@ -1052,6 +1053,7 @@
         method: 'POST',
         data: {
           questions: JSON.stringify(questions),
+          theraphyTypeId: theraphyTypeId,
           _token: '{{ csrf_token() }}'
         },
         success: function(response) {
