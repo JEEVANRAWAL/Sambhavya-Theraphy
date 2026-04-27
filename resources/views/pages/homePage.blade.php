@@ -476,7 +476,7 @@
                                     {!! $serviceBlog->description !!}
                                   </p>
                                   <div class="tf-button-container">
-                                    <a href="services/trauma-counseling-2/index.html" class="tf-button">
+                                    <a href="{{ route('web.service.show', $serviceBlog->id) }}" class="tf-button">
                                       <span>Read more</span>
                                       <i aria-hidden="true" class="icon-healingy-right1"></i>
                                     </a>
@@ -795,22 +795,23 @@
                     <div class="item">
                       <div class="entry blog-post">
                         <div class="featured-post">
-                          <a href="#">
+                          <a href="{{ route('web.blog.details', $blog->slug) }}">
                             <img decoding="async" src="{{ $blog->thumbnail }}" alt="image" />
                           </a>
                           <div class="post-date-item">
-                            <a href="2024/11/03/index.html">{{ Date::parse($blog->created_at)->format('d') }}
+                            <a>{{ Date::parse($blog->created_at)->format('d') }}
                               {{ Date::parse($blog->created_at)->format('M') }}</a>
                           </div>
                         </div>
 
                         <div class="content">
                           <div class="post-category">
-                            <a href="#" rel="category tag">{{ $blog->tag->name }}</a>
+                            <a rel="category tag">{{ $blog->tag->name }}</a>
                           </div>
 
                           <h5 class="title">
-                            <a href="" title="{{ $blog->title }}">{{ $blog->title }}</a>
+                            <a href="{{ route('web.blog.details', $blog->slug) }}"
+                              title="{{ $blog->title }}">{{ $blog->title }}</a>
                           </h5>
                         </div>
                       </div>
