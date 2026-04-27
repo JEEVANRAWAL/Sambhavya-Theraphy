@@ -13,10 +13,16 @@ class Questionary extends Model
         'type',
         'required',
         'options',
+        'theraphy_type_id',
     ];
 
     protected $casts = [
         'options' => 'array',
         'required' => 'boolean',
     ];
+
+    public function theraphyType()
+    {
+        return $this->belongsTo(Theraphy_type::class,'theraphy_type_id','id');
+    }
 }
