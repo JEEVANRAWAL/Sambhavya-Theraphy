@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\web\BlogController;
 use App\Http\Controllers\web\ContactController as WebContactController;
 use App\Http\Controllers\web\DepartmentController;
+use App\Http\Controllers\web\FunnelController;
 use App\Http\Controllers\web\HomePageController;
 use App\Http\Controllers\web\PublicationController;
 use App\Http\Controllers\web\ReportController;
@@ -50,3 +51,6 @@ Route::get('contact', [WebContactController::class, 'index'])->name('web.contact
 // service routes
 Route::get('services', [ServiceController::class, 'index'])->name('web.service.index');
 Route::get('service/{id}', [ServiceController::class, 'show'])->name('web.service.show');
+
+// funnel routes
+Route::get('funnel', [FunnelController::class, 'index'])->name('web.funnel.index');
