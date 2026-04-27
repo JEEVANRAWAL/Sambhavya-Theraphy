@@ -77,8 +77,14 @@
             data-id="94464d5" data-element_type="widget" data-widget_type="google_maps.default">
             <div class="elementor-widget-container">
               <div class="elementor-custom-embed">
-                <iframe loading="lazy" src="https://maps.app.goo.gl/BvbWhsFWvH9jDzi86"
-                  title="London Eye, London, United Kingdom" aria-label="London Eye, London, United Kingdom"></iframe>
+                @if ($global_organization[0]['extra']['map'])
+                  {!! html_entity_decode($global_organization[0]['extra']['map']) !!}
+                @else
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56516.317136178586!2d85.28493305316962!3d27.708954252217314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198a307baabf%3A0xb5137c1bf18db1ea!2sKathmandu%2044600!5e0!3m2!1sen!2snp!4v1777281206500!5m2!1sen!2snp"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                @endif
               </div>
             </div>
           </div>
@@ -151,7 +157,8 @@
                   <div class="elementor-widget-container">
                     <div class="elementor-button-wrapper">
                       <a class="elementor-button elementor-button-link elementor-size-sm"
-                        href="https://maps.app.goo.gl/DeJsFhJK5xKhDoak8" target="_blank">
+                        href="{{ $global_organization[0]['extra']['map_link'] ?? 'https://maps.app.goo.gl/GVgpgjbGfknhsP1u9' }}"
+                        target="_blank">
                         <span class="elementor-button-content-wrapper">
                           <span class="elementor-button-icon">
                             <i aria-hidden="true" class=" icon-healingy-right"></i> </span>
