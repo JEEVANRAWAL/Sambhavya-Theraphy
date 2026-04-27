@@ -895,7 +895,9 @@
             data-widget_type="button.default">
             <div class="elementor-widget-container">
               <div class="elementor-button-wrapper">
-                <a class="elementor-button elementor-button-link elementor-size-sm" href="#">
+                <a class="elementor-button elementor-button-link elementor-size-sm"
+                  href="{{ $global_organization[0]['extra']['map_link'] ?? 'https://maps.app.goo.gl/GVgpgjbGfknhsP1u9' }}"
+                  target="_blank">
                   <span class="elementor-button-content-wrapper">
                     <span class="elementor-button-icon">
                       <i aria-hidden="true" class="icon-healingy-right"></i>

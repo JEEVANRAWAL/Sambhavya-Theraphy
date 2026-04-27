@@ -200,7 +200,9 @@
                   data-id="0e03533" data-element_type="widget" data-widget_type="button.default">
                   <div class="elementor-widget-container">
                     <div class="elementor-button-wrapper">
-                      <a class="elementor-button elementor-button-link elementor-size-sm" href="#">
+                      <a class="elementor-button elementor-button-link elementor-size-sm"
+                        href="{{ $global_organization[0]['extra']['map_link'] ?? 'https://maps.app.goo.gl/GVgpgjbGfknhsP1u9' }}"
+                        target="_blank">
                         <span class="elementor-button-content-wrapper">
                           <span class="elementor-button-icon">
                             <i aria-hidden="true" class=" icon-healingy-right"></i> </span>
@@ -219,7 +221,7 @@
                   <div class="elementor-element elementor-element-539f134 elementor-widget elementor-widget-heading"
                     data-id="539f134" data-element_type="widget" data-widget_type="heading.default">
                     <div class="elementor-widget-container">
-                      <h3 class="elementor-heading-title elementor-size-default">Contact With Us</h3>
+                      <h3 class="elementor-heading-title elementor-size-default">Connect With Us</h3>
                     </div>
                   </div>
                   <div class="elementor-element elementor-element-bdc1acb elementor-widget elementor-widget-shortcode"
