@@ -1,4 +1,7 @@
 @extends('layout.main')
+@push('css')
+  <link rel="stylesheet" href="{{ asset('web/css/funnel-slideStyle.css') }}">
+@endpush
 @section('content')
   <div class="fh-root">
     <div class="fh-header">
@@ -333,3 +336,6 @@
     </div>
   </div>
 @endsection
+@push('js')
+  <script src="{{ asset('web/js/funnel-slideJavaScript.js') }}"></script>
+@endpush
