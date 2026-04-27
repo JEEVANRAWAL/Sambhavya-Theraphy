@@ -39,10 +39,12 @@ class OrganizationController extends Controller
             'license_no' => 'nullable',
             'need_help_image' => 'nullable',
             'map' => 'nullable',
+            'map_link' => 'nullable',
         ]);
 
         $extra = $organization->extra;
         $extra['map'] = $request->map;
+        $extra['map_link'] = $request->map_link;
 
         $extra['need_help_image'] = $request->need_help_image ? $request->need_help_image->store('organization', 'public') : null;
 
