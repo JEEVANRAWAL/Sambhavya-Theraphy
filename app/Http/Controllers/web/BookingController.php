@@ -18,7 +18,7 @@ class BookingController extends Controller
 
         $booking = Booking::create($data);
 
-        Mail::to($organization->email)->bcc('davidrai441@gmail.com')->send(new QuestionnaireSubmitted($data));
+        Mail::to($organization->email)->send(new QuestionnaireSubmitted($data));
 
         return response()->json(['data' => $booking, 'message' => 'Booking created successfully'], 200);
     }
