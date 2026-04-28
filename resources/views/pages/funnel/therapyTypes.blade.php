@@ -14,7 +14,7 @@
                 @foreach ($theraphy_cards as $theraphy_card)
                   <a data-type="{{ strtolower($theraphy_card->name) }}" data-id="{{ $theraphy_card->id }}"
                     href="{{ route('web.funnel.index', ['theraphy_card_id' => $theraphy_card->id]) }}" class="card"
-                    style="min-width: 300px; max-width: 400px; padding: 50px 30px; transition: transform 0.3s ease;">
+                    style="min-width: 300px; max-width: 400px; padding: 40px 20px; transition: transform 0.3s ease;">
                     <div class="card-icon" style="width: 80px; height: 80px; margin: 0 auto 20px;">
                       @if (strtolower($theraphy_card->name) == 'individual')
                         <svg viewBox="0 0 24 24">
