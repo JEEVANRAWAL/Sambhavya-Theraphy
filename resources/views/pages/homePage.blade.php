@@ -276,7 +276,7 @@
                 <div class="elementor-widget-container">
                   <div id="tf-step-38814ef" class="wrap-tf-button" data-tabid="38814ef">
                     <div class="wrap-tf-button2">
-                      <a href="#" class="tf-button2 tf-button3 tf-btn">
+                      <a href="{{ route('web.about.index') }}" class="tf-button2 tf-button3 tf-btn">
                         <span>Learn More About Us</span>
                       </a>
                     </div>

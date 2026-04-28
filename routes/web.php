@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\web\AboutController;
 use App\Http\Controllers\web\BlogController;
 use App\Http\Controllers\web\BookingController;
 use App\Http\Controllers\web\ContactController as WebContactController;
@@ -63,3 +64,6 @@ Route::get('funnel', [FunnelController::class, 'index'])->name('web.funnel.index
 
 // booking route
 Route::post('booking', [BookingController::class, 'store'])->name('web.booking.store');
+
+// about route
+Route::get('about', [AboutController::class, 'index'])->name('web.about.index');
