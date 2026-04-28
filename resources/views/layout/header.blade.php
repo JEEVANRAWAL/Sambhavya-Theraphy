@@ -1515,74 +1515,69 @@
     /*# sourceURL=themesflat-inline-css-inline-css */
   </style>
   <link rel="stylesheet" id="themesflat-magnific.popup-css"
-    href="{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css?ver=6.9.4') }}" type="text/css"
-    media="all" />
+    href="{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css') }}" type="text/css" media="all" />
   <link rel="stylesheet" id="themesflat-responsive-css"
-    href="{{ asset('wp-content/themes/healingy/css/responsiveb34e.css?ver=6.9.4') }}" type="text/css"
-    media="all" />
+    href="{{ asset('wp-content/themes/healingy/css/responsiveb34e.css') }}" type="text/css" media="all" />
   <link rel="stylesheet" id="elementor-frontend-css"
-    href="{{ asset('wp-content/uploads/elementor/css/custom-frontend.min1d47.css?ver=1773283171') }}" type="text/css"
+    href="{{ asset('wp-content/uploads/elementor/css/custom-frontend.min1d47.css') }}" type="text/css"
     media="all" />
   <link rel="stylesheet" id="elementor-post-17-css"
-    href="{{ asset('wp-content/uploads/elementor/css/post-170197.css?ver=1773284167') }}" type="text/css"
-    media="all" />
+    href="{{ asset('wp-content/uploads/elementor/css/post-170197.css') }}" type="text/css" media="all" />
   <link rel="stylesheet" id="widget-spacer-css"
-    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-spacer.min4a4c.css?ver=3.32.4') }}"
-    type="text/css" media="all" />
+    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-spacer.min4a4c.css') }}" type="text/css"
+    media="all" />
   <link rel="stylesheet" id="widget-heading-css"
-    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-heading.min4a4c.css?ver=3.32.4') }}"
-    type="text/css" media="all" />
+    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-heading.min4a4c.css') }}" type="text/css"
+    media="all" />
   <link rel="stylesheet" id="e-animation-fadeIn-css"
-    href="{{ asset('wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min4a4c.css?ver=3.32.4') }}"
+    href="{{ asset('wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min4a4c.css') }}"
     type="text/css" media="all" />
   <link rel="stylesheet" id="e-animation-fadeInUp-css"
-    href="{{ asset('wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min4a4c.css?ver=3.32.4') }}"
+    href="{{ asset('wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min4a4c.css') }}"
     type="text/css" media="all" />
   <link rel="stylesheet" id="widget-divider-css"
-    href="{{ asset('wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min4a4c.css?ver=3.32.4') }}"
+    href="{{ asset('wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min4a4c.css') }}"
     type="text/css" media="all" />
   <link rel="stylesheet" id="tf-title-section-css"
-    href="{{ asset('wp-content/plugins/plugin-core/assets/css/title-section/tf-title-sectionb34e.css?ver=6.9.4') }}"
+    href="{{ asset('wp-content/plugins/plugin-core/assets/css/title-section/tf-title-sectionb34e.css') }}"
     type="text/css" media="all" />
   <link rel="stylesheet" id="widget-icon-list-css"
-    href="{{ asset('wp-content/uploads/elementor/css/custom-widget-icon-list.min1d47.css?ver=1773283171') }}"
-    type="text/css" media="all" />
+    href="{{ asset('wp-content/uploads/elementor/css/custom-widget-icon-list.min1d47.css') }}" type="text/css"
+    media="all" />
   <link rel="stylesheet" id="widget-image-css"
-    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-image.min4a4c.css?ver=3.32.4') }}" type="text/css"
+    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-image.min4a4c.css') }}" type="text/css"
     media="all" />
   <link rel="stylesheet" id="widget-image-box-css"
-    href="{{ asset('wp-content/uploads/elementor/css/custom-widget-image-box.min1d47.css?ver=1773283171') }}"
-    type="text/css" media="all" />
+    href="{{ asset('wp-content/uploads/elementor/css/custom-widget-image-box.min1d47.css') }}" type="text/css"
+    media="all" />
   <link rel="stylesheet" id="tf-testimonial-css"
-    href="{{ asset('wp-content/plugins/plugin-core/assets/css/testimonial/tf-testimonialb34e.css?ver=6.9.4') }}"
+    href="{{ asset('wp-content/plugins/plugin-core/assets/css/testimonial/tf-testimonialb34e.css') }}"
     type="text/css" media="all" />
   <link rel="stylesheet" id="widget-counter-css"
-    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-counter.min4a4c.css?ver=3.32.4') }}"
-    type="text/css" media="all" />
+    href="{{ asset('wp-content/plugins/elementor/assets/css/widget-counter.min4a4c.css') }}" type="text/css"
+    media="all" />
   <link rel="stylesheet" id="tf-posts-css"
-    href="{{ asset('wp-content/plugins/plugin-core/assets/css/posts/tf-postsb34e.css?ver=6.9.4') }}" type="text/css"
+    href="{{ asset('wp-content/plugins/plugin-core/assets/css/posts/tf-postsb34e.css') }}" type="text/css"
     media="all" />
   <link rel="stylesheet" id="elementor-post-1168-css"
-    href="{{ asset('wp-content/uploads/elementor/css/post-1168b86f.css?ver=1773284989') }}" type="text/css"
-    media="all" />
+    href="{{ asset('wp-content/uploads/elementor/css/post-1168b86f.css') }}" type="text/css" media="all" />
   <link rel="stylesheet" id="tf-toolbar-font-css"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans%3Aital%2Cwght%400%2C200..800%3B1%2C200..800&amp;display=swap&amp;ver=1.0"
     type="text/css" media="all" />
   <link rel="stylesheet" id="tf-main-post-type-css"
-    href="{{ asset('wp-content/plugins/plugin-core/assets/css/tf-main-post-type68b3.css?ver=1') }}" type="text/css"
+    href="{{ asset('wp-content/plugins/plugin-core/assets/css/tf-main-post-type68b3.css') }}" type="text/css"
     media="all" />
   <link rel="stylesheet" id="elementor-gf-local-archivo-css"
-    href="{{ asset('wp-content/uploads/elementor/google-fonts/css/archivo4702.css?ver=1754275140') }}"
-    type="text/css" media="all" />
-  <link rel="stylesheet" id="elementor-gf-local-plusjakartasans-css"
-    href="{{ asset('wp-content/uploads/elementor/google-fonts/css/plusjakartasans71ca.css?ver=1754275150') }}"
-    type="text/css" media="all" />
-  <link rel="stylesheet" id="elementor-icons-theme_icon_extend-css"
-    href="{{ asset('wp-content/themes/healingy/css/icon-healingy8a54.css?ver=1.0.0') }}" type="text/css"
+    href="{{ asset('wp-content/uploads/elementor/google-fonts/css/archivo4702.css') }}" type="text/css"
     media="all" />
-  <script type="text/javascript" src="{{ asset('wp-includes/js/jquery/jquery.minf43b.js?ver=3.7.1') }}"
-    id="jquery-core-js"></script>
-  <script type="text/javascript" src="{{ asset('wp-includes/js/jquery/jquery-migrate.min5589.js?ver=3.4.1') }}"
+  <link rel="stylesheet" id="elementor-gf-local-plusjakartasans-css"
+    href="{{ asset('wp-content/uploads/elementor/google-fonts/css/plusjakartasans71ca.css') }}" type="text/css"
+    media="all" />
+  <link rel="stylesheet" id="elementor-icons-theme_icon_extend-css"
+    href="{{ asset('wp-content/themes/healingy/css/icon-healingy8a54.css') }}" type="text/css" media="all" />
+  <script type="text/javascript" src="{{ asset('wp-includes/js/jquery/jquery.minf43b.js') }}" id="jquery-core-js">
+  </script>
+  <script type="text/javascript" src="{{ asset('wp-includes/js/jquery/jquery-migrate.min5589.js') }}"
     id="jquery-migrate-js"></script>
 
   <link rel="canonical" href="{{ url()->current() }}" />
@@ -2294,7 +2289,7 @@
                 </li>
                 <li
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13">
-                  <a href="#">Publications</a>
+                  <a href="{{ route('web.publication.index') }}">Publications</a>
                   @if (isset($global_publications) && count($global_publications) > 0)
                     <ul class="sub-menu">
                       @foreach ($global_publications as $publication)
@@ -2308,7 +2303,7 @@
                 </li>
                 <li
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
-                  <a href="#">Resources</a>
+                  <a href="{{ route('web.resourceCategory.index') }}">Resources</a>
                   @if (isset($global_resourceCategories) && count($global_resourceCategories) > 0)
                     <ul class="sub-menu">
                       @foreach ($global_resourceCategories as $category)
@@ -2326,7 +2321,7 @@
                 </li>
                 <li id="menu-item-12"
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
-                  <a href="#">Teams</a>
+                  <a href="{{ route('web.department.index') }}">Teams</a>
                   @if (isset($global_departments) && count($global_departments) > 0)
                     <ul class="sub-menu">
                       @foreach ($global_departments as $department)
@@ -2385,8 +2380,6 @@
             <div id="logo-mobi" class="logo">
               <a href="{{ route('home.index') }}"
                 title="Healingy &#8211; Therapy &amp; Counseling Psychologist WordPress">
-                <img class="site-logo" src="wp-content/themes/healingy/images/logo.png"
-                  alt="Healingy &#8211; Therapy &amp; Counseling Psychologist WordPress" />
               </a>
             </div>
             <div class="button-close-search">
@@ -2396,7 +2389,8 @@
           <form role="search" method="get" class="search-form" action="{{ route('web.search.index') }}">
             <label>
               <span class="screen-reader-text">Search for:</span>
-              <input type="search" value="{{ request('q') }}" name="q" class="s" placeholder="Search…" />
+              <input type="search" value="{{ request('q') }}" name="q" class="s"
+                placeholder="Search…" />
             </label>
             <button type="submit" class="search-submit">
               <i class="icon-healingy-search"></i>
