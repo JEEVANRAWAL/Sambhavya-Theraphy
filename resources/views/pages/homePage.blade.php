@@ -368,7 +368,7 @@
                       <div id="tf-step-ec6ea0a" class="wrap-tf-button" data-tabid="ec6ea0a">
                         <div class="wrap-tf-button2">
                           <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-button3 tf-btn">
-                            <span>Contact Us Now</span>
+                            <span>Get Your Consult</span>
                           </a>
                         </div>
                       </div>
