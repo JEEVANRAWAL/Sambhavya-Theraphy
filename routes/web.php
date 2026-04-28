@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\web\BlogController;
+use App\Http\Controllers\web\BookingController;
 use App\Http\Controllers\web\ContactController as WebContactController;
 use App\Http\Controllers\web\DepartmentController;
 use App\Http\Controllers\web\FunnelController;
@@ -54,3 +55,6 @@ Route::get('service/{id}', [ServiceController::class, 'show'])->name('web.servic
 
 // funnel routes
 Route::get('funnel', [FunnelController::class, 'index'])->name('web.funnel.index');
+
+// booking route
+Route::post('booking', [BookingController::class, 'store'])->name('web.booking.store');
