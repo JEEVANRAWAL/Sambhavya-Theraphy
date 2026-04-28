@@ -2257,7 +2257,7 @@
                         </div>
                       </div> -->
                     <!-- /.header-modal-menu-left-btn -->
-                    <a class="tf-btn" href="#"><span>Get Your Consult!</span></a>
+                    <a class="tf-btn" href="{{ route('web.funnel.types') }}"><span>Get Your Consult!</span></a>
                   </div>
                   <div class="btn-menu">
                     <span class="line-1"></span>

@@ -367,7 +367,7 @@
                     <div class="elementor-widget-container">
                       <div id="tf-step-ec6ea0a" class="wrap-tf-button" data-tabid="ec6ea0a">
                         <div class="wrap-tf-button2">
-                          <a href="#" class="tf-button2 tf-button3 tf-btn">
+                          <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-button3 tf-btn">
                             <span>Contact Us Now</span>
                           </a>
                         </div>
