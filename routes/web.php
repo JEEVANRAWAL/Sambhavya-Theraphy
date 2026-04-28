@@ -54,6 +54,7 @@ Route::get('services', [ServiceController::class, 'index'])->name('web.service.i
 Route::get('service/{id}', [ServiceController::class, 'show'])->name('web.service.show');
 
 // funnel routes
+Route::get('funnel/types', [FunnelController::class, 'therapyTypes'])->name('web.funnel.types');
 Route::get('funnel', [FunnelController::class, 'index'])->name('web.funnel.index');
 
 // booking route
