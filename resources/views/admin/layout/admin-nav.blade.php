@@ -1,6 +1,36 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
   <ul class="nav">
 
+    <li class="nav-item @if (str_contains(url()->current(), route('dashboard'))) active @endif">
+      <a class="nav-link" href="{{ route('dashboard') }}" style="display:flex; justify-content:space-between;">
+        <span class="menu-title">Dashboard</span>
+        <i class="mdi mdi-home"></i>
+      </a>
+    </li>
+
+    <li class="nav-item @if (str_contains(url()->current(), route('theraphy-type.index'))) active @endif">
+      <a class="nav-link" href="{{ route('theraphy-type.index') }}"
+        style="display:flex; justify-content:space-between;">
+        <span class="menu-title">Theraphy Types</span>
+        <i class="mdi mdi-book"></i>
+      </a>
+    </li>
+
+    <li class="nav-item @if (str_contains(url()->current(), route('funnel-category.index'))) active @endif">
+      <a class="nav-link" href="{{ route('funnel-category.index') }}"
+        style="display:flex; justify-content:space-between;">
+        <span class="menu-title">Questionaire</span>
+        <i class="mdi mdi-book"></i>
+      </a>
+    </li>
+
+    <li class="nav-item @if (str_contains(url()->current(), route('booking.index'))) active @endif">
+      <a class="nav-link" href="{{ route('booking.index') }}" style="display:flex; justify-content:space-between;">
+        <span class="menu-title">Bookings</span>
+        <i class="mdi mdi-calendar-check"></i>
+      </a>
+    </li>
+
     <li class="nav-item">
       <a class="nav-link" data-bs-toggle="collapse" href="#cmsMenu" role="button" aria-expanded="false"
         aria-controls="cmsMenu" style="display:flex; justify-content:space-between;">
@@ -83,38 +113,6 @@
         </ul>
       </div>
 
-    </li>
-    <li class="nav-item @if (str_contains(url()->current(), route('dashboard'))) active @endif">
-      <a class="nav-link" href="{{ route('dashboard') }}" style="display:flex; justify-content:space-between;">
-        <span class="menu-title">Dashboard</span>
-        <i class="mdi mdi-home"></i>
-      </a>
-    </li>
-    <li class="nav-item @if (str_contains(url()->current(), route('theraphy-type.index'))) active @endif">
-      <a class="nav-link" href="{{ route('theraphy-type.index') }}"
-        style="display:flex; justify-content:space-between;">
-        <span class="menu-title">Theraphy Types</span>
-        <i class="mdi mdi-book"></i>
-      </a>
-    </li>
-    {{-- <li class="nav-item @if (str_contains(url()->current(), route('questionary.index'))) active @endif">
-            <a class="nav-link" href="{{ route('questionary.index') }}" style="display:flex; justify-content:space-between;">
-                <span class="menu-title">Questionary</span>
-                <i class="mdi mdi-book"></i>
-            </a>
-        </li> --}}
-    <li class="nav-item @if (str_contains(url()->current(), route('funnel-category.index'))) active @endif">
-      <a class="nav-link" href="{{ route('funnel-category.index') }}"
-        style="display:flex; justify-content:space-between;">
-        <span class="menu-title">Questionary</span>
-        <i class="mdi mdi-book"></i>
-      </a>
-    </li>
-    <li class="nav-item @if (str_contains(url()->current(), route('booking.index'))) active @endif">
-      <a class="nav-link" href="{{ route('booking.index') }}" style="display:flex; justify-content:space-between;">
-        <span class="menu-title">Bookings</span>
-        <i class="mdi mdi-calendar-check"></i>
-      </a>
     </li>
   </ul>
 </nav>
