@@ -12,6 +12,7 @@ class Booking extends Model
         'phone',
         'address',
         'report',
+        'booking_type',
     ];
 
     protected $casts = [
