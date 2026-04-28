@@ -2393,10 +2393,10 @@
               <i class="icon-healingy-Plus"></i>
             </div>
           </div>
-          <form role="search" method="get" class="search-form" action="#">
+          <form role="search" method="get" class="search-form" action="{{ route('web.search.index') }}">
             <label>
               <span class="screen-reader-text">Search for:</span>
-              <input type="search" value="" name="s" class="s" placeholder="Search…" />
+              <input type="search" value="{{ request('q') }}" name="q" class="s" placeholder="Search…" />
             </label>
             <button type="submit" class="search-submit">
               <i class="icon-healingy-search"></i>
