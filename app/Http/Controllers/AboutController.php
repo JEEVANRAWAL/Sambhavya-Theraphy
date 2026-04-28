@@ -18,7 +18,18 @@ class AboutController extends Controller
         $validatedData = $request->validate([
             'about_heading' => 'required|string|max:255',
             'about_content' => 'required|string',
+            'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:20048',
+            'our_mission' => 'required|string',
+            'our_vision' => 'required|string',
         ]);
+
+        if($request->hasFile('thumbnail'))
+        {
+            $file = $request->file('thumbnail');
+            $filename = time() .'.'. $file->getClientOriginalExtension();
+            $path = $file->storeAs('about_thumbnails', $filename, 'public');
+            $validatedData['thumbnail'] = 'storage/' . $path;
+        }
 
         try {
             $about->update($validatedData);
