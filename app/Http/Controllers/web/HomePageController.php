@@ -14,6 +14,7 @@ use App\Models\Publication;
 use App\Models\Resource_Category;
 use App\Models\Service;
 use App\Models\Testimonial;
+use App\Models\Theraphy_type;
 use App\Models\Why_choose_us;
 use Illuminate\Http\Request;
 
@@ -29,8 +30,9 @@ class HomePageController extends Controller
         $howWeWork = HowWeWork_step::all()->sortBy('order');
         $testimonials = Testimonial::all();
         $blogs = Blog::all()->sortByDesc('created_at')->take(4);
+        $theraphy_cards = Theraphy_type::where('status', '1')->get();
 
         
-        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs'));
+        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs', 'theraphy_cards'));
     }
 }
