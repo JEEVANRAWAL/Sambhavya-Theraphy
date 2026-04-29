@@ -1606,20 +1606,8 @@
   </style>
 
   <!-- favicons icon -->
-  <!-- <link
-      rel="icon"
-      href="wp-content/uploads/2024/10/Group-35015-1-150x150.png"
-      sizes="32x32"
-    />
-    <link
-      rel="icon"
-      href="wp-content/uploads/2024/10/Group-35015-1-300x300.png"
-      sizes="192x192"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="wp-content/uploads/2024/10/Group-35015-1-300x300.png"
-    /> -->
+  <link rel="icon" href="{{ asset('web/logo/favicon_16x16.png') }}" sizes="32x32" />
+  <link rel="icon" href="{{ asset('web/logo/favicon_32x32.png') }}" sizes="192x192" />
   <!-- <meta
       name="msapplication-TileImage"
       content="https://healingywp.themesflat.com/wp-content/uploads/2024/10/Group-35015-1-300x300.png"
@@ -2159,16 +2147,10 @@
                     <div id="logo" class="logo">
                       <a href="{{ route('home.index') }}"
                         title="Sambhavya &#8211; Therapy &amp; Counseling Psychologist">
-                        <!-- <img
-                            class="site-logo"
-                            src="wp-content/themes/healingy/images/logo.png"
-                            alt="Healingy &#8211; Therapy &amp; Counseling Psychologist WordPress"
-                          /> -->
-                        <!-- <img
-                            class="site-logo-fixed"
-                            src="wp-content/themes/healingy/images/logo.png"
-                            alt="logo-fixed"
-                          /> -->
+                        <img class="site-logo" src="{{ asset('web/logo/thumbnail_100x100.png') }}"
+                          alt="Healingy &#8211; Therapy &amp; Counseling Psychologist WordPress" />
+                        <img class="site-logo-fixed" src="{{ asset('web/logo/thumbnail_100x100.png') }}"
+                          alt="logo-fixed" />
                       </a>
                     </div>
                   </div>
@@ -2378,8 +2360,7 @@
         <div class="search-content">
           <div class="top-inner-search">
             <div id="logo-mobi" class="logo">
-              <a href="{{ route('home.index') }}"
-                title="Healingy &#8211; Therapy &amp; Counseling Psychologist WordPress">
+              <a href="{{ route('home.index') }}" title="Sambhavya &#8211; Therapy &amp; Counseling Psychologist">
               </a>
             </div>
             <div class="button-close-search">

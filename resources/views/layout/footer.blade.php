@@ -15,15 +15,8 @@
                 <div class="wp-block-group">
                   <div class="wp-block-group__inner-container">
                     <figure class="wp-block-image size-full is-resized">
-                      <!-- <img
-                              decoding="async"
-                              width="288"
-                              height="60"
-                              src="wp-content/uploads/2024/11/Logo-1-1.png"
-                              alt=""
-                              class="wp-image-2724"
-                              style="width: 305px; height: auto"
-                            /> -->
+                      <img decoding="async" width="288" height="60" src="{{ asset('web/logo/footer-logo2.png') }}"
+                        alt="" class="wp-image-2724" style="width: 305px; height: auto" />
                     </figure>
 
                     <p>

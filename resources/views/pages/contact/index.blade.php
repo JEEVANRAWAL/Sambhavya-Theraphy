@@ -92,8 +92,10 @@
         <div class="elementor-element elementor-element-41d77cc e-flex e-con-boxed e-con e-parent" data-id="41d77cc"
           data-element_type="container">
           <div class="e-con-inner">
-            <div class="elementor-element elementor-element-755b150 e-con-full e-flex e-con e-child" data-id="755b150"
-              data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+            <div
+              class="elementor-element elementor-element-755b150 e-con-full e-flex e-con e-child contact-container-wrapper"
+              data-id="755b150" data-element_type="container"
+              data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
               <div class="elementor-element elementor-element-d55b45c e-con-full e-flex e-con e-child" data-id="d55b45c"
                 data-element_type="container">
                 <div class="elementor-element elementor-element-4bd95dd e-con-full e-flex e-con e-child"
@@ -101,20 +103,22 @@
                   <div class="elementor-element elementor-element-a788467 elementor-widget elementor-widget-heading"
                     data-id="a788467" data-element_type="widget" data-widget_type="heading.default">
                     <div class="elementor-widget-container">
-                      <h2 class="elementor-heading-title elementor-size-default">Book a Consultation</h2>
+                      <h2 class="elementor-heading-title elementor-size-default sub-title">Book a Consultation</h2>
                     </div>
                   </div>
                   <div class="elementor-element elementor-element-cf60804 elementor-widget elementor-widget-heading"
                     data-id="cf60804" data-element_type="widget" data-widget_type="heading.default">
                     <div class="elementor-widget-container">
-                      <h3 class="elementor-heading-title elementor-size-default">Free Consultation - Begin Your Sambhavya
+                      <h3 class="elementor-heading-title elementor-size-default heading">Free Consultation - Begin Your
+                        Sambhavya
                         Journey</h3>
                     </div>
                   </div>
                   <div class="elementor-element elementor-element-441bc25 elementor-widget elementor-widget-text-editor"
                     data-id="441bc25" data-element_type="widget" data-widget_type="text-editor.default">
                     <div class="elementor-widget-container">
-                      <p>Connect with a dedicated specialist today and take the first step towards a healthier, more
+                      <p class="descrition">Connect with a dedicated specialist today and take the first step towards a
+                        healthier, more
                         fulfilling life.</p>
                     </div>
                   </div>

@@ -140,6 +140,26 @@ body .copyright span{
   color: #fff !important;
 }
 
+body .page-header .overlay{
+  background-color: #001d3d !important;
+}
+
+body .page-header  h1, body .page-header span{
+  color: #fff !important;
+}
+
+body .banner-btn{
+  background-color: #fff !important;
+}
+
+body .banner-btn span{
+  color: #001d3d !important;
+}
+
+body .banner-btn:hover span{
+  color: #fff !important;
+}
+
 
 nav ul li a,
 h1,
@@ -164,3 +184,24 @@ h2
 .banner-bg h6 {
   color: #fff !important;
 }
+
+body .entry-box-title a{
+  color: #001d3d !important;
+}
+
+body .post-meta a{
+  color: #011d49 !important;
+}
+
+body .pagination .page-numbers{
+  background-color: #001d3d !important;
+  color: #fff !important;
+}
+
+/* body .sidebar .widget-recent-services{
+  background-color: #001d3d !important;
+}
+
+body .sidebar .widget-recent-services a, body .sidebar .widget-recent-services i, body .sidebar .widget-recent-services h5, body .sidebar .widget-recent-services h4, body .sidebar .widget-recent-services li{
+  color: #fff !important;
+} */

@@ -218,7 +218,7 @@
                         <div class="elementor-widget-container">
                           <div id="tf-step-f86a57c" class="wrap-tf-button" data-tabid="f86a57c">
                             <div class="wrap-tf-button2">
-                              <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-btn">
+                              <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-btn banner-btn">
                                 <span>Book a Consultation<i aria-hidden="true" class="icon-healingy-right"></i></span>
                               </a>
                             </div>

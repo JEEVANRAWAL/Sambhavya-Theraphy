@@ -126,8 +126,10 @@
         <div class="elementor-element elementor-element-5ec0a66 e-flex e-con-boxed e-con e-parent" data-id="5ec0a66"
           data-element_type="container">
           <div class="e-con-inner">
-            <div class="elementor-element elementor-element-3c1e7b5 e-con-full e-flex e-con e-child" data-id="3c1e7b5"
-              data-element_type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+            <div
+              class="elementor-element elementor-element-3c1e7b5 e-con-full e-flex e-con e-child contact-container-wrapper"
+              data-id="3c1e7b5" data-element_type="container"
+              data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
               <div class="elementor-element elementor-element-4545e84 e-con-full e-flex e-con e-child" data-id="4545e84"
                 data-element_type="container">
                 <div
