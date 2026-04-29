@@ -2101,7 +2101,7 @@
 
   <div class="themesflat-boxed">
     <div class="header-boxed">
-      <div class="themesflat-top style-01">
+      <div class="themesflat-top style-01" style="color: #011d49 !important;">
         <div class="container-full">
           @if (isset($global_organization) && count($global_organization) > 0)
             <div class="row">

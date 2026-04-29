@@ -159,8 +159,9 @@
           @endif
 
           @if (isset($bannerSection) && Count($bannerSection) > 0)
-            <div class="elementor-element elementor-element-ece5742 e-flex e-con-boxed e-con e-child" data-id="ece5742"
-              data-element_type="container" data-settings='{"background_background":"classic"}' style="padding: 50px">
+            <div class="elementor-element elementor-element-ece5742 e-flex e-con-boxed e-con e-child banner-bg"
+              data-id="ece5742" data-element_type="container" data-settings='{"background_background":"classic"}'
+              style="padding: 50px">
               <div class="custom-shape-divider-top-1776759025">
                 <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
                   preserveAspectRatio="none">
@@ -276,7 +277,7 @@
                 <div class="elementor-widget-container">
                   <div id="tf-step-38814ef" class="wrap-tf-button" data-tabid="38814ef">
                     <div class="wrap-tf-button2">
-                      <a href="{{ route('web.about.index') }}" class="tf-button2 tf-button3 tf-btn">
+                      <a href="{{ route('web.about.index') }}" class="tf-button2 tf-button3 tf-btn about-us-btn">
                         <span>Learn More About Us</span>
                       </a>
                     </div>
@@ -367,7 +368,7 @@
                     <div class="elementor-widget-container">
                       <div id="tf-step-ec6ea0a" class="wrap-tf-button" data-tabid="ec6ea0a">
                         <div class="wrap-tf-button2">
-                          <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-button3 tf-btn">
+                          <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-button3 tf-btn whychoose-btn">
                             <span>Get Your Consult</span>
                           </a>
                         </div>
@@ -391,8 +392,8 @@
           </div>
         @endif
         @if (isset($serviceBlogs) && Count($serviceBlogs) > 0)
-          <div class="elementor-element elementor-element-9bef10b e-flex e-con-boxed e-con e-parent" data-id="9bef10b"
-            data-element_type="container" data-settings='{"background_background":"classic"}'>
+          <div class="elementor-element elementor-element-9bef10b e-flex e-con-boxed e-con e-parent whatwedo-container"
+            data-id="9bef10b" data-element_type="container" data-settings='{"background_background":"classic"}'>
             <div class="e-con-inner">
               <div class="elementor-element elementor-element-6b2fa4c e-con-full e-flex e-con e-child" data-id="6b2fa4c"
                 data-element_type="container">
@@ -429,7 +430,7 @@
                     <div class="elementor-widget-container">
                       <div id="tf-step-6d7b9e2" class="wrap-tf-button" data-tabid="6d7b9e2">
                         <div class="wrap-tf-button2">
-                          <a href="{{ route('web.service.index') }}" class="tf-button2 tf-button3 tf-btn">
+                          <a href="{{ route('web.service.index') }}" class="tf-button2 tf-button3 tf-btn whatWeDo-btn">
                             <span>Explore Our Services</span>
                           </a>
                         </div>
@@ -537,7 +538,7 @@
                       class="elementor-element elementor-element-8ffb8b8 animated-slow elementor-invisible elementor-widget elementor-widget-heading"
                       data-id="8ffb8b8" data-element_type="widget" data-settings='{"_animation":"fadeIn"}'
                       data-widget_type="heading.default">
-                      <div class="elementor-widget-container">
+                      <div class="elementor-widget-container counter-container">
                         <p class="elementor-heading-title elementor-size-default">
                           {{ $howWorkItem->order }}
                         </p>
@@ -577,8 +578,9 @@
   </div>
   @endif
   @if (isset($testimonials) && Count($testimonials) > 0)
-    <div class="elementor-element elementor-element-35eb822 e-flex e-con-boxed e-con e-parent" data-id="35eb822"
-      data-element_type="container" data-settings='{"background_background":"classic"}'>
+    <div
+      class="elementor-element elementor-element-35eb822 e-flex e-con-boxed e-con e-parent testimonial-content-wrapper"
+      data-id="35eb822" data-element_type="container" data-settings='{"background_background":"classic"}'>
       <div class="e-con-inner">
         <div class="elementor-element elementor-element-472c0f5 e-con-full e-flex e-con e-child" data-id="472c0f5"
           data-element_type="container">
@@ -762,7 +764,7 @@
               <div id="tf-title-section-f48fb74" class="tf-title-section" data-tabid="f48fb74">
                 <div class="title-section">
                   <div class="sub-title">Favourite Topics</div>
-                  <h2 class="heading">Healingy Blog & Resources</h2>
+                  <h2 class="heading">Sambhavya Blog & Resources</h2>
                   <p class="descrition">
                     Your go-to source for mental health insights, tools,
                     and advice.
@@ -816,8 +818,8 @@
   <div class="elementor-element elementor-element-ae37c95 e-flex e-con-boxed e-con e-parent" data-id="ae37c95"
     data-element_type="container">
     <div class="e-con-inner">
-      <div class="elementor-element elementor-element-26668c5 e-con-full e-flex e-con e-child" data-id="26668c5"
-        data-element_type="container" data-settings='{"background_background":"classic"}'>
+      <div class="elementor-element elementor-element-26668c5 e-con-full e-flex e-con e-child contact-container-wrapper"
+        data-id="26668c5" data-element_type="container" data-settings='{"background_background":"classic"}'>
         <div class="elementor-element elementor-element-eca8b6c e-con-full e-flex e-con e-child" data-id="eca8b6c"
           data-element_type="container">
           <div
