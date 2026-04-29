@@ -65,35 +65,31 @@
                   <ul id="menu-footer-2" class="menu">
                     <li id="menu-item-2221"
                       class="menu-item menu-item-type-post_type menu-item-object-services menu-item-2221">
-                      <a href="#">Individual Therapy</a>
+                      <a>Individual Therapy</a>
                     </li>
                     <li id="menu-item-2222"
                       class="menu-item menu-item-type-post_type menu-item-object-services menu-item-2222">
-                      <a href="#">Couples Therapy</a>
+                      <a>Couples Therapy</a>
                     </li>
                     <li id="menu-item-2223"
                       class="menu-item menu-item-type-post_type menu-item-object-services menu-item-2223">
-                      <a href="#">Teen Therapy</a>
+                      <a>Teen Therapy</a>
                     </li>
                   </ul>
                 </div>
               </div>
               <div id="nav_menu-6" class="widget widget_nav_menu">
-                <h4 class="widget-title">Our Therapists</h4>
+                <h4 class="widget-title">Our Teams</h4>
                 <div class="menu-footer-1-container">
                   <ul id="menu-footer-1" class="menu">
-                    <li id="menu-item-2218"
-                      class="menu-item menu-item-type-post_type menu-item-object-therapists menu-item-2218">
-                      <a href="therapists/dr-robert-evans/index.html">Dr. Robert Evans</a>
-                    </li>
-                    <li id="menu-item-2219"
-                      class="menu-item menu-item-type-post_type menu-item-object-therapists menu-item-2219">
-                      <a href="therapists/dr-lisa-thompson/index.html">Dr. Lisa Thompson</a>
-                    </li>
-                    <li id="menu-item-2220"
-                      class="menu-item menu-item-type-post_type menu-item-object-therapists menu-item-2220">
-                      <a href="therapists/dr-james-mcavoy/index.html">Dr. James Mcavoy</a>
-                    </li>
+                    @if (isset($global_teams) && count($global_teams) > 0)
+                      @foreach ($global_teams as $global_team)
+                        <li id="menu-item-2218"
+                          class="menu-item menu-item-type-post_type menu-item-object-therapists menu-item-2218">
+                          <a href="{{ route('web.team.show', $global_team['id']) }}">{{ $global_team['name'] }}</a>
+                        </li>
+                      @endforeach
+                    @endif
                   </ul>
                 </div>
               </div>
