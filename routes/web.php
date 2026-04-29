@@ -19,7 +19,7 @@ use App\Http\Controllers\web\TeamController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/nag/login', [AuthController::class, 'login'])->name('login');
+Route::get('/sambhavya-admin/login', [AuthController::class, 'login'])->name('login');
 
 Route::post('authenticate', [AuthController::class, 'authentication'])->name('admin.auth');
 
