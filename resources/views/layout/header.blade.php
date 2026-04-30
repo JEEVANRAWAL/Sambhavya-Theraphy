@@ -32,12 +32,12 @@
   <link rel="stylesheet" href="{{ asset('web/css/fontGlobal.css') }}" />
 
   <link rel="stylesheet" id="iziModal-css"
-    href="{{ asset('wp-content/plugins/plugin-core/post-format/assets/css/iziModalb34e.css?ver=6.9.4') }}"
-    type="text/css" media="all" />
-  <link rel="stylesheet" id="tfc-animated-css"
-    href="{{ asset('wp-content/plugins/plugin-core/assets/css/tf-animatedb34e.css?ver=6.9.4') }}" type="text/css"
+    href="{{ asset('wp-content/plugins/plugin-core/post-format/assets/css/iziModalb34e.css') }}" type="text/css"
     media="all" />
-  <link rel="stylesheet" id="bootstrap-css" href="{{ asset('wp-content/themes/healingy/css/bootstrap68b3.css?ver=1') }}"
+  <link rel="stylesheet" id="tfc-animated-css"
+    href="{{ asset('wp-content/plugins/plugin-core/assets/css/tf-animatedb34e.css') }}" type="text/css"
+    media="all" />
+  <link rel="stylesheet" id="bootstrap-css" href="{{ asset('wp-content/themes/healingy/css/bootstrap68b3.css') }}"
     type="text/css" media="all" />
   <style id="wp-emoji-styles-inline-css" type="text/css">
     img.wp-smiley,
@@ -415,23 +415,22 @@
   </style>
 
   <link rel="stylesheet" id="contact-form-7-css"
-    href="{{ asset('wp-content/plugins/contact-form-7/includes/css/styles658f.css?ver=6.1.2') }}" type="text/css"
+    href="{{ asset('wp-content/plugins/contact-form-7/includes/css/styles658f.css') }}" type="text/css"
     media="all" />
   <link rel="stylesheet" id="themesflat-theme-slug-fonts-css"
     href="https://fonts.googleapis.com/css?family=Archivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C400%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C600%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C400%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C400%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C600%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C600%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C500%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C400%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C600%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C600%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C400%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C400%7CArchivo%3A100%2C200%2C300%2C400%2C500%2C600%2C700%2C900%2C400"
     type="text/css" media="all" />
   <link rel="stylesheet" id="icon-healingy-css"
-    href="{{ asset('wp-content/themes/healingy/css/icon-healingyb34e.css?ver=6.9.4') }}" type="text/css"
-    media="all" />
+    href="{{ asset('wp-content/themes/healingy/css/icon-healingyb34e.css') }}" type="text/css" media="all" />
   <link rel="stylesheet" id="owl-carousel-css"
-    href="{{ asset('wp-content/plugins/plugin-core/assets/css/owl.carousel.minb34e.css?ver=6.9.4') }}" type="text/css"
+    href="{{ asset('wp-content/plugins/plugin-core/assets/css/owl.carousel.minb34e.css') }}" type="text/css"
     media="all" />
   <link rel="stylesheet" id="themesflat-animated-css"
-    href="{{ asset('wp-content/themes/healingy/css/animatedb34e.css?ver=6.9.4') }}" type="text/css" media="all" />
-  <link rel="stylesheet" id="themesflat-main-css"
-    href="{{ asset('wp-content/themes/healingy/css/mainb34e.css?ver=6.9.4') }}" type="text/css" media="all" />
+    href="{{ asset('wp-content/themes/healingy/css/animatedb34e.css') }}" type="text/css" media="all" />
+  <link rel="stylesheet" id="themesflat-main-css" href="{{ asset('wp-content/themes/healingy/css/mainb34e.css') }}"
+    type="text/css" media="all" />
   <link rel="stylesheet" id="themesflat-inline-css-css"
-    href="{{ asset('wp-content/themes/healingy/css/inline-cssb34e.css?ver=6.9.4') }}" type="text/css" media="all" />
+    href="{{ asset('wp-content/themes/healingy/css/inline-cssb34e.css') }}" type="text/css" media="all" />
   <style id="themesflat-inline-css-inline-css" type="text/css">
     #themesflat-content {
       padding-top: 80px;
@@ -2148,7 +2147,7 @@
                       <a href="{{ route('home.index') }}"
                         title="Sambhavya &#8211; Therapy &amp; Counseling Psychologist">
                         <img class="site-logo" src="{{ asset('web/logo/thumbnail_100x100.png') }}"
-                          alt="Healingy &#8211; Therapy &amp; Counseling Psychologist WordPress" />
+                          alt="Sambhavya &#8211; Therapy &amp; Counseling Psychologist" />
                         <img class="site-logo-fixed" src="{{ asset('web/logo/thumbnail_100x100.png') }}"
                           alt="logo-fixed" />
                       </a>
