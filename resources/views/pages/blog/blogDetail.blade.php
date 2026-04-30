@@ -1,14 +1,14 @@
 @extends('layout.main')
 @push('css')
   <style>
-    .clearfix img {
+    .blog-detail-content-wrapper img {
       width: 600px !important;
       height: 400px !important;
     }
   </style>
 @endpush
 @section('content')
-  <div id="main-content" class="site-main clearfix" style="margin: 60px 0px;">
+  <div id="main-content" class="site-main clearfix blog-detail-content-wrapper" style="margin: 60px 0px;">
     <div id="themesflat-content" class="page-wrap sidebar-right">
       <div class="container">
         <div class="row">
