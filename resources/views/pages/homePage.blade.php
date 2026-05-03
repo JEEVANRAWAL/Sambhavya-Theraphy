@@ -264,7 +264,7 @@
                         {{ $aboutSection[0]->about_heading }}
                       </h2>
                       <p class="descrition">
-                        {{ $aboutSection[0]->about_content }}
+                        {{ Str::limit($aboutSection[0]->about_content, 200) }}
                       </p>
                     </div>
                   </div>
@@ -462,7 +462,7 @@
                                     <a href="services/trauma-counseling-2/index.html">{{ $serviceBlog->title }}</a>
                                   </h5>
                                   <p class="description">
-                                    {!! $serviceBlog->description !!}
+                                    {!! Str::limit($serviceBlog->description, 80) !!}
                                   </p>
                                   <div class="tf-button-container">
                                     <a href="{{ route('web.service.show', $serviceBlog->id) }}" class="tf-button">
