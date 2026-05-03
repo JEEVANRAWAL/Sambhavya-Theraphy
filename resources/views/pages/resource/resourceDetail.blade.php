@@ -62,7 +62,7 @@
                         <li><i class="icon-healingy-map"></i>{{ $global_organization[0]['address'] }} </li>
                       </ul>
                       <a class="wpcf7-form-control wpcf7-submit has-spinner btn-submit"
-                        style="color: white !important; cursor: pointer;">Get
+                        style="color: white !important; cursor: pointer;" href="{{ route('web.funnel.types') }}">Get
                         Your
                         Consult </a>
                     </div>
