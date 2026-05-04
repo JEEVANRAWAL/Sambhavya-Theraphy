@@ -1,0 +1,20 @@
+.qualified-therapist .custom-shape-divider-top-1777889579 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      transform: rotate(180deg);
+    }
+
+    .qualified-therapist .custom-shape-divider-top-1777889579 svg {
+      position: relative;
+      display: block;
+      width: calc(209% + 1.3px);
+      height: 140px;
+    }
+
+    .qualified-therapist .custom-shape-divider-top-1777889579 .shape-fill {
+      fill: #FFFFFF;
+    }

@@ -198,10 +198,38 @@ body .pagination .page-numbers{
   color: #fff !important;
 }
 
-/* body .sidebar .widget-recent-services{
-  background-color: #001d3d !important;
+.footer_background {
+  background-color: #eff4f7 !important;
 }
 
-body .sidebar .widget-recent-services a, body .sidebar .widget-recent-services i, body .sidebar .widget-recent-services h5, body .sidebar .widget-recent-services h4, body .sidebar .widget-recent-services li{
-  color: #fff !important;
-} */
+.footer a, .footer i, .footer h5, .footer h4, .footer li, .footer p{
+  color: #011d49 !important;
+}
+
+.footer .wp-block-group p{
+  color: #011d49 !important;
+}
+
+.footer .widget-title{
+  color: #011d49 !important;
+}
+
+#footer .widgets-areas:first-child {
+    border-right: 1px solid #d9dcdd !important;
+}
+
+#footer .wrap-widgets-1 .footer-info {
+    border-top: 1px solid #d9dcdd !important;
+}
+
+.footer_background .bottom{
+  background-color: #eff4f7 !important;
+}
+
+.footer_background .bottom a, .footer_background .bottom span{
+  color: #011d49 !important;
+}
+
+.footer_background .bottom .container-inside {
+    border-top: 1px solid #d9dcdd !important;
+}
