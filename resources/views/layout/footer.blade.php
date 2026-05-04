@@ -15,7 +15,7 @@
                 <div class="wp-block-group">
                   <div class="wp-block-group__inner-container">
                     <figure class="wp-block-image size-full is-resized">
-                      <img decoding="async" width="288" height="60" src="{{ asset('web/logo/footer-logo2.png') }}"
+                      <img decoding="async" width="288" height="60" src="{{ asset('web/logo/footer-logo3.png') }}"
                         alt="" class="wp-image-2724" style="width: 305px; height: auto" />
                     </figure>
 
@@ -161,12 +161,12 @@
           <div class="container-inside">
             <div class="content-left">
               <div class="copyright">
-                <span>Copyright © {{ date('Y') }} Sambhavya By
-                  <a href="#">Ant Technology </a>
+                <span>Copyright © {{ date('Y') }} Sambhavya Wellness Clinic By
+                  <a href="https://aitechnology.com.np/">Ant Institute of Technology </a>
                   All rights reserved</span>
               </div>
             </div>
-            <div class="content-right">
+            {{-- <div class="content-right">
               <ul id="menu-footer-bottom" class="menu">
                 <li id="menu-item-1256" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1256">
                   <a href="#">Terms Of Services</a>
@@ -175,7 +175,7 @@
                   <a href="#">Privacy Policy</a>
                 </li>
               </ul>
-            </div>
+            </div> --}}
           </div>
         </div>
       </div>
