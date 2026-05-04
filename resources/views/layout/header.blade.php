@@ -2076,6 +2076,16 @@
     .tf-button3:hover span {
       color: #fff !important;
     }
+
+    .site-logo-fixed {
+      height: 120px !important;
+    }
+
+    @media(max-width: 991px) {
+      .site-logo-fixed {
+        height: 80px !important;
+      }
+    }
   </style>
 </head>
 
@@ -2146,9 +2156,9 @@
                     <div id="logo" class="logo">
                       <a href="{{ route('home.index') }}"
                         title="Sambhavya &#8211; Therapy &amp; Counseling Psychologist">
-                        <img class="site-logo" src="{{ asset('web/logo/thumbnail_100x100.png') }}"
+                        <img class="site-logo" src="{{ asset('web/logo/wellness-logo.svg') }}"
                           alt="Sambhavya &#8211; Therapy &amp; Counseling Psychologist" />
-                        <img class="site-logo-fixed" src="{{ asset('web/logo/thumbnail_100x100.png') }}"
+                        <img class="site-logo-fixed" src="{{ asset('web/logo/wellness-logo.svg') }}"
                           alt="logo-fixed" />
                       </a>
                     </div>
