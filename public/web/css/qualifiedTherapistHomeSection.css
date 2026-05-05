@@ -113,7 +113,7 @@
       top:    calc(56px  * var(--s));
       width:  calc(262px * var(--s));
       height: calc(328px * var(--s));
-      border-radius: calc(140px * var(--s)) calc(140px * var(--s)) calc(36px * var(--s)) calc(36px * var(--s));
+      border-radius: calc(140px * var(--s)) calc(36px * var(--s)) calc(36px * var(--s)) calc(36px * var(--s));
       z-index: 2;
     }
 
