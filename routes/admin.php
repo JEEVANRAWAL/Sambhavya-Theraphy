@@ -190,5 +190,8 @@ Route::get('teams/delete/{team}', [TeamController::class,'destroy'])->name('team
 Route::get('qualified-therapists-content', [QualifiedTherapyController::class, 'index'])->name('qualified-therapist.index');
 Route::post('qualified-therapists-content/update/{qualifiedTherapy}', [QualifiedTherapyController::class, 'update'])->name('qualified-therapist.update');
 
+// excel export
+Route::get('bookings-excel-export', [BookingController::class, 'export'])->name('booking.export');
+
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

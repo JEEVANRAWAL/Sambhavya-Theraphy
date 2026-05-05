@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\BookingsExport;
 use App\Models\Booking;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class BookingController extends Controller
 {
@@ -24,5 +26,10 @@ class BookingController extends Controller
         $booking->delete();
 
         return redirect()->route('booking.index')->with('success', 'Booking deleted successfully.');
+    }
+
+    public function export()
+    {
+        return Excel::download(new BookingsExport, 'bookings.xlsx');
     }
 }
