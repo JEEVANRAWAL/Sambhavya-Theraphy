@@ -323,106 +323,109 @@
             </div>
           </div>
         @endif
-        <div class="section qualified-therapist">
-          <div class="custom-shape-divider-top-1777889579">
-            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-              preserveAspectRatio="none">
-              <path
-                d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
-                class="shape-fill"></path>
-            </svg>
+        @if (isset($qualifiedTherapist_content) && count($qualifiedTherapist_content) > 0)
+          <div class="section qualified-therapist">
+            <div class="custom-shape-divider-top-1777889579">
+              <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                  d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
+                  class="shape-fill"></path>
+              </svg>
+            </div>
+            <!-- ════ LEFT ════ -->
+            <div class="left">
+              <h2 class="heading">
+                {{ $qualifiedTherapist_content[0]->title }}
+              </h2>
+
+              <p class="body-copy">
+                {{ $qualifiedTherapist_content[0]->description }}
+              </p>
+
+              <a href="{{ route('web.funnel.types') }}" class="qualified-therapist-btn">Get matched to a therapist</a>
+            </div>
+
+            <!-- ════ RIGHT – COLLAGE ════ -->
+            <div class="right">
+
+              <!-- 3 radiating tick marks – top-left -->
+              <svg class="deco deco-ticks" width="87" height="114" viewBox="0 0 87 114" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M77.7533 48.5693L72.413 12.0916" stroke="#fff" stroke-width="2" />
+                <path d="M46.4775 63.7549L21.4149 37.7034" stroke="#fff" stroke-width="2" />
+                <path d="M36.8897 95.0246L0.999999 98.0977" stroke="#fff" stroke-width="2" />
+              </svg>
+
+
+              <!-- Curly loop – bottom-right -->
+              <svg class="deco deco-curl" width="81" height="50" viewBox="0 0 81 50" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M1 43.7931C15.2037 51.6584 56.9369 54.5912 54.264 22.9964C51.6926 -7.39862 19.7342 27.3957 54.264 30.5952C82.9834 33.2564 80.7123 5.79921 79.243 1"
+                  stroke="#fff" stroke-width="2" />
+              </svg>
+
+
+              <!-- Center large -->
+              <div class="photo c-center">
+                <img
+                  src="{{ !empty($qualifiedTherapists[0]) ? $qualifiedTherapists[0]->image : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=85&fit=crop&crop=faces,top' }}"
+                  alt="Therapist" />
+              </div>
+
+              <!-- Top-right -->
+              <div class="photo c-tr">
+                <img
+                  src="{{ !empty($qualifiedTherapists[1]) ? $qualifiedTherapists[1]->image : 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80&fit=crop&crop=faces,top' }}"
+                  alt="Therapist" />
+              </div>
+
+              <!-- Mid-right top -->
+              <div class="photo c-mr1">
+                <img
+                  src="{{ !empty($qualifiedTherapists[2]) ? $qualifiedTherapists[2]->image : 'https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=300&q=80&fit=crop&crop=faces,top' }}"
+                  alt="Therapist" />
+              </div>
+
+              <!-- Mid-right bottom -->
+              <div class="photo c-mr2">
+                <img
+                  src="{{ !empty($qualifiedTherapists[3]) ? $qualifiedTherapists[3]->image : 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=300&q=80&fit=crop&crop=faces,top' }}"
+                  alt="Therapist" />
+              </div>
+
+              <!-- Bottom-left -->
+              <div class="photo c-bl">
+                <img
+                  src="{{ !empty($qualifiedTherapists[4]) ? $qualifiedTherapists[4]->image : 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80&fit=crop&crop=faces,top' }}"
+                  alt="Therapist" />
+              </div>
+
+              <!-- Bottom-center -->
+              <div class="photo c-bc">
+                <img
+                  src="{{ !empty($qualifiedTherapists[5]) ? $qualifiedTherapists[5]->image : 'https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=300&q=80&fit=crop&crop=faces,top' }}"
+                  alt="Therapist" />
+              </div>
+
+            </div><!-- /right -->
+            <div class="custom-shape-divider-bottom-1777891483">
+              <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                  d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+                  opacity=".25" class="shape-fill"></path>
+                <path
+                  d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
+                  opacity=".5" class="shape-fill"></path>
+                <path
+                  d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
+                  class="shape-fill"></path>
+              </svg>
+            </div>
           </div>
-          <!-- ════ LEFT ════ -->
-          <div class="left">
-            <h2 class="heading">
-              Professional and qualified<br>
-              therapists who you can<br>
-              trust
-            </h2>
-
-            <p class="body-copy">
-              Tap into the world's largest network of qualified and experienced therapists who can help you with a range
-              of issues including depression, anxiety, relationships, trauma, grief, and more. With our therapists, you
-              get the same professionalism and quality you would expect from an in-office therapist, but with the ability
-              to communicate when and how you want.
-            </p>
-
-            <a href="#" class="qualified-therapist-btn">Get matched to a therapist</a>
-          </div>
-
-          <!-- ════ RIGHT – COLLAGE ════ -->
-          <div class="right">
-
-            <!-- 3 radiating tick marks – top-left -->
-            <svg class="deco deco-ticks" width="87" height="114" viewBox="0 0 87 114" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <path d="M77.7533 48.5693L72.413 12.0916" stroke="#fff" stroke-width="2" />
-              <path d="M46.4775 63.7549L21.4149 37.7034" stroke="#fff" stroke-width="2" />
-              <path d="M36.8897 95.0246L0.999999 98.0977" stroke="#fff" stroke-width="2" />
-            </svg>
-
-
-            <!-- Curly loop – bottom-right -->
-            <svg class="deco deco-curl" width="81" height="50" viewBox="0 0 81 50" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M1 43.7931C15.2037 51.6584 56.9369 54.5912 54.264 22.9964C51.6926 -7.39862 19.7342 27.3957 54.264 30.5952C82.9834 33.2564 80.7123 5.79921 79.243 1"
-                stroke="#fff" stroke-width="2" />
-            </svg>
-
-
-            <!-- Center large -->
-            <div class="photo c-center">
-              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&q=85&fit=crop&crop=faces,top"
-                alt="Therapist" />
-            </div>
-
-            <!-- Top-right -->
-            <div class="photo c-tr">
-              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80&fit=crop&crop=faces,top"
-                alt="Therapist" />
-            </div>
-
-            <!-- Mid-right top -->
-            <div class="photo c-mr1">
-              <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=300&q=80&fit=crop&crop=faces,top"
-                alt="Therapist" />
-            </div>
-
-            <!-- Mid-right bottom -->
-            <div class="photo c-mr2">
-              <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=300&q=80&fit=crop&crop=faces,top"
-                alt="Therapist" />
-            </div>
-
-            <!-- Bottom-left -->
-            <div class="photo c-bl">
-              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&q=80&fit=crop&crop=faces,top"
-                alt="Therapist" />
-            </div>
-
-            <!-- Bottom-center -->
-            <div class="photo c-bc">
-              <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=300&q=80&fit=crop&crop=faces,top"
-                alt="Therapist" />
-            </div>
-
-          </div><!-- /right -->
-          <div class="custom-shape-divider-bottom-1777891483">
-            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-              preserveAspectRatio="none">
-              <path
-                d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
-                opacity=".25" class="shape-fill"></path>
-              <path
-                d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
-                opacity=".5" class="shape-fill"></path>
-              <path
-                d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
-                class="shape-fill"></path>
-            </svg>
-          </div>
-        </div>
+        @endif
         @if (isset($whyChooseUs) && Count($whyChooseUs) > 0)
           <div class="elementor-element elementor-element-6c22f89 e-flex e-con-boxed e-con e-parent" data-id="6c22f89"
             data-element_type="container">

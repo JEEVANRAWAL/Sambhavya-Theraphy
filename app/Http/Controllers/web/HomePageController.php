@@ -11,8 +11,10 @@ use App\Models\Hero_section;
 use App\Models\HowWeWork_step;
 use App\Models\Organization;
 use App\Models\Publication;
+use App\Models\QualifiedTherapy;
 use App\Models\Resource_Category;
 use App\Models\Service;
+use App\Models\Team;
 use App\Models\Testimonial;
 use App\Models\Theraphy_type;
 use App\Models\Why_choose_us;
@@ -31,8 +33,10 @@ class HomePageController extends Controller
         $testimonials = Testimonial::all();
         $blogs = Blog::all()->sortByDesc('created_at')->take(4);
         $theraphy_cards = Theraphy_type::where('status', '1')->get();
+        $qualifiedTherapist_content = QualifiedTherapy::all();
+        $qualifiedTherapists = Team::take(6)->get();
 
         
-        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs', 'theraphy_cards'));
+        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs', 'theraphy_cards', 'qualifiedTherapist_content', 'qualifiedTherapists'));
     }
 }
