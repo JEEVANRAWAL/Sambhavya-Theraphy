@@ -81,11 +81,12 @@ body .whychoose-btn span{
 }
 
 body .whatWeDo-btn{
+  background-color: #9ed09e !important;
   border-color: #001d3d !important;
 }
 
 body .whatWeDo-btn span{
-    color: #011d49 !important;
+    color: #fff !important;
 }
 
 body .testimonial-content-wrapper{
@@ -149,15 +150,15 @@ body .page-header  h1, body .page-header span{
 }
 
 body .banner-btn{
-  background-color: #fff !important;
+  background-color: #9ed09e !important;
 }
 
-body .banner-btn span{
-  color: #001d3d !important;
-}
-
-body .banner-btn:hover span{
+body .banner-btn span, body .banner-btn i{
   color: #fff !important;
+}
+
+body .banner-btn:hover {
+  background-color: #80c280 !important;
 }
 
 

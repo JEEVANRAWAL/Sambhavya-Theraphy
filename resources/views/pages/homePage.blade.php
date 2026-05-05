@@ -9,7 +9,15 @@
   <link rel="stylesheet" href="{{ asset('web/css/testimonials-top-shapedivider.css') }}">
   <link rel="stylesheet" href="{{ asset('web/css/testimonials-buttom-shapedivider.css') }}">
   <style>
+    @media (min-width: 1220px) {
+      .banner-btn-wrapper {
+        width: 180px !important;
+        font-size: 14px !important;
+      }
+    }
+
     @media (min-width: 1024px) {
+
       .banner-bg {
         padding: 100px !important;
       }
@@ -239,7 +247,7 @@
                         data-widget_type="tf-button.default">
                         <div class="elementor-widget-container">
                           <div id="tf-step-f86a57c" class="wrap-tf-button" data-tabid="f86a57c">
-                            <div class="wrap-tf-button2">
+                            <div class="wrap-tf-button2 banner-btn-wrapper">
                               <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-btn banner-btn">
                                 <span>Book a Consultation<i aria-hidden="true" class="icon-healingy-right"></i></span>
                               </a>
