@@ -13,7 +13,7 @@ class QuestionarySeeder extends Seeder
      */
     public function run(): void
     {
-        Questionary::create([
+        Questionary::updateOrCreate([
             'label' => 'mental health',
             'title' => 'How are you feeling today?',
             'sub' => 'Select the option that best describes your current emotional state.',
