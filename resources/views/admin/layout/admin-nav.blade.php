@@ -54,6 +54,10 @@
             <a class="nav-link" href="{{ route('about_section.index') }}">About Sambhavya</a>
           </li>
 
+          <li class="nav-item @if (str_contains(url()->current(), route('qualified-therapist.index'))) active @endif">
+            <a class="nav-link" href="{{ route('qualified-therapist.index') }}">Qualified Therapist</a>
+          </li>
+
           <li class="nav-item @if (str_contains(url()->current(), route('why_choose_us_section.index'))) active @endif">
             <a class="nav-link" href="{{ route('why_choose_us_section.index') }}">Why Choose Us</a>
           </li>

@@ -16,6 +16,7 @@ use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PublicationController;
+use App\Http\Controllers\QualifiedTherapyController;
 use App\Http\Controllers\QuestionaryController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResourceCategoryController;
@@ -184,6 +185,10 @@ Route::get('teams/show/{team}', [TeamController::class, 'show'])->name('team.sho
 Route::get('teams/edit/{team}', [TeamController::class,'edit'])->name('team.edit');
 Route::post('teams/update/{team}', [TeamController::class,'update'])->name('team.update');
 Route::get('teams/delete/{team}', [TeamController::class,'destroy'])->name('team.delete');
+
+// qualified therapist routes
+Route::get('qualified-therapists-content', [QualifiedTherapyController::class, 'index'])->name('qualified-therapist.index');
+Route::post('qualified-therapists-content/update/{qualifiedTherapy}', [QualifiedTherapyController::class, 'update'])->name('qualified-therapist.update');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
