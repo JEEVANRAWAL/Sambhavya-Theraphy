@@ -2224,6 +2224,10 @@
                             </li>
                             <li id="menu-item-1847"
                               class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
+                              <a href="{{ route('web.about.index') }}">About Us</a>
+                            </li>
+                            <li id="menu-item-1847"
+                              class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
                               <a href="{{ route('web.contact.index') }}">Contact</a>
                             </li>
                           </ul>
@@ -2324,6 +2328,9 @@
                       @endforeach
                     </ul>
                   @endif
+                </li>
+                <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
+                  <a href="{{ route('web.about.index') }}">About Us</a>
                 </li>
                 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
                   <a href="{{ route('web.contact.index') }}">Contact</a>
