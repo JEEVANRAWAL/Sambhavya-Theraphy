@@ -829,7 +829,7 @@
               </div>
             </div>
           </div>
-          <div
+          {{-- <div
             class="elementor-element elementor-element-9cdde29 elementor-widget-divider--view-line elementor-widget elementor-widget-divider"
             data-id="9cdde29" data-element_type="widget" data-widget_type="divider.default">
             <div class="elementor-widget-container">
@@ -837,8 +837,8 @@
                 <span class="elementor-divider-separator"> </span>
               </div>
             </div>
-          </div>
-          <div class="elementor-element elementor-element-afd5446 e-con-full e-flex e-con e-child" data-id="afd5446"
+          </div> --}}
+          {{-- <div class="elementor-element elementor-element-afd5446 e-con-full e-flex e-con e-child" data-id="afd5446"
             data-element_type="container">
             <div class="elementor-element elementor-element-d872d1d e-con-full e-flex e-con e-child" data-id="d872d1d"
               data-element_type="container">
@@ -930,7 +930,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </div> --}}
         </div>
       </div>
       <div class="custom-shape-divider-bottom-1777896229">
