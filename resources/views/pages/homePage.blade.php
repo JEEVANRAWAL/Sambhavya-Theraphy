@@ -1193,7 +1193,9 @@
                 </div>
               @elseif($notice->type == 'image')
                 <div class="notice-img-wrap">
-                  <img src="{{ asset($notice->image) }}" alt="" loading="lazy" />
+                  <a href="{{ $notice->link !== null ? $notice->link : '' }}" target="_blank">
+                    <img src="{{ asset($notice->image) }}" alt="" loading="lazy" />
+                  </a>
                 </div>
               @endif
             </div>
