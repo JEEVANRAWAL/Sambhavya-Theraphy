@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('notices', function (Blueprint $table) {
             $table->id();
+            $table->string('image')->nullable();
+            $table->longText('text')->nullable();
+            $table->string('link')->nullable();
+            $table->json('extra')->nullable();
             $table->timestamps();
         });
     }
