@@ -11,7 +11,7 @@
       'custom_render' => [
           'status' => function ($value, $row) {
               return view('components.admin.publish', [
-                  'route' => route('theraphy-type.change-status', $row->id),
+                  'route' => route('notice.change-status', $row->id),
                   'data' => $row,
               ]);
           },

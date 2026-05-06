@@ -9,6 +9,7 @@ use App\Models\Blog;
 use App\Models\Department;
 use App\Models\Hero_section;
 use App\Models\HowWeWork_step;
+use App\Models\Notice;
 use App\Models\Organization;
 use App\Models\Publication;
 use App\Models\QualifiedTherapy;
@@ -35,8 +36,9 @@ class HomePageController extends Controller
         $theraphy_cards = Theraphy_type::where('status', '1')->get();
         $qualifiedTherapist_content = QualifiedTherapy::all();
         $qualifiedTherapists = Team::take(6)->get();
+        $notices = Notice::where('status','1')->orderBy('created_at','asc')->get();
 
         
-        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs', 'theraphy_cards', 'qualifiedTherapist_content', 'qualifiedTherapists'));
+        return view('pages.homePage', compact('heroSection', 'bannerSection', 'aboutSection', 'whyChooseUs', 'serviceBlogs', 'howWeWork', 'testimonials', 'blogs', 'theraphy_cards', 'qualifiedTherapist_content', 'qualifiedTherapists', 'notices'));
     }
 }

@@ -28,6 +28,10 @@
         padding-top: 50px !important;
       }
     }
+
+    body.modal-open {
+      overflow: hidden;
+    }
   </style>
 @endpush
 @section('content')
@@ -1149,8 +1153,87 @@
   <!-- #content -->
   </div>
   <!-- #main-content -->
+
+  {{-- Notices Modal --}}
+  @if (isset($notices) && count($notices) > 0)
+    @foreach ($notices as $index => $notice)
+      <div class="modal overlay-{{ $index }}" id="overlay-{{ $index }}" role="dialog"
+        aria-modal="true" aria-label="Notices">
+        <div class="modal-content">
+
+          <div class="modal-head">
+            <div class="head-left">
+              <div class="bell-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
+                </svg>
+              </div>
+              <span class="modal-title">Notices</span>
+            </div>
+            <button class="btn-close" onclick="closeModal('overlay-{{ $index }}')" aria-label="Close">
+              <svg viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body" id="noticeList">
+            <div class="notice">
+              @if ($notice->type == 'text')
+                <div class="notice-text-inner">
+                  <div class="notice-content">
+                    <div class="notice-header">
+                      <div style="display:flex;align-items:center;gap:.45rem;">
+                        <div class="unread-dot"></div><span class="notice-date">{{ $notice->created_at }}</span>
+                      </div>
+                    </div>
+                    <div class="notice-body-text">{!! $notice->text !!}</div>
+                  </div>
+                </div>
+              @elseif($notice->type == 'image')
+                <div class="notice-img-wrap">
+                  <img src="{{ asset($notice->image) }}" alt="" loading="lazy" />
+                </div>
+              @endif
+            </div>
+          </div>
+
+          <div class="modal-foot">
+            <span class="foot-note" id="footNote"></span>
+          </div>
+
+        </div>
+      </div>
+    @endforeach
+  @endif
 @endsection
 @push('js')
+  <script>
+    function openModal() {
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.classList.add('open');
+      });
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal(modelClassName) {
+      const modal = document.querySelector('.' + modelClassName);
+
+      if (modal) modal.classList.remove('open');
+
+      const anyOpen = document.querySelector('.modal.open');
+
+      if (!anyOpen) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      openModal();
+    });
+  </script>
+
   <script>
     const card = document.querySelectorAll('.card');
     card.forEach((item) => {

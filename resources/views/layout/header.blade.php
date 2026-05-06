@@ -2063,6 +2063,8 @@
 
   <link rel="stylesheet" href="{{ asset('web/css/componentStyle.css') }}" />
   <link rel="stylesheet" href="{{ asset('web/css/shapeDivider.css') }}" />
+  <link rel="stylesheet" href="{{ asset('web/css/noticeModal.css') }}">
+
 
   <style>
     .tf-btn span {

@@ -74,4 +74,12 @@ class NoticeController extends Controller
         $notice->delete();
         return redirect()->route('notice.index')->with('success', 'Notice deleted successfully.');
     }
+
+    public function changeStatus($id)
+    {
+        $notice = Notice::find($id);
+        $notice->status = !$notice->status;
+        $notice->save();
+        return redirect()->route('notice.index')->with('success', 'Notice status updated successfully.');
+    }
 }

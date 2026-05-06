@@ -202,6 +202,8 @@ Route::get('notices/show/{notice}', [NoticeController::class, 'show'])->name('no
 Route::get('notices/edit/{notice}', [NoticeController::class,'edit'])->name('notice.edit');
 Route::post('notices/update/{notice}', [NoticeController::class,'update'])->name('notice.update');
 Route::get('notices/delete/{notice}', [NoticeController::class,'destroy'])->name('notice.delete');
+Route::get('notices/change-status/{id}', [NoticeController::class, 'changeStatus'])->name('notice.change-status');
+
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
