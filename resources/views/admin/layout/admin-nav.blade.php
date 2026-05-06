@@ -12,7 +12,7 @@
       <a class="nav-link" href="{{ route('theraphy-type.index') }}"
         style="display:flex; justify-content:space-between;">
         <span class="menu-title">Theraphy Types</span>
-        <i class="mdi mdi-book"></i>
+        <i class="mdi mdi-hospital"></i>
       </a>
     </li>
 
@@ -28,6 +28,13 @@
       <a class="nav-link" href="{{ route('booking.index') }}" style="display:flex; justify-content:space-between;">
         <span class="menu-title">Bookings</span>
         <i class="mdi mdi-calendar-check"></i>
+      </a>
+    </li>
+
+    <li class="nav-item @if (str_contains(url()->current(), route('notice.index'))) active @endif">
+      <a class="nav-link" href="{{ route('notice.index') }}" style="display:flex; justify-content:space-between;">
+        <span class="menu-title">Notices</span>
+        <i class="mdi mdi-bullhorn"></i>
       </a>
     </li>
 
