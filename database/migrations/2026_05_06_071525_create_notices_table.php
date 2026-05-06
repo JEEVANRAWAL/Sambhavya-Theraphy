@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->longText('text')->nullable();
             $table->string('link')->nullable();
+            $table->string('type');
             $table->boolean('status')->default(true);
             $table->json('extra')->nullable();
             $table->timestamps();

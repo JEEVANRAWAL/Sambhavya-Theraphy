@@ -10,6 +10,7 @@ class Notice extends Model
         'image',
         'text',
         'link',
+        'type',
         'status',
         'extra'
     ];

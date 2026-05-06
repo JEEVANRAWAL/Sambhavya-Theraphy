@@ -14,6 +14,7 @@ use App\Http\Controllers\FunnelCategoryController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\NoticeController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\QualifiedTherapyController;
@@ -192,6 +193,15 @@ Route::post('qualified-therapists-content/update/{qualifiedTherapy}', [Qualified
 
 // excel export
 Route::get('bookings-excel-export', [BookingController::class, 'export'])->name('booking.export');
+
+// notice routes
+Route::get('notices', [NoticeController::class, 'index'])->name('notice.index');
+Route::get('notice/create', [NoticeController::class, 'create'])->name('notice.create');
+Route::post('notices/store', [NoticeController::class, 'store'])->name('notice.store');
+Route::get('notices/show/{notice}', [NoticeController::class, 'show'])->name('notice.show');
+Route::get('notices/edit/{notice}', [NoticeController::class,'edit'])->name('notice.edit');
+Route::post('notices/update/{notice}', [NoticeController::class,'update'])->name('notice.update');
+Route::get('notices/delete/{notice}', [NoticeController::class,'destroy'])->name('notice.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
