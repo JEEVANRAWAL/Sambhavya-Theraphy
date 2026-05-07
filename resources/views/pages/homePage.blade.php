@@ -473,15 +473,6 @@
                       </div>
                     </div>
                   </div>
-                  <div
-                    class="elementor-element elementor-element-d33a833 elementor-widget-divider--view-line elementor-widget elementor-widget-divider"
-                    data-id="d33a833" data-element_type="widget" data-widget_type="divider.default">
-                    <div class="elementor-widget-container">
-                      <div class="elementor-divider">
-                        <span class="elementor-divider-separator"> </span>
-                      </div>
-                    </div>
-                  </div>
                   @if (isset($whyChooseUs[0]->content) && Count($whyChooseUs[0]->content) > 0)
                     @foreach ($whyChooseUs[0]->content as $whychooseitem)
                       <div
@@ -624,7 +615,8 @@
                                 </div>
                                 <div class="content">
                                   <h5 class="title">
-                                    <a href="services/trauma-counseling-2/index.html">{{ $serviceBlog->title }}</a>
+                                    <a
+                                      href="{{ route('web.service.show', $serviceBlog->id) }}">{{ $serviceBlog->title }}</a>
                                   </h5>
                                   <p class="description">
                                     {!! Str::limit($serviceBlog->description, 80) !!}
