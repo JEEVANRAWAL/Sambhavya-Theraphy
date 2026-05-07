@@ -68,20 +68,16 @@
               <div id="nav_menu-5" class="widget widget_nav_menu">
                 <h4 class="widget-title">Our Services</h4>
                 <div class="menu-footer-2-container">
-                  <ul id="menu-footer-2" class="menu">
-                    <li id="menu-item-2221"
-                      class="menu-item menu-item-type-post_type menu-item-object-services menu-item-2221">
-                      <a>Individual Therapy</a>
-                    </li>
-                    <li id="menu-item-2222"
-                      class="menu-item menu-item-type-post_type menu-item-object-services menu-item-2222">
-                      <a>Couples Therapy</a>
-                    </li>
-                    <li id="menu-item-2223"
-                      class="menu-item menu-item-type-post_type menu-item-object-services menu-item-2223">
-                      <a>Teen Therapy</a>
-                    </li>
-                  </ul>
+                  @if (isset($global_theraphyTypes) && count($global_theraphyTypes) > 0)
+                    <ul id="menu-footer-2" class="menu">
+                      @foreach ($global_theraphyTypes as $global_theraphyType)
+                        <li id="menu-item-2221"
+                          class="menu-item menu-item-type-post_type menu-item-object-services menu-item-2221">
+                          <a href="{{ route('web.funnel.types') }}">{{ $global_theraphyType['name'] }}</a>
+                        </li>
+                      @endforeach
+                    </ul>
+                  @endif
                 </div>
               </div>
               <div id="nav_menu-6" class="widget widget_nav_menu">

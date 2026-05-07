@@ -9,6 +9,7 @@ use App\Models\Organization;
 use App\Models\Publication;
 use App\Models\Resource_Category;
 use App\Models\Team;
+use App\Models\Theraphy_type;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -36,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
                 'global_organization' => Organization::all()->toArray(),
                 'global_teams' => Team::take(4)->get()->toArray(),
                 'global_notice' => Notice::where('status', 1)->orderBy('id', 'desc')->first(),
+                'global_theraphyTypes' => Theraphy_type::where('status', 1)->get()->toArray(),
                 ]);
         });
         
