@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Department;
 use App\Models\EmailConfiguration;
+use App\Models\Notice;
 use App\Models\Organization;
 use App\Models\Publication;
 use App\Models\Resource_Category;
@@ -34,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
                 'global_resourceCategories' => Resource_Category::all()->toArray(),
                 'global_organization' => Organization::all()->toArray(),
                 'global_teams' => Team::take(4)->get()->toArray(),
+                'global_notice' => Notice::where('status', 1)->orderBy('id', 'desc')->first(),
                 ]);
         });
         

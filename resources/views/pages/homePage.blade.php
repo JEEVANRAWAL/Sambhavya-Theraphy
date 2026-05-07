@@ -13,6 +13,11 @@
       min-height: 70px !important;
     }
 
+    .banner-btn-wrapper .tf-btn::after,
+    .whatWeDo-btn-wrapper .tf-btn::after {
+      background: #80c280 !important;
+    }
+
     @media (min-width: 1220px) {
       .banner-btn-wrapper {
         width: 180px !important;
@@ -589,7 +594,7 @@
                     data-widget_type="tf-button.default">
                     <div class="elementor-widget-container">
                       <div id="tf-step-6d7b9e2" class="wrap-tf-button" data-tabid="6d7b9e2">
-                        <div class="wrap-tf-button2">
+                        <div class="wrap-tf-button2 whatWeDo-btn-wrapper">
                           <a href="{{ route('web.service.index') }}" class="tf-button2 tf-button3 tf-btn whatWeDo-btn">
                             <span>Explore Our Services</span>
                           </a>
@@ -1211,7 +1216,9 @@
       document.querySelectorAll('.modal').forEach(modal => {
         modal.classList.add('open');
       });
-      document.body.classList.add('modal-open');
+      if (document.querySelector('.modal.open')) {
+        document.body.classList.add('modal-open');
+      }
     }
 
     function closeModal(modelClassName) {

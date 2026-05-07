@@ -39,6 +39,12 @@
     media="all" />
   <link rel="stylesheet" id="bootstrap-css" href="{{ asset('wp-content/themes/healingy/css/bootstrap68b3.css') }}"
     type="text/css" media="all" />
+
+  <style>
+    .tf-btn::after {
+      background: #001D3D !important;
+    }
+  </style>
   <style id="wp-emoji-styles-inline-css" type="text/css">
     img.wp-smiley,
     img.emoji {

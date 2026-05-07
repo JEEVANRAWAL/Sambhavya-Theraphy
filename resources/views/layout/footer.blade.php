@@ -63,8 +63,8 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-6 col-md-6 widgets-areas">
-            <div class="wrap-widgets-2">
+          <div class="col-lg-2 col-md-6 widgets-areas">
+            <div class="wrap-widgets-2" style="padding: 40px 0 0 50px;">
               <div id="nav_menu-5" class="widget widget_nav_menu">
                 <h4 class="widget-title">Our Services</h4>
                 <div class="menu-footer-2-container">
@@ -99,53 +99,15 @@
                   </ul>
                 </div>
               </div>
-              <div id="block-30" class="widget widget_block">
-                <script>
-                  (function() {
-                    window.mc4wp = window.mc4wp || {
-                      listeners: [],
-                      forms: {
-                        on: function(evt, cb) {
-                          window.mc4wp.listeners.push({
-                            event: evt,
-                            callback: cb,
-                          });
-                        },
-                      },
-                    };
-                  })();
-                </script>
-                <!-- Mailchimp for WordPress v4.10.7 - https://wordpress.org/plugins/mailchimp-for-wp/ -->
-                {{-- <form id="mc4wp-form-1" class="mc4wp-form mc4wp-form-1258" method="post" data-id="1258"
-                  data-name="Footer form">
-                  <div class="mc4wp-form-fields">
-                    <div class="mail-footer">
-                      <h2 class="widgettitle">Subscribe Newsletter</h2>
-                      <div class="mail-footer-wrap">
-                        <div class="form-group">
-                          <input type="email" id="email" name="EMAIL" placeholder="Your email address"
-                            required />
-                        </div>
-                        <div class="form-group btn-submit">
-                          <input type="submit" value="" />
-                          <i class="icon-healingy-sent"></i>
-                        </div>
-                      </div>
-                      <p>
-                        Please sign up to follow the latest news and
-                        events from us, we promise not to spam your inbox.
-                      </p>
-                    </div>
-                  </div>
-                  <label style="display: none !important">Leave this field empty if you're human:
-                    <input type="text" name="_mc4wp_honeypot" value="" tabindex="-1"
-                      autocomplete="off" /></label><input type="hidden" name="_mc4wp_timestamp"
-                    value="1775018169" /><input type="hidden" name="_mc4wp_form_id" value="1258" /><input
-                    type="hidden" name="_mc4wp_form_element_id" value="mc4wp-form-1" />
-                  <div class="mc4wp-response"></div>
-                </form> --}}
-                <!-- / Mailchimp for WordPress Plugin -->
-              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 widgets-areas">
+            <div class="image-wrapper" style="height: 350px; width: 300px; padding: 0; margin: 40px auto;">
+              @if (!empty($global_notice) && $global_notice->image != null)
+                <a href="{{ $global_notice->url !== null ? $global_notice->url : '' }}"><img
+                    src="{{ asset($global_notice->image) }}" alt=""
+                    style="width: 100%; height: 100%; padding: 0; margin: 0; object-fit: cover;"></a>
+              @endif
             </div>
           </div>
         </div>
