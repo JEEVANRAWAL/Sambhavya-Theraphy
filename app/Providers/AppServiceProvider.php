@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Department;
+use App\Models\EmailConfiguration;
 use App\Models\Organization;
 use App\Models\Publication;
 use App\Models\Resource_Category;
@@ -35,5 +36,13 @@ class AppServiceProvider extends ServiceProvider
                 'global_teams' => Team::take(4)->get()->toArray(),
                 ]);
         });
+        
+        $smtp = EmailConfiguration::first();
+
+        config([
+            'mail.mailers.smtp.username' => $smtp->username,
+            'mail.mailers.smtp.password' => $smtp->password,
+            'mail.from.address' => $smtp->email,
+        ]);
     }
 }

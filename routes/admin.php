@@ -10,6 +10,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\EmailConfigurationController;
 use App\Http\Controllers\FunnelCategoryController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
@@ -203,6 +204,10 @@ Route::get('notices/edit/{notice}', [NoticeController::class,'edit'])->name('not
 Route::post('notices/update/{notice}', [NoticeController::class,'update'])->name('notice.update');
 Route::get('notices/delete/{notice}', [NoticeController::class,'destroy'])->name('notice.delete');
 Route::get('notices/change-status/{id}', [NoticeController::class, 'changeStatus'])->name('notice.change-status');
+
+// email configuration routes
+Route::get('email-configuration', [EmailConfigurationController::class, 'index'])->name('email-configuration.index');
+Route::post('email-configuration/update/{emailConfiguration}', [EmailConfigurationController::class, 'update'])->name('email-configuration.update');
 
 
 // media

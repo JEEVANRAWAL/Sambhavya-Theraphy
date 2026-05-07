@@ -38,6 +38,14 @@
       </a>
     </li>
 
+    <li class="nav-item @if (str_contains(url()->current(), route('email-configuration.index'))) active @endif">
+      <a class="nav-link" href="{{ route('email-configuration.index') }}"
+        style="display:flex; justify-content:space-between;">
+        <span class="menu-title">Email Configuration</span>
+        <i class="mdi mdi-email"></i>
+      </a>
+    </li>
+
     <li class="nav-item">
       <a class="nav-link" data-bs-toggle="collapse" href="#cmsMenu" role="button" aria-expanded="false"
         aria-controls="cmsMenu" style="display:flex; justify-content:space-between;">

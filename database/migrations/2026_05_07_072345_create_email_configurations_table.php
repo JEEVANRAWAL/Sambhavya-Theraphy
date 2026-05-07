@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('email_configurations', function (Blueprint $table) {
             $table->id();
+            $table->string('username')->nullable();
+            $table->string('password')->nullable();
+            $table->string('email')->nullable();
             $table->timestamps();
         });
     }
