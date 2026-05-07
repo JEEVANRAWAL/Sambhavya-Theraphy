@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="{{ asset('web/css/testimonials-top-shapedivider.css') }}">
   <link rel="stylesheet" href="{{ asset('web/css/testimonials-buttom-shapedivider.css') }}">
   <style>
+    .services-post .description {
+      min-height: 70px !important;
+    }
+
     @media (min-width: 1220px) {
       .banner-btn-wrapper {
         width: 180px !important;
@@ -618,9 +622,8 @@
                                     <a
                                       href="{{ route('web.service.show', $serviceBlog->id) }}">{{ $serviceBlog->title }}</a>
                                   </h5>
-                                  <p class="description">
-                                    {!! Str::limit($serviceBlog->description, 80) !!}
-                                  </p>
+                                  {!! Str::limit($serviceBlog->description, 80) !!}
+                                  <p class="description"></p>
                                   <div class="tf-button-container">
                                     <a href="{{ route('web.service.show', $serviceBlog->id) }}" class="tf-button">
                                       <span>Read more</span>
