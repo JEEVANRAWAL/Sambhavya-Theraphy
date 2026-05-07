@@ -234,3 +234,14 @@ body .pagination .page-numbers{
 .footer_background .bottom .container-inside {
     border-top: 1px solid #d9dcdd !important;
 }
+
+.featured-post,
+.featured-post img {
+  max-width: 100% !important;
+  /* height: 469.86px !important; */
+  max-height: 469.86px !important;
+}
+
+.featured-post {
+  margin-bottom: 35px !important;
+}
