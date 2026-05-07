@@ -2111,13 +2111,16 @@
                       <span class="list"><i
                           class="icon-healingy-map"></i>{{ $global_organization[0]['address'] }}</span>
                       <span class="list"><i class="icon-healingy-mail"></i>
-                        {{ $global_organization[0]['email'] }}</span>
+                        <a href="mailto:{{ $global_organization[0]['email'] }}" style="color: #011d49;">
+                          {{ $global_organization[0]['email'] }}
+                        </a></span>
                     </div>
                   </div>
                   <!-- content-left -->
                   <div class="content-right">
                     <span class="list"><i class="icon-healingy-phone"></i>
-                      {{ $global_organization[0]['phone'] }}</span>
+                      <a href="tel:{{ $global_organization[0]['phone'] }}"
+                        style="color: #011d49;">{{ $global_organization[0]['phone'] }}</a></span>
                     <ul class="themesflat-socials">
                       <li class="twitter">
                         <a href="{{ $global_organization[0]['twitter'] }}" target="_blank" rel="alternate"

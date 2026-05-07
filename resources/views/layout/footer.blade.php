@@ -31,24 +31,30 @@
               <div id="block-22" class="widget widget_block">
                 <ul class="footer-info">
                   <li>Office: {{ $global_organization[0]['address'] }}</li>
-                  <li>Support 24/7: <a>{{ $global_organization[0]['email'] }}</a></li>
-                  <li>Call Us Now: {{ $global_organization[0]['phone'] }}</li>
+                  <li>Support 24/7: <a
+                      href="mailto:{{ $global_organization[0]['email'] }}">{{ $global_organization[0]['email'] }}</a>
+                  </li>
+                  <li>Call Us Now: <a
+                      href="tel:{{ $global_organization[0]['phone'] }}">{{ $global_organization[0]['phone'] }}</a></li>
                 </ul>
               </div>
               <div id="widget_themesflat_socials-6" class="widget widget_themesflat_socials">
                 <ul class="themesflat-shortcode-socials">
                   <li class="twitter">
-                    <a href="{{ $global_organization[0]['twitter'] }}" target="_blank" rel="alternate" title='"#"'>
+                    <a href="{{ $global_organization[0]['twitter'] }}" target="_blank" rel="alternate"
+                      title='"Twitter"'>
                       <i class="icon-healingy-twitter"></i>
                     </a>
                   </li>
                   <li class="facebook">
-                    <a href="{{ $global_organization[0]['facebook'] }}" target="_blank" rel="alternate" title="#">
+                    <a href="{{ $global_organization[0]['facebook'] }}" target="_blank" rel="alternate"
+                      title="Facebook">
                       <i class="icon-healingy-facebook"></i>
                     </a>
                   </li>
                   <li class="instagram">
-                    <a href="{{ $global_organization[0]['instagram'] }}" target="_blank" rel="alternate" title='"#"'>
+                    <a href="{{ $global_organization[0]['instagram'] }}" target="_blank" rel="alternate"
+                      title='"Instagram"'>
                       <i class="icon-healingy-instagram"></i>
                     </a>
                   </li>
