@@ -278,7 +278,8 @@
                         data-widget_type="heading.default">
                         <div class="elementor-widget-container">
                           <p class="elementor-heading-title elementor-size-default">
-                            Or Call Us: {{ $global_organization[0]['phone'] }}
+                            Or Call Us: <a
+                              href="tel:{{ $global_organization[0]['phone'] }}">{{ $global_organization[0]['phone'] }}</a>
                           </p>
                         </div>
                       </div>
