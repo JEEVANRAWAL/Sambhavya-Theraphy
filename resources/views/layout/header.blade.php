@@ -10,7 +10,7 @@
     content="sambhavya is a website for therapists, counselors, and mental health professionals. It offers a clean and modern design, customizable features, and responsive layout to create a professional online presence for therapy practices." />
   <!-- <link rel="profile" href="https://gmpg.org/xfn/11" /> -->
 
-  <title>Sambhavya &#8211; Therapy &amp; Counseling Psychologist</title>
+  <title>Sambhavya &#8211; Wellness Clinic</title>
   <meta name="robots" content="max-image-preview:large" />
 
   <style id="wp-img-auto-sizes-contain-inline-css" type="text/css">
