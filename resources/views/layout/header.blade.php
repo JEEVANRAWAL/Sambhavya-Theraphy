@@ -2184,6 +2184,10 @@
                               style="cursor: pointer">
                               <a href="{{ route('home.index') }}">Home</a>
                             </li>
+                            <li id="menu-item-1847"
+                              class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
+                              <a href="{{ route('web.about.index') }}">About Us</a>
+                            </li>
                             <li id="menu-item-13"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13">
                               <a href="{{ route('web.publication.index') }}">Publications</a>
@@ -2232,10 +2236,6 @@
                                   @endforeach
                                 </ul>
                               @endif
-                            </li>
-                            <li id="menu-item-1847"
-                              class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
-                              <a href="{{ route('web.about.index') }}">About Us</a>
                             </li>
                             <li id="menu-item-1847"
                               class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
@@ -2293,6 +2293,9 @@
                   class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-6">
                   <a href="{{ route('home.index') }}">Home</a>
                 </li>
+                <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
+                  <a href="{{ route('web.about.index') }}">About Us</a>
+                </li>
                 <li
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13">
                   <a href="{{ route('web.publication.index') }}">Publications</a>
@@ -2339,9 +2342,6 @@
                       @endforeach
                     </ul>
                   @endif
-                </li>
-                <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
-                  <a href="{{ route('web.about.index') }}">About Us</a>
                 </li>
                 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
                   <a href="{{ route('web.contact.index') }}">Contact</a>

@@ -171,6 +171,22 @@ h2
   color: #011d49 !important;
 }
 
+.content-post .post-content h1, .content-post .post-content h2, .content-post .post-content h3, .content-post .post-content h4, .content-post .post-content h5, .content-post .post-content h6{
+  font-size: 18px !important;
+}
+
+.main-post .entry-content h1, .main-post .entry-content h2, .main-post .entry-content h3, .main-post .entry-content h4, .main-post .entry-content h5, .main-post .entry-content h6{
+  font-size: 25px !important;
+}
+
+.our-mission-wrapper h1, .our-mission-wrapper h2, .our-mission-wrapper h3, .our-mission-wrapper h4, .our-mission-wrapper h5, .our-mission-wrapper h6{
+  font-size: 25px !important;
+}
+
+.our-vision-wrapper h1, .our-vision-wrapper h2, .our-vision-wrapper h3, .our-vision-wrapper h4, .our-vision-wrapper h5, .our-vision-wrapper h6{
+  font-size: 25px !important;
+}
+
 .banner-bg {
   background-color: #001d3d !important;
   color: #fff !important;
@@ -244,4 +260,8 @@ body .pagination .page-numbers{
 
 .featured-post {
   margin-bottom: 35px !important;
+}
+
+#secondary li a:hover {
+  color: #011d49 !important;
 }

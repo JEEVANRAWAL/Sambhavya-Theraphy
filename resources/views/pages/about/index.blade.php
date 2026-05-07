@@ -116,7 +116,7 @@
                   </div>
                   <div class="elementor-element elementor-element-24945bc elementor-widget elementor-widget-text-editor"
                     data-id="24945bc" data-element_type="widget" data-widget_type="text-editor.default">
-                    <div class="elementor-widget-container">
+                    <div class="elementor-widget-container our-mission-wrapper">
                       <p>{!! $abouts[0]->our_mission !!}
                       </p>
                     </div>
@@ -132,7 +132,7 @@
                   </div>
                   <div class="elementor-element elementor-element-2680903 elementor-widget elementor-widget-text-editor"
                     data-id="2680903" data-element_type="widget" data-widget_type="text-editor.default">
-                    <div class="elementor-widget-container">
+                    <div class="elementor-widget-container our-vision-wrapper">
                       <p>{!! $abouts[0]->our_vision !!}</p>
                     </div>
                   </div>

@@ -56,10 +56,13 @@
                     <div class="info" style="margin-bottom: 50px;">
                       <h5>Infomation</h5>
                       <ul class="list-info" style="margin-bottom: 20px;">
-                        <li><i class="icon-healingy-mail"></i> <a href="#">{{ $global_organization[0]['email'] }}
+                        <li><i class="icon-healingy-mail"></i><a href="mailto:{{ $global_organization[0]['email'] }}"
+                            style="margin-left: 10px;">{{ $global_organization[0]['email'] }}
                           </a></li>
-                        <li><i class="icon-healingy-phone"></i>{{ $global_organization[0]['phone'] }}</li>
-                        <li><i class="icon-healingy-map"></i>{{ $global_organization[0]['address'] }} </li>
+                        <li><i class="icon-healingy-phone"></i><a href="tel:{{ $global_organization[0]['phone'] }}"
+                            style="margin-left: 10px;">{{ $global_organization[0]['phone'] }}</a></li>
+                        <li><i class="icon-healingy-map"></i><a href=""
+                            style="margin-left: 10px;">{{ $global_organization[0]['address'] }}</a></li>
                       </ul>
                       <a class="wpcf7-form-control wpcf7-submit has-spinner btn-submit"
                         style="color: white !important; cursor: pointer;" href="{{ route('web.funnel.types') }}">Get
