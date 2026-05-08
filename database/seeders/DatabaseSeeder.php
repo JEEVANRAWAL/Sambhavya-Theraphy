@@ -29,7 +29,8 @@ class DatabaseSeeder extends Seeder
             DepartmentSeeder::class,
             OrganizatonSeeder::class,
             TheraphyTypeSeeder::class,
-            QualifiedTherapySeeder::class
+            QualifiedTherapySeeder::class,
+            EmailConfigurationSeeder::class,
         ]);
     }
 }
