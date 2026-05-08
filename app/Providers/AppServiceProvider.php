@@ -41,12 +41,12 @@ class AppServiceProvider extends ServiceProvider
                 ]);
         });
         
-        // $smtp = EmailConfiguration::first();
+        $smtp = EmailConfiguration::first();
 
-        // config([
-        //     'mail.mailers.smtp.username' => $smtp->username,
-        //     'mail.mailers.smtp.password' => $smtp->password,
-        //     'mail.from.address' => $smtp->email,
-        // ]);
+        config([
+            'mail.mailers.smtp.username' => $smtp->username,
+            'mail.mailers.smtp.password' => $smtp->password,
+            'mail.from.address' => $smtp->email,
+        ]);
     }
 }
