@@ -151,11 +151,35 @@
 <!-- Footer Background Image -->
 <!-- End Footer -->
 
+<div class="whatsapp-float"
+  style=" position: fixed;
+    bottom: 150px;
+    right: 10px; /* shift left so both don’t overlap */
+    width: 60px;
+    display: none;
+    z-index: 9999;">
+  <span id="whatsapp-icon" class="whatsapp-icon" style="width: 100%;">
+    <a href="https://wa.me/{{ $global_organization[0]['phone'] }}" target="_blank" class="whatsapp-float-link">
+      <img src="{{ asset('web/icon/whatsapp.svg') }}" style="width: 100%;" alt="whatsapp-icon" />
+    </a>
+  </span>
+</div>
 <!-- Go Top -->
 <div class="go-top">
   <i class="icon-healingy-up"></i>
 </div>
 </div>
+
+<script>
+  jQuery(window).on("scroll", function() {
+    if (jQuery(this).scrollTop() > 400) {
+      jQuery(".whatsapp-float").fadeIn();
+    } else {
+      jQuery(".whatsapp-float").fadeOut();
+    }
+  });
+</script>
+
 <!-- /#boxed -->
 <script type="speculationrules">
       {
