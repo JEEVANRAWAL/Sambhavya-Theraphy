@@ -13,7 +13,8 @@ class HerosectionSeeder extends Seeder
      */
     public function run(): void
     {
-        Hero_section::updateOrCreate([
+        Hero_section::truncate();
+        Hero_section::updateOrCreate(['hero_eyebrow' => 'Trusted by 6M+ people worldwide'],[
             'hero_eyebrow' => 'Trusted by 6M+ people worldwide',
             'hero_heading' => 'You deserve to be happy.',
             'highlighted_doctor' => [
