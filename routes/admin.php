@@ -3,6 +3,7 @@
 //test routes
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BannerSectionController;
 use App\Http\Controllers\BlogController;
@@ -208,6 +209,15 @@ Route::get('notices/change-status/{id}', [NoticeController::class, 'changeStatus
 // email configuration routes
 Route::get('email-configuration', [EmailConfigurationController::class, 'index'])->name('email-configuration.index');
 Route::post('email-configuration/update/{emailConfiguration}', [EmailConfigurationController::class, 'update'])->name('email-configuration.update');
+
+// album routes
+Route::get('albums', [AlbumController::class, 'index'])->name('album.index');
+Route::get('albums/create', [AlbumController::class, 'create'])->name('album.create');
+Route::post('albums/store', [AlbumController::class, 'store'])->name('album.store');
+Route::get('albums/show/{album}', [AlbumController::class, 'show'])->name('album.show');
+Route::get('albums/edit/{album}', [AlbumController::class, 'edit'])->name('album.edit');
+Route::post('albums/update/{album}', [AlbumController::class, 'update'])->name('album.update');
+Route::get('albums/delete/{album}', [AlbumController::class, 'destroy'])->name('album.delete');
 
 
 // media

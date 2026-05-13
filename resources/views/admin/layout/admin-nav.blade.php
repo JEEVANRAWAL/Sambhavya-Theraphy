@@ -38,6 +38,24 @@
       </a>
     </li>
 
+    <li class="nav-item">
+      <a class="nav-link" data-bs-toggle="collapse" href="#mediaDropdown" role="button" aria-expanded="false"
+        aria-controls="mediaDropdown" style="display:flex; justify-content:space-between;">
+        <span class="menu-title">Media Management</span>
+        <i class="mdi mdi-chevron-down menu-icon"></i>
+      </a>
+
+      <div class="collapse" id="mediaDropdown">
+
+        <ul class="flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
+
+          <li class="nav-item @if (str_contains(url()->current(), route('album.index'))) active @endif">
+            <a class="nav-link" href="{{ route('album.index') }}">Albums</a>
+          </li>
+        </ul>
+      </div>
+    </li>
+
     <li class="nav-item @if (str_contains(url()->current(), route('email-configuration.index'))) active @endif">
       <a class="nav-link" href="{{ route('email-configuration.index') }}"
         style="display:flex; justify-content:space-between;">
@@ -55,7 +73,7 @@
 
       <div class="collapse" id="cmsMenu">
 
-        <ul class="nav flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
+        <ul class="nav nav-tabs flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
 
           <li class="nav-item @if (str_contains(url()->current(), route('hero_section.index'))) active @endif">
             <a class="nav-link" href="{{ route('hero_section.index') }}">Hero Section</a>
