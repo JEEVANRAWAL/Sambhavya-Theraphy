@@ -13,6 +13,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EmailConfigurationController;
 use App\Http\Controllers\FunnelCategoryController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
@@ -218,6 +219,13 @@ Route::get('albums/show/{album}', [AlbumController::class, 'show'])->name('album
 Route::get('albums/edit/{album}', [AlbumController::class, 'edit'])->name('album.edit');
 Route::post('albums/update/{album}', [AlbumController::class, 'update'])->name('album.update');
 Route::get('albums/delete/{album}', [AlbumController::class, 'destroy'])->name('album.delete');
+
+// gallery routes
+Route::get('galleries', [GalleryController::class, 'index'])->name('gallery.index');
+Route::get('galleries/create', [GalleryController::class, 'create'])->name('gallery.create');
+Route::post('galleries/store', [GalleryController::class, 'store'])->name('gallery.store');
+Route::get('galleries/show/{gallery}', [GalleryController::class, 'show'])->name('gallery.show');
+Route::get('galleries/delete/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.delete');
 
 
 // media

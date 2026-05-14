@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Gallery extends Model
 {
-    protected $fillable = ['album_id', 'image_path'];
+    protected $fillable = ['album_id', 'image'];
 
     public function album()
     {
