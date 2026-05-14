@@ -2188,7 +2188,22 @@
                               class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
                               <a href="{{ route('web.about.index') }}">About Us</a>
                             </li>
-                            <li id="menu-item-13"
+                            <li id="menu-item-12"
+                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
+                              <a href="{{ route('web.department.index') }}">Our Experts</a>
+                              @if (isset($global_departments) && count($global_departments) > 0)
+                                <ul class="sub-menu">
+                                  @foreach ($global_departments as $department)
+                                    <li id="menu-item-1606"
+                                      class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                                      <a
+                                        href="{{ route('web.department.teams', $department['id']) }}">{{ $department['name'] }}</a>
+                                    </li>
+                                  @endforeach
+                                </ul>
+                              @endif
+                            </li>
+                            {{-- <li id="menu-item-13"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13">
                               <a href="{{ route('web.publication.index') }}">Publications</a>
                               @if (isset($global_publications) && count($global_publications) > 0)
@@ -2202,7 +2217,7 @@
                                   @endforeach
                                 </ul>
                               @endif
-                            </li>
+                            </li> --}}
                             <li id="menu-item-12"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
                               <a href="{{ route('web.resourceCategory.index') }}">Resources</a>
@@ -2218,24 +2233,24 @@
                                 </ul>
                               @endif
                             </li>
-                            <li id="menu-item-15"
-                              class="menu-item menu-item-type-custom menu-item-object-custom menu-item-15">
-                              <a href="{{ route('web.blog.index') }}">Blogs </a>
-                            </li>
+
                             <li id="menu-item-12"
                               class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
-                              <a href="{{ route('web.department.index') }}">Teams</a>
-                              @if (isset($global_departments) && count($global_departments) > 0)
-                                <ul class="sub-menu">
-                                  @foreach ($global_departments as $department)
-                                    <li id="menu-item-1606"
-                                      class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
-                                      <a
-                                        href="{{ route('web.department.teams', $department['id']) }}">{{ $department['name'] }}</a>
-                                    </li>
-                                  @endforeach
-                                </ul>
-                              @endif
+                              <a href="{{ route('web.department.index') }}">Media</a>
+                              <ul class="sub-menu">
+                                <li id="menu-item-1606"
+                                  class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                                  <a href="{{ route('web.gallery.index') }}">Gallery</a>
+                                </li>
+                                <li id="menu-item-1606"
+                                  class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                                  <a href="#">Videos</a>
+                                </li>
+                                <li id="menu-item-1606"
+                                  class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                                  <a href="{{ route('web.blog.index') }}">Blogs </a>
+                                </li>
+                              </ul>
                             </li>
                             <li id="menu-item-1847"
                               class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
@@ -2296,7 +2311,22 @@
                 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
                   <a href="{{ route('web.about.index') }}">About Us</a>
                 </li>
-                <li
+                <li id="menu-item-12"
+                  class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
+                  <a href="{{ route('web.department.index') }}">Our Experts</a>
+                  @if (isset($global_departments) && count($global_departments) > 0)
+                    <ul class="sub-menu">
+                      @foreach ($global_departments as $department)
+                        <li id="menu-item-1606"
+                          class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                          <a
+                            href="{{ route('web.department.teams', $department['id']) }}">{{ $department['name'] }}</a>
+                        </li>
+                      @endforeach
+                    </ul>
+                  @endif
+                </li>
+                {{-- <li
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13">
                   <a href="{{ route('web.publication.index') }}">Publications</a>
                   @if (isset($global_publications) && count($global_publications) > 0)
@@ -2309,7 +2339,7 @@
                       @endforeach
                     </ul>
                   @endif
-                </li>
+                </li> --}}
                 <li
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
                   <a href="{{ route('web.resourceCategory.index') }}">Resources</a>
@@ -2325,24 +2355,20 @@
                   @endif
                 </li>
                 <li
-                  class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-15">
-                  <a href="{{ route('web.blog.index') }}">Blogs</a>
-                </li>
-                <li id="menu-item-12"
                   class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-12">
-                  <a href="{{ route('web.department.index') }}">Teams</a>
-                  @if (isset($global_departments) && count($global_departments) > 0)
-                    <ul class="sub-menu">
-                      @foreach ($global_departments as $department)
-                        <li id="menu-item-1606"
-                          class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
-                          <a
-                            href="{{ route('web.department.teams', $department['id']) }}">{{ $department['name'] }}</a>
-                        </li>
-                      @endforeach
-                    </ul>
-                  @endif
-                </li>
+                  <a href="{{ route('web.department.index') }}">Media</a>
+                  <ul class="sub-menu">
+                    <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                      <a href="{{ route('web.gallery.index') }}">Gallery</a>
+                    </li>
+                    <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                      <a href="#">Videos</a>
+                    </li>
+                    <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
+                      <a href="{{ route('web.blog.index') }}">Blogs </a>
+                    </li>
+                  </ul>
+
                 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1847">
                   <a href="{{ route('web.contact.index') }}">Contact</a>
                 </li>
