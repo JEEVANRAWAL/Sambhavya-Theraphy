@@ -57,7 +57,7 @@
       <div class="container">
         <div class="row">
           <div class="page-title-container">
-            <h1 class="page-title-heading">Team Member's Details</h1>
+            <h1 class="page-title-heading">{{ $team->name }}</h1>
             <div role="navigation" aria-label="Breadcrumbs" class="breadcrumb-trail breadcrumbs">
               <div class="trail-items"><span class="trail-item trail-begin"><a href="{{ route('home.index') }}"
                     rel="home"><span>Home</span></a></span><span class="sep">/</span><span class="trail-item"><a
