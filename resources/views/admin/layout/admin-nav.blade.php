@@ -56,6 +56,10 @@
           <li class="nav-item @if (str_contains(url()->current(), route('gallery.index'))) active @endif">
             <a class="nav-link" href="{{ route('gallery.index') }}">Gallery</a>
           </li>
+
+          <li class="nav-item @if (str_contains(url()->current(), route('video.index'))) active @endif">
+            <a class="nav-link" href="{{ route('video.index') }}">Videos</a>
+          </li>
         </ul>
       </div>
     </li>

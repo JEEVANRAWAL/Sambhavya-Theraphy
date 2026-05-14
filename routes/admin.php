@@ -30,6 +30,7 @@ use App\Http\Controllers\TagController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\TheraphyTypeController;
+use App\Http\Controllers\VideoController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
 
@@ -226,6 +227,13 @@ Route::get('galleries/create', [GalleryController::class, 'create'])->name('gall
 Route::post('galleries/store', [GalleryController::class, 'store'])->name('gallery.store');
 Route::get('galleries/show/{gallery}', [GalleryController::class, 'show'])->name('gallery.show');
 Route::get('galleries/delete/{gallery}', [GalleryController::class, 'destroy'])->name('gallery.delete');
+
+// video routes
+Route::get('videos', [VideoController::class, 'index'])->name('video.index');
+Route::get('videos/create', [VideoController::class, 'create'])->name('video.create');
+Route::post('videos/store', [VideoController::class, 'store'])->name('video.store');
+Route::get('videos/show/{video}', [VideoController::class, 'show'])->name('video.show');
+Route::get('videos/delete/{video}', [VideoController::class, 'destroy'])->name('video.delete');
 
 
 // media

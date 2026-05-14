@@ -79,6 +79,12 @@
         </div>
       @endif
 
+      @if (isset($values->url))
+        <div class="mx-3">
+          <x-admin.video-view :url="$values->url" title="Video" />
+        </div>
+      @endif
+
       @if (isset($values->flag))
         <div class="mx-3">
           <x-admin.image-view :imageurl="$values->flag" title="Flag" />
