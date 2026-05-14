@@ -47,7 +47,7 @@
 
       <div class="collapse" id="mediaDropdown">
 
-        <ul class="flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
+        <ul class="nav nav-tabs flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
 
           <li class="nav-item @if (str_contains(url()->current(), route('album.index'))) active @endif">
             <a class="nav-link" href="{{ route('album.index') }}">Albums</a>
@@ -73,7 +73,7 @@
 
       <div class="collapse" id="cmsMenu">
 
-        <ul class="nav nav-tabs flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
+        <ul class="nav flex-column sub-menu" style="margin-bottom: 0px; padding-bottom: 0px;">
 
           <li class="nav-item @if (str_contains(url()->current(), route('hero_section.index'))) active @endif">
             <a class="nav-link" href="{{ route('hero_section.index') }}">Hero Section</a>

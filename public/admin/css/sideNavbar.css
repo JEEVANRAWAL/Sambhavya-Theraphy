@@ -49,3 +49,13 @@ nav .nav-item .sub-menu .nav-item:hover {
 .sidebar .nav::-webkit-scrollbar {
     display: none; /* Chrome/Safari */
 }
+
+.sidebar .nav-tabs {
+    height: unset !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Hide scrollbar visually but keep it functional */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
