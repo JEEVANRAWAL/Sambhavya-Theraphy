@@ -8,6 +8,7 @@ use App\Http\Controllers\web\BookingController;
 use App\Http\Controllers\web\ContactController as WebContactController;
 use App\Http\Controllers\web\DepartmentController;
 use App\Http\Controllers\web\FunnelController;
+use App\Http\Controllers\web\GalleryController;
 use App\Http\Controllers\web\HomePageController;
 use App\Http\Controllers\web\PublicationController;
 use App\Http\Controllers\web\ReportController;
@@ -67,3 +68,7 @@ Route::post('booking', [BookingController::class, 'store'])->name('web.booking.s
 
 // about route
 Route::get('about', [AboutController::class, 'index'])->name('web.about.index');
+
+// gallery route
+Route::get('gallery', [GalleryController::class, 'index'])->name('web.gallery.index');
+Route::get('gallery/album/{album}', [GalleryController::class, 'show'])->name('web.gallery.album.show');
