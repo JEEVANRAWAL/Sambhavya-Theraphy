@@ -63,9 +63,13 @@
                 count($resource->extra['images']) > 0)
           <div class="mx-3 d-flex flex-wrap">
             @foreach ($resource->extra['images'] as $image)
-              <x-admin.image-view :imageurl="$image" title="Existing Image" />
+              <div class="mx-3" data-image="{{ $image }}">
+                <button type="button" onclick="deleteImage('{{ $image }}')">Delete</button>
+                <x-admin.image-view :imageurl="$image" title="Existing Image" />
+              </div>
             @endforeach
           </div>
+          <input type="hidden" name="deleted_images" id="deleted_images" />
           <x-admin.input type="file" name="images[]" label="Choose Gallery Images" multiple />
         @endif
 
@@ -111,6 +115,9 @@
 
 @push('js')
   <script>
+    let deletedImages = [];
+    let deletedImagesInput = document.getElementById('deleted_images');
+
     function switchTab(name, btn) {
       document
         .querySelectorAll(".tab-btn")
@@ -141,29 +148,22 @@
         $fileInput.removeAttribute("required");
       }
 
-      // if (name !== "detail") {
-      //     const editor = CKEDITOR.instances['description'];
+    }
 
-      //     if (editor) {
-      //         editor.setData('');
-      //     }
-      // }
-      // if (name !== "file") {
-      //     const parent = document.getElementById("tab-file");
-      //     const input = parent.querySelector("input[type='file']");
+    function deleteImage(image) {
 
-      //     if (input) {
-      //         input.value = '';
-      //     }
-      // }
-      // if (name !== "gallery") {
-      //     const parent = document.getElementById("tab-gallery");
-      //     const input = parent.querySelector("input[type='file']");
+      if (!deletedImages.includes(image)) {
+        deletedImages.push(image);
+      }
 
-      //     if (input) {
-      //         input.value = '';
-      //     }
-      // }
+      deletedImagesInput.value = JSON.stringify(deletedImages);
+
+      // Remove preview from UI
+      const imageElement = document.querySelector(`[data-image="${image}"]`);
+
+      if (imageElement) {
+        imageElement.remove();
+      }
     }
   </script>
 @endpush

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Resource;
 use App\Models\Resource_Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ResourceController extends Controller
@@ -108,6 +109,20 @@ class ResourceController extends Controller
             $extra['file'] = 'storage/' . $path;
         }
         
+        $deletedImages = json_decode($request->deleted_images, true);
+        if (is_array($deletedImages) && count($deletedImages) > 0) {
+            foreach ($deletedImages as $image) {
+                // remove from storage
+                $filePath = str_replace('storage/', '', $image);
+                Storage::disk('public')->delete($filePath);
+
+                // remove from extra images array
+                $extra['images'] = array_values(
+                    array_filter($extra['images'], fn($img) => $img !== $image)
+                );
+            }
+        }
+
         if (is_array($request->images) && count($request->images) > 0) {
             foreach ($request->file('images') as $image) {
                 $path = $image->store('resources/images', 'public');
