@@ -1,4 +1,7 @@
 @extends('layout.main')
+@push('css')
+  <link href="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/css/lightbox.min.css" rel="stylesheet">
+@endpush
 @section('content')
   <div id="main-content" class="site-main clearfix" style="margin-top: 50px; margin-bottom: 50px;">
     <div id="themesflat-content" class="page-wrap sidebar-right">
@@ -14,7 +17,7 @@
                       <div class="featured-post" style="width: 100%; max-width: 704.72px;"><img fetchpriority="high"
                           width="100%" height="399" src="{{ asset($resource->thumbnail) }}"
                           class="attachment-themesflat-service-single size-themesflat-service-single wp-post-image"
-                          alt="" decoding="async" /></div>
+                          alt="" decoding="async" style="object-fit: cover;" /></div>
 
 
                       <h4 class="post-title">{{ $resource->title }}</h4>
@@ -27,17 +30,30 @@
                               class="elementor-element elementor-element-e05e21e elementor-widget elementor-widget-text-editor"
                               data-id="e05e21e" data-element_type="widget" data-widget_type="text-editor.default">
                               <div class="elementor-widget-container">
-                                @if ($resource->type == 'detail')
+                                @if ($resource->description != null)
                                   <p>{!! $resource->description !!}</p>
                                 @endif
 
-                                @if ($resource->type == 'file')
+                                @if ($resource->extra != null && isset($resource->extra['file']) && $resource->extra['file'] !== null)
                                   <iframe src="{{ asset($resource->extra['file']) }}" width="auto" height="900px"
                                     style="border: 1px solid #ccc; margin-top: 100px;">
                                   </iframe>
-                                @elseif ($resource->type == 'image')
-                                  <img src="{{ asset($resource->extra['image']) }}" alt="image" height="200px"
-                                    width="auto" style="margin-bottom: 35px; margin-top: 100px;" />
+                                @endif
+                                @if (
+                                    $resource->extra != null &&
+                                        isset($resource->extra['images']) &&
+                                        is_array($resource->extra['images']) &&
+                                        count($resource->extra['images']) > 0)
+                                  <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 50px;">
+                                    @foreach ($resource->extra['images'] as $image)
+                                      <a href="{{ asset($image) }}" data-lightbox="gallery">
+                                        <div style="width: 250px; height: 200px;">
+                                          <img src="{{ asset($image) }}" alt="image"
+                                            style="width: 100%; height: 100%; object-fit: cover;" />
+                                        </div>
+                                      </a>
+                                    @endforeach
+                                  </div>
                                 @endif
                               </div>
                             </div>
@@ -102,3 +118,6 @@
     </div><!-- #content -->
   </div><!-- #main-content -->
 @endsection
+@push('js')
+  <script src="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/js/lightbox-plus-jquery.min.js"></script>
+@endpush
