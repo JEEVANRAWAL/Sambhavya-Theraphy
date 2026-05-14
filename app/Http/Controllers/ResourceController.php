@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ResourceType;
 use App\Models\Resource;
 use App\Models\Resource_Category;
 use Illuminate\Http\Request;
@@ -30,7 +29,8 @@ class ResourceController extends Controller
             'resource__category_id' => 'required|exists:resource__categories,id',
             'description' => 'nullable|string',
             'file' => 'nullable|file|mimes:pdf,doc,docx|max:1048576',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10048'
+            'images' => 'nullable|array|max:5',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:50048'
         ]);
 
         if ($request->hasFile('thumbnail')) {
@@ -44,17 +44,20 @@ class ResourceController extends Controller
         if ($request->hasFile('file')) {
             $path = $request->file('file')->store('resources/files', 'public');
             $extra['file'] = 'storage/' . $path;
-            $validated['type'] = ResourceType::FILE;
-        }else if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('resources/images', 'public');
-            $extra['image'] = 'storage/' . $path;
-            $validated['type'] = ResourceType::IMAGE;
-        }else {
-            $validated['type'] = ResourceType::DETAIL;
         }
+        
+        if (is_array($request->images) && count($request->images) > 0) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('resources/images', 'public');
+                $extra['images'][] = 'storage/' . $path;
+            }
+        }
+
         if(!empty($extra)){
             $validated['extra'] = $extra;
         }
+
+        $validated['type'] = 'resource';
 
         Resource::create($validated);
             
@@ -81,7 +84,8 @@ class ResourceController extends Controller
             'resource__category_id' => 'required|exists:resource__categories,id',
             'description' => 'nullable|string',
             'file' => 'nullable|file|mimes:pdf,doc,docx|max:1048576',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10048'
+            'images' => 'nullable|array|max:5',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:50048'
         ]);
 
         if ($request->hasFile('thumbnail')) {
@@ -102,21 +106,20 @@ class ResourceController extends Controller
         if ($request->hasFile('file')) {
             $path = $request->file('file')->store('resources/files', 'public');
             $extra['file'] = 'storage/' . $path;
-            $validated['type'] = ResourceType::FILE;
-        }else if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('resources/images', 'public');
-            $extra['image'] = 'storage/' . $path;
-            $validated['type'] = ResourceType::IMAGE;
-        }else {
-            if($resource->type === ResourceType::DETAIL){
-                $validated['type'] = ResourceType::DETAIL;
-            }else{
-                $validated['type'] = $resource->type;
+        }
+        
+        if (is_array($request->images) && count($request->images) > 0) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('resources/images', 'public');
+                $extra['images'][] = 'storage/' . $path;
             }
         }
+
         if(!empty($extra)){
             $validated['extra'] = $extra;
         }
+
+        $validated['type'] = 'resource';
 
         $resource->update($validated);
         
