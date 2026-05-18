@@ -1,6 +1,6 @@
-@props(['url'])
+@props(['url', 'width', 'height'])
 
-<div class="d-flex" style="margin-top: 30px;">
+<div style="width: {{ $width ?? '' }}; height: {{ $height ?? '' }};">
   @php
     $videoLink = $url ?? '';
     $videoId = null;
@@ -42,7 +42,7 @@
   @if ($videoId)
     <iframe src="{{ $embedUrl }}?rel=0&showinfo=0" title="YouTube video player" frameborder="0"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="width: 100%; height: 100%;"></iframe>
   @else
     {{-- fallback: show a friendly message or the raw link for debugging --}}
     <p>Video cannot be embedded. <a href="{{ $videoLink }}" target="_blank" rel="noopener">Open on YouTube</a></p>

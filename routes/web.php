@@ -17,6 +17,7 @@ use App\Http\Controllers\web\ResourceController;
 use App\Http\Controllers\web\SearchController;
 use App\Http\Controllers\web\ServiceController;
 use App\Http\Controllers\web\TeamController;
+use App\Http\Controllers\web\VideoController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -72,3 +73,6 @@ Route::get('about', [AboutController::class, 'index'])->name('web.about.index');
 // gallery route
 Route::get('gallery', [GalleryController::class, 'index'])->name('web.gallery.index');
 Route::get('gallery/album/{album}', [GalleryController::class, 'show'])->name('web.gallery.album.show');
+
+// video route
+Route::get('videos', [VideoController::class, 'index'])->name('web.video.index');

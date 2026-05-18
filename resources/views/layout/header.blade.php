@@ -2244,7 +2244,7 @@
                                 </li>
                                 <li id="menu-item-1606"
                                   class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
-                                  <a href="#">Videos</a>
+                                  <a href="{{ route('web.video.index') }}">Videos</a>
                                 </li>
                                 <li id="menu-item-1606"
                                   class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
@@ -2362,7 +2362,7 @@
                       <a href="{{ route('web.gallery.index') }}">Gallery</a>
                     </li>
                     <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
-                      <a href="#">Videos</a>
+                      <a href="{{ route('web.video.index') }}">Videos</a>
                     </li>
                     <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1606">
                       <a href="{{ route('web.blog.index') }}">Blogs </a>

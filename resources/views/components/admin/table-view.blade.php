@@ -80,7 +80,7 @@
       @endif
 
       @if (isset($values->url))
-        <div class="mx-3">
+        <div class="d-flex" style="margin-top: 30px; mx-3">
           <x-admin.video-view :url="$values->url" title="Video" />
         </div>
       @endif
