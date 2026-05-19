@@ -91,6 +91,10 @@
             <a class="nav-link" href="{{ route('banner_section.index') }}">Banner Section</a>
           </li>
 
+          <li class="nav-item @if (str_contains(url()->current(), route('homepage-section-info.index'))) active @endif">
+            <a class="nav-link" href="{{ route('homepage-section-info.index') }}">Section Info Manager</a>
+          </li>
+
           <li class="nav-item @if (str_contains(url()->current(), route('about_section.index'))) active @endif">
             <a class="nav-link" href="{{ route('about_section.index') }}">About Sambhavya</a>
           </li>
@@ -152,7 +156,7 @@
           </li>
 
           <li class="nav-item @if (str_contains(url()->current(), route('team.index'))) active @endif">
-            <a class="nav-link" href="{{ route('team.index') }}">Teams</a>
+            <a class="nav-link" href="{{ route('team.index') }}">Our Experts</a>
           </li>
 
         </ul>

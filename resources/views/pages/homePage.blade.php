@@ -336,7 +336,7 @@
                   <div id="tf-step-38814ef" class="wrap-tf-button" data-tabid="38814ef">
                     <div class="wrap-tf-button2">
                       <a href="{{ route('web.about.index') }}" class="tf-button2 tf-button3 tf-btn about-us-btn">
-                        <span>Learn More About Us</span>
+                        <span>Learn More About Us Learn More</span>
                       </a>
                     </div>
                   </div>

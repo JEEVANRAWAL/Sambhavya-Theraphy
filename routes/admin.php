@@ -15,6 +15,7 @@ use App\Http\Controllers\EmailConfigurationController;
 use App\Http\Controllers\FunnelCategoryController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HeroSectionController;
+use App\Http\Controllers\HomepageSectionInfoController;
 use App\Http\Controllers\HowWeWorkStepController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\NoticeController;
@@ -235,6 +236,14 @@ Route::post('videos/store', [VideoController::class, 'store'])->name('video.stor
 Route::get('videos/show/{video}', [VideoController::class, 'show'])->name('video.show');
 Route::get('videos/delete/{video}', [VideoController::class, 'destroy'])->name('video.delete');
 
+// homepage section info routes
+Route::get('homepage-section-info', [HomepageSectionInfoController::class, 'homepageSectionInfo'])->name('homepage-section-info.index');
+Route::get('homepage-section-info/create', [HomepageSectionInfoController::class, 'create'])->name('homepage-section-info.create');
+Route::post('homepage-section-info/store', [HomepageSectionInfoController::class, 'store'])->name('homepage-section-info.store');
+Route::get('homepage-section-info/show/{homepageSectionInfo}', [HomepageSectionInfoController::class, 'show'])->name('homepage-section-info.show');
+Route::get('homepage-section-info/edit/{homepageSectionInfo}', [HomepageSectionInfoController::class, 'edit'])->name('homepage-section-info.edit');
+Route::post('homepage-section-info/update/{homepageSectionInfo}', [HomepageSectionInfoController::class, 'update'])->name('homepage-section-info.update');
+Route::get('homepage-section-info/delete/{homepageSectionInfo}', [HomepageSectionInfoController::class, 'destroy'])->name('homepage-section-info.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
