@@ -159,6 +159,10 @@
             <a class="nav-link" href="{{ route('team.index') }}">Our Experts</a>
           </li>
 
+          <li class="nav-item @if (str_contains(url()->current(), route('quick-links.index'))) active @endif">
+            <a class="nav-link" href="{{ route('quick-links.index') }}">Quick Links</a>
+          </li>
+
         </ul>
       </div>
 

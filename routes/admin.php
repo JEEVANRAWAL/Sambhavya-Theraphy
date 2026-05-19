@@ -23,6 +23,7 @@ use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PublicationController;
 use App\Http\Controllers\QualifiedTherapyController;
 use App\Http\Controllers\QuestionaryController;
+use App\Http\Controllers\QuicklinkController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResourceCategoryController;
 use App\Http\Controllers\ResourceController;
@@ -244,6 +245,16 @@ Route::get('homepage-section-info/show/{homepageSectionInfo}', [HomepageSectionI
 Route::get('homepage-section-info/edit/{homepageSectionInfo}', [HomepageSectionInfoController::class, 'edit'])->name('homepage-section-info.edit');
 Route::post('homepage-section-info/update/{homepageSectionInfo}', [HomepageSectionInfoController::class, 'update'])->name('homepage-section-info.update');
 Route::get('homepage-section-info/delete/{homepageSectionInfo}', [HomepageSectionInfoController::class, 'destroy'])->name('homepage-section-info.delete');
+
+// quick links routes
+Route::get('quick-links', [QuicklinkController::class, 'index'])->name('quick-links.index');
+Route::get('quick-links/create', [QuicklinkController::class, 'create'])->name('quick-links.create');
+Route::post('quick-links/store', [QuicklinkController::class, 'store'])->name('quick-links.store');
+Route::get('quick-links/show/{quicklink}', [QuicklinkController::class, 'show'])->name('quick-links.show');
+Route::get('quick-links/edit/{quicklink}', [QuicklinkController::class, 'edit'])->name('quick-links.edit');
+Route::post('quick-links/update/{quicklink}', [QuicklinkController::class, 'update'])->name('quick-links.update');
+Route::get('quick-links/delete/{quicklink}', [QuicklinkController::class, 'destroy'])->name('quick-links.delete');
+Route::get('quick-links/change-highlight/{id}', [QuicklinkController::class, 'changeHighlight'])->name('quick-links.change-highlight');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
