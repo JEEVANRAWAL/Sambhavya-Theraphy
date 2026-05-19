@@ -135,13 +135,13 @@
             <a class="nav-link" href="{{ route('contact.index') }}">Contact Messages</a>
           </li>
 
-          <li class="nav-item @if (str_contains(url()->current(), route('publication.index'))) active @endif">
+          {{-- <li class="nav-item @if (str_contains(url()->current(), route('publication.index'))) active @endif">
             <a class="nav-link" href="{{ route('publication.index') }}">Publications</a>
           </li>
 
           <li class="nav-item @if (str_contains(url()->current(), route('report.index'))) active @endif">
             <a class="nav-link" href="{{ route('report.index') }}">Reports</a>
-          </li>
+          </li> --}}
 
           <li class="nav-item @if (str_contains(url()->current(), route('resource-category.index'))) active @endif">
             <a class="nav-link" href="{{ route('resource-category.index') }}">Resource Categories</a>
