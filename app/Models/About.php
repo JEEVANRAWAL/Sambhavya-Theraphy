@@ -11,6 +11,7 @@ class About extends Model
         'about_content',
         'thumbnail',
         'our_mission',
-        'our_vision'
+        'our_vision',
+        'longdescription',
     ];
 }

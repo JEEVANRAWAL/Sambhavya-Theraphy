@@ -21,6 +21,7 @@ class AboutController extends Controller
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:20048',
             'our_mission' => 'required|string',
             'our_vision' => 'required|string',
+            'longdescription' => 'nullable|string',
         ]);
 
         if($request->hasFile('thumbnail'))

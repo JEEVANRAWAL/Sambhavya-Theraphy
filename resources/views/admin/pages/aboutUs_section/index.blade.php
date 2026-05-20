@@ -61,6 +61,18 @@
             padding-top: 1rem;
             border-top: 0.5px solid var(--color-border-tertiary);
           ">
+            <p class="content-label">Long Description</p>
+            <p class="content-value" id="view-heading">
+              {!! $aboutContent->longdescription !!}
+            </p>
+          </div>
+
+          <div
+            style="
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 0.5px solid var(--color-border-tertiary);
+          ">
             <p class="content-label">our_mission</p>
             <p class="content-value" id="view-heading">
               {!! $aboutContent->our_mission !!}
@@ -114,6 +126,11 @@
                 <div class="field">
                   <x-admin.image-view :imageurl="$aboutContent->thumbnail" title="Existing Thumbnail" />
                   <x-admin.input type="file" name="thumbnail" label="Choose Thumbnail" />
+                </div>
+
+                <div class="field">
+                  <x-admin.input-textarea :ckeditor="true" name="longdescription" label="Long Description"
+                    :oldvalue="$aboutContent->longdescription" />
                 </div>
 
                 <div class="field">
