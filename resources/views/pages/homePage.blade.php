@@ -317,7 +317,9 @@
                 <div class="elementor-widget-container">
                   <div id="tf-title-section-94a193a" class="tf-title-section" data-tabid="94a193a">
                     <div class="title-section">
-                      <div class="sub-title">About Sambhavya</div>
+                      <div class="sub-title">
+                        {{ !empty($aboutSection_info) && $aboutSection_info->title != null ? $aboutSection_info->title : 'About Sambhavya' }}
+                      </div>
                       <h2 class="heading">
                         {{ $aboutSection[0]->about_heading }}
                       </h2>
@@ -336,7 +338,7 @@
                   <div id="tf-step-38814ef" class="wrap-tf-button" data-tabid="38814ef">
                     <div class="wrap-tf-button2">
                       <a href="{{ route('web.about.index') }}" class="tf-button2 tf-button3 tf-btn about-us-btn">
-                        <span>Learn More About Us Learn More</span>
+                        <span>{{ !empty($aboutSection_info) && $aboutSection_info->button_text != null ? $aboutSection_info->button_text : 'Learn More About Us' }}</span>
                       </a>
                     </div>
                   </div>
@@ -472,7 +474,9 @@
                     <div class="elementor-widget-container">
                       <div id="tf-title-section-859f3ec" class="tf-title-section" data-tabid="859f3ec">
                         <div class="title-section">
-                          <div class="sub-title">Why Choose Us</div>
+                          <div class="sub-title">
+                            {{ !empty($whyChooseUs_info) && $whyChooseUs_info->title != null ? $whyChooseUs_info->title : 'Why Choose Us' }}
+                          </div>
                           <h2 class="heading">
                             {{ $whyChooseUs[0]->heading }}
                           </h2>
@@ -521,7 +525,7 @@
                       <div id="tf-step-ec6ea0a" class="wrap-tf-button" data-tabid="ec6ea0a">
                         <div class="wrap-tf-button2">
                           <a href="{{ route('web.funnel.types') }}" class="tf-button2 tf-button3 tf-btn whychoose-btn">
-                            <span>Get Your Consult</span>
+                            <span>{{ !empty($whyChooseUs_info) && $whyChooseUs_info->button_text != null ? $whyChooseUs_info->button_text : 'Get Your Consult' }}</span>
                           </a>
                         </div>
                       </div>
@@ -573,13 +577,14 @@
                     <div class="elementor-widget-container">
                       <div id="tf-title-section-fe2b7cf" class="tf-title-section" data-tabid="fe2b7cf">
                         <div class="title-section">
-                          <div class="sub-title">What We Do</div>
+                          <div class="sub-title">
+                            {{ !empty($whatWeDo_info) && $whatWeDo_info->title != null ? $whatWeDo_info->title : 'What We Do' }}
+                          </div>
                           <h2 class="heading">
-                            Counseling & Therapy Services
+                            {{ !empty($whatWeDo_info) && $whatWeDo_info->sub_title != null ? $whatWeDo_info->sub_title : 'Counseling & Therapy Services' }}
                           </h2>
                           <p class="descrition">
-                            We offer a wide range of services to meet your
-                            personal needs
+                            {{ !empty($whatWeDo_info) && $whatWeDo_info->description != null ? $whatWeDo_info->description : 'We offer a wide range of services to meet your personal needs' }}
                           </p>
                         </div>
                       </div>
@@ -597,7 +602,7 @@
                       <div id="tf-step-6d7b9e2" class="wrap-tf-button" data-tabid="6d7b9e2">
                         <div class="wrap-tf-button2 whatWeDo-btn-wrapper">
                           <a href="{{ route('web.service.index') }}" class="tf-button2 tf-button3 tf-btn whatWeDo-btn">
-                            <span>Explore Our Services</span>
+                            <span>{{ !empty($whatWeDo_info) && $whatWeDo_info->button_text != null ? $whatWeDo_info->button_text : 'Explore Our Services' }}</span>
                           </a>
                         </div>
                       </div>
@@ -677,11 +682,17 @@
                   <div class="elementor-widget-container">
                     <div id="tf-title-section-ff0e2d5" class="tf-title-section" data-tabid="ff0e2d5">
                       <div class="title-section">
-                        <div class="sub-title">How WE Work</div>
-                        <h2 class="heading">Counseling & Therapy Services</h2>
+                        <div class="sub-title">
+                          {{ !empty($howWeWork_info) && $howWeWork_info->title != null ? $howWeWork_info->title : 'How We Work' }}
+                        </div>
+                        <h2 class="heading">
+                          {{ !empty($howWeWork_info) && $howWeWork_info->sub_title != null ? $howWeWork_info->sub_title : 'Counseling & Therapy Services' }}
+                        </h2>
                         <p class="descrition">
-                          Supporting you from consultation to care for a
-                          smooth path to mental well-being.
+                          {{ !empty($howWeWork_info) && $howWeWork_info->description != null
+                              ? $howWeWork_info->description
+                              : 'Supporting you from consultation to care for a
+                                                                                                        smooth path to mental well-being.' }}
                         </p>
                       </div>
                     </div>
@@ -779,10 +790,14 @@
             <div class="elementor-widget-container">
               <div id="tf-title-section-9ed92fe" class="tf-title-section" data-tabid="9ed92fe">
                 <div class="title-section">
-                  <div class="sub-title">Client Testimonials</div>
-                  <h2 class="heading">What Our Clients Are Saying</h2>
+                  <div class="sub-title">
+                    {{ !empty($testimonials_info) && $testimonials_info->title != null ? $testimonials_info->title : 'Client Testimonials' }}
+                  </div>
+                  <h2 class="heading">
+                    {{ !empty($testimonials_info) && $testimonials_info->sub_title != null ? $testimonials_info->sub_title : 'What Our Clients Are Saying' }}
+                  </h2>
                   <p class="descrition">
-                    Hear from our clients about their experiences
+                    {{ !empty($testimonials_info) && $testimonials_info->description != null ? $testimonials_info->description : 'Hear from our clients about their experiences' }}
                   </p>
                 </div>
               </div>
@@ -852,11 +867,17 @@
             <div class="elementor-widget-container">
               <div id="tf-title-section-f48fb74" class="tf-title-section" data-tabid="f48fb74">
                 <div class="title-section">
-                  <div class="sub-title">Favourite Topics</div>
-                  <h2 class="heading">Sambhavya Blog & Resources</h2>
+                  <div class="sub-title">
+                    {{ !empty($blogs_info) && $blogs_info->title != null ? $blogs_info->title : 'Favourite Topics' }}
+                  </div>
+                  <h2 class="heading">
+                    {{ !empty($blogs_info) && $blogs_info->sub_title != null ? $blogs_info->sub_title : 'Sambhavya Blog & Resources' }}
+                  </h2>
                   <p class="descrition">
-                    Your go-to source for mental health insights, tools,
-                    and advice.
+                    {{ !empty($blogs_info) && $blogs_info->description != null
+                        ? $blogs_info->description
+                        : 'Your go-to source for mental health insights, tools,
+                                        and advice.' }}
                   </p>
                 </div>
               </div>

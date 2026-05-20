@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Department;
 use App\Models\EmailConfiguration;
+use App\Models\HomepageSectionInfo;
 use App\Models\Notice;
 use App\Models\Organization;
 use App\Models\Publication;
@@ -38,6 +39,13 @@ class AppServiceProvider extends ServiceProvider
                 'global_teams' => Team::take(4)->get()->toArray(),
                 'global_notice' => Notice::where('status', 1)->orderBy('id', 'desc')->first(),
                 'global_theraphyTypes' => Theraphy_type::where('status', 1)->get()->toArray(),
+                
+                'aboutSection_info' => HomepageSectionInfo::where('section_name', 'about_us')->first(),
+                'whyChooseUs_info' => HomepageSectionInfo::where('section_name', 'why_choose_us')->first(),
+                'whatWeDo_info' => HomepageSectionInfo::where('section_name', 'what_we_do')->first(),
+                'howWeWork_info' => HomepageSectionInfo::where('section_name', 'how_we_work')->first(),
+                'testimonials_info' => HomepageSectionInfo::where('section_name', 'testimonials')->first(),
+                'blogs_info' => HomepageSectionInfo::where('section_name', 'blogs')->first(),
                 ]);
         });
         
