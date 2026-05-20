@@ -1043,7 +1043,7 @@
         display: none;
     }
     .wrap-widgets-2 .widget_nav_menu .menu{
-        display: none;
+        /* display: none; */
     }
     .wrap-widgets-2 .widget_nav_menu .menu.active{
         display: block;
