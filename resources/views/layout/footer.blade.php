@@ -40,24 +40,30 @@
               </div>
               <div id="widget_themesflat_socials-6" class="widget widget_themesflat_socials">
                 <ul class="themesflat-shortcode-socials">
-                  <li class="twitter">
-                    <a href="{{ $global_organization[0]['twitter'] }}" target="_blank" rel="alternate"
-                      title='"Twitter"'>
-                      <i class="icon-healingy-twitter"></i>
-                    </a>
-                  </li>
-                  <li class="facebook">
-                    <a href="{{ $global_organization[0]['facebook'] }}" target="_blank" rel="alternate"
-                      title="Facebook">
-                      <i class="icon-healingy-facebook"></i>
-                    </a>
-                  </li>
-                  <li class="instagram">
-                    <a href="{{ $global_organization[0]['instagram'] }}" target="_blank" rel="alternate"
-                      title='"Instagram"'>
-                      <i class="icon-healingy-instagram"></i>
-                    </a>
-                  </li>
+                  @if ($global_organization[0]['twitter'] != null && $global_organization[0]['twitter'] != '')
+                    <li class="twitter">
+                      <a href="{{ $global_organization[0]['twitter'] }}" target="_blank" rel="alternate"
+                        title='"Twitter"'>
+                        <i class="icon-healingy-twitter"></i>
+                      </a>
+                    </li>
+                  @endif
+                  @if ($global_organization[0]['facebook'] != null && $global_organization[0]['facebook'] != '')
+                    <li class="facebook">
+                      <a href="{{ $global_organization[0]['facebook'] }}" target="_blank" rel="alternate"
+                        title="Facebook">
+                        <i class="icon-healingy-facebook"></i>
+                      </a>
+                    </li>
+                  @endif
+                  @if ($global_organization[0]['instagram'] != null && $global_organization[0]['instagram'] != '')
+                    <li class="instagram">
+                      <a href="{{ $global_organization[0]['instagram'] }}" target="_blank" rel="alternate"
+                        title='"Instagram"'>
+                        <i class="icon-healingy-instagram"></i>
+                      </a>
+                    </li>
+                  @endif
                 </ul>
                 <!-- /.social -->
               </div>
