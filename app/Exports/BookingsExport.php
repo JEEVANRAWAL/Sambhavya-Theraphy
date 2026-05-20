@@ -36,6 +36,7 @@ class BookingsExport implements FromArray, WithHeadings
                 $item->phone,
                 $item->address,
                 $item->booking_type,
+                $item->created_at,
             ];
 
             foreach ($item->report ?? [] as $report) {
@@ -63,7 +64,7 @@ class BookingsExport implements FromArray, WithHeadings
 
     public function headings(): array
     {
-        $headings = ['Name', 'Email', 'Phone', 'Address', 'Booking Type'];
+        $headings = ['Name', 'Email', 'Phone', 'Address', 'Booking Type', 'Booked At'];
 
         for ($i = 1; $i <= $this->maxQuestions; $i++) {
             $headings[] = "Q$i";
