@@ -23,11 +23,11 @@
       <div class="container">
         <div class="row">
           <div class="page-title-container">
-            <h1 class="page-title-heading">Blog</h1>
+            <h1 class="page-title-heading">Blogs</h1>
             <div role="navigation" aria-label="Breadcrumbs" class="breadcrumb-trail breadcrumbs">
               <div class="trail-items"><span class="trail-item trail-begin"><a href="{{ route('home.index') }}"
                     rel="home"><span>Home</span></a></span><span class="sep">/</span><span
-                  class="trail-item trail-end"><span><span>Blog</span></span></span></div>
+                  class="trail-item trail-end"><span><span>Blogs</span></span></span></div>
             </div>
           </div><!-- /.col-md-12 -->
         </div><!-- /.row -->

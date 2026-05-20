@@ -57,11 +57,13 @@
       <div class="container">
         <div class="row">
           <div class="page-title-container">
-            <h1 class="page-title-heading">Teams</h1>
+            <h1 class="page-title-heading">{{ $department->name }}</h1>
             <div role="navigation" aria-label="Breadcrumbs" class="breadcrumb-trail breadcrumbs">
               <div class="trail-items"><span class="trail-item trail-begin"><a href="{{ route('home.index') }}"
                     rel="home"><span>Home</span></a></span><span class="sep">/</span><span
-                  class="trail-item trail-end"><span><span>Teams</span></span></span></div>
+                  class="trail-item trail-end"><a href="{{ route('web.department.index') }}"><span><span>Our
+                        Experts</span></span></a></span><span class="sep">/</span><span
+                  class="trail-item trail-end"><span><span>{{ $department->name }}</span></span></span></div>
             </div>
           </div><!-- /.col-md-12 -->
         </div><!-- /.row -->
@@ -78,12 +80,12 @@
             <div class="elementor-element elementor-element-8b96c65 e-flex e-con-boxed e-con e-parent" data-id="8b96c65"
               data-element_type="container">
               <div class="e-con-inner">
-                <div class="elementor-element elementor-element-d5e9738 elementor-widget elementor-widget-heading"
+                {{-- <div class="elementor-element elementor-element-d5e9738 elementor-widget elementor-widget-heading"
                   data-id="d5e9738" data-element_type="widget" data-widget_type="heading.default">
                   <div class="elementor-widget-container">
                     <h2 class="elementor-heading-title elementor-size-default">{{ $department->name }}</h2>
                   </div>
-                </div>
+                </div> --}}
                 <div class="elementor-element elementor-element-48e6088 elementor-widget elementor-widget-tf-therapists"
                   data-id="48e6088" data-element_type="widget" data-widget_type="tf-therapists.default"
                   style="margin-top: 60px;">
