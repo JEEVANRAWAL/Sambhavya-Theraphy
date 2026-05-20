@@ -13,6 +13,7 @@ class BecomeMemberSeeder extends Seeder
      */
     public function run(): void
     {
+        BecomeMember::truncate();
         BecomeMember::create([
             'button_text' => 'Join Us',
             'button_link' => 'https://example.com/join',

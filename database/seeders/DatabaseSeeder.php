@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             TheraphyTypeSeeder::class,
             QualifiedTherapySeeder::class,
             EmailConfigurationSeeder::class,
+            BecomeMemberSeeder::class,
         ]);
     }
 }
