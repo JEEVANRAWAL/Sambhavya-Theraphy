@@ -27,6 +27,7 @@ use App\Http\Controllers\QuicklinkController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ResourceCategoryController;
 use App\Http\Controllers\ResourceController;
+use App\Http\Controllers\ResourceQuickLinkController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\TeamController;
@@ -255,6 +256,15 @@ Route::get('quick-links/edit/{quicklink}', [QuicklinkController::class, 'edit'])
 Route::post('quick-links/update/{quicklink}', [QuicklinkController::class, 'update'])->name('quick-links.update');
 Route::get('quick-links/delete/{quicklink}', [QuicklinkController::class, 'destroy'])->name('quick-links.delete');
 Route::get('quick-links/change-highlight/{id}', [QuicklinkController::class, 'changeHighlight'])->name('quick-links.change-highlight');
+
+// resource quick links routes
+Route::get('resource-quick-links', [ResourceQuickLinkController::class, 'index'])->name('resource-quick-links.index');
+Route::get('resource-quick-links/create', [ResourceQuickLinkController::class, 'create'])->name('resource-quick-links.create');
+Route::post('resource-quick-links/store', [ResourceQuickLinkController::class, 'store'])->name('resource-quick-links.store');
+Route::get('resource-quick-links/show/{resourceQuickLink}', [ResourceQuickLinkController::class, 'show'])->name('resource-quick-links.show');
+Route::get('resource-quick-links/edit/{resourceQuickLink}', [ResourceQuickLinkController::class, 'edit'])->name('resource-quick-links.edit');
+Route::post('resource-quick-links/update/{resourceQuickLink}', [ResourceQuickLinkController::class, 'update'])->name('resource-quick-links.update');
+Route::get('resource-quick-links/delete/{resourceQuickLink}', [ResourceQuickLinkController::class, 'destroy'])->name('resource-quick-links.delete');
 
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');

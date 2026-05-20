@@ -163,6 +163,10 @@
             <a class="nav-link" href="{{ route('quick-links.index') }}">Quick Links</a>
           </li>
 
+          <li class="nav-item @if (str_contains(url()->current(), route('resource-quick-links.index'))) active @endif">
+            <a class="nav-link" href="{{ route('resource-quick-links.index') }}">Resource Quick Links</a>
+          </li>
+
         </ul>
       </div>
 
