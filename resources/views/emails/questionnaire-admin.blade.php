@@ -329,7 +329,7 @@
       <div class="header-meta">
         <span>
           Submitted
-          <b>{{ \Carbon\Carbon::now()->format('d M Y, h:i A') }}</b>
+          <b>{{ \Carbon\Carbon::now('Asia/Kathmandu')->format('d M Y, h:i A') }}</b>
         </span>
         <span>
           Ref

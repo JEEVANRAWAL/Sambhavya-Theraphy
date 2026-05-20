@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactFormMail;
 use App\Models\Contact;
+use App\Models\Organization;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
@@ -28,7 +31,11 @@ class ContactController extends Controller
             'message' => 'required|string',
         ]);
 
+        $organization = Organization::first();
         Contact::create($validated);
+
+        Mail::to($organization->email)->send(new ContactFormMail($validated));
+
         return back()->with('success', 'Your message has been sent successfully!');
     }
 }
