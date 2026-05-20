@@ -71,7 +71,7 @@
           </div>
           <div class="col-lg-2 col-md-6 widgets-areas">
             <div class="wrap-widgets-2" style="padding: 40px 0 0 50px;">
-              <div id="nav_menu-5" class="widget widget_nav_menu">
+              {{-- <div id="nav_menu-5" class="widget widget_nav_menu">
                 <h4 class="widget-title">Our Services</h4>
                 <div class="menu-footer-2-container">
                   @if (isset($global_theraphyTypes) && count($global_theraphyTypes) > 0)
@@ -85,16 +85,31 @@
                     </ul>
                   @endif
                 </div>
-              </div>
+              </div> --}}
               <div id="nav_menu-6" class="widget widget_nav_menu">
-                <h4 class="widget-title">Our Teams</h4>
+                <h4 class="widget-title">Useful Resources</h4>
                 <div class="menu-footer-1-container">
                   <ul id="menu-footer-1" class="menu">
-                    @if (isset($global_teams) && count($global_teams) > 0)
-                      @foreach ($global_teams as $global_team)
+                    @if (isset($resourceQuick_links) && count($resourceQuick_links) > 0)
+                      @foreach ($resourceQuick_links as $resourceQuick_link)
                         <li id="menu-item-2218"
                           class="menu-item menu-item-type-post_type menu-item-object-therapists menu-item-2218">
-                          <a href="{{ route('web.team.show', $global_team['id']) }}">{{ $global_team['name'] }}</a>
+                          <a href="{{ $resourceQuick_link->url }}" target="_blank">{{ $resourceQuick_link->title }}</a>
+                        </li>
+                      @endforeach
+                    @endif
+                  </ul>
+                </div>
+              </div>
+              <div id="nav_menu-7" class="widget widget_nav_menu">
+                <h4 class="widget-title">Quick Links</h4>
+                <div class="menu-footer-1-container">
+                  <ul id="menu-footer-1" class="menu">
+                    @if (isset($quick_links) && count($quick_links) > 0)
+                      @foreach ($quick_links as $quick_link)
+                        <li id="menu-item-2218"
+                          class="menu-item menu-item-type-post_type menu-item-object-therapists menu-item-2218">
+                          <a href="{{ $quick_link->url }}" target="_blank">{{ $quick_link->title }}</a>
                         </li>
                       @endforeach
                     @endif

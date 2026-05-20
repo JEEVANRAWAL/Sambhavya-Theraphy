@@ -2126,7 +2126,17 @@
                   </div>
                   <!-- content-left -->
                   <div class="content-right">
-                    <span class="list"><i class="icon-healingy-phone"></i>
+                    @if (isset($become_member_button_info) && !empty($become_member_button_info))
+                      <span class="list">
+                        <a href="{{ $become_member_button_info->button_link }}" target="_blank"
+                          style="color: #011d49;">{{ $become_member_button_info->button_text }}</a></span>
+                    @endif
+                    @if (isset($highlighted_quick_link) && !empty($highlighted_quick_link))
+                      <span class="list" style="margin-left: 8px;">
+                        <a href="{{ $highlighted_quick_link->url }}" target="_blank"
+                          style="color: #011d49;">{{ $highlighted_quick_link->title }}</a></span>
+                    @endif
+                    <span class="list" style="margin-left: 8px;"><i class="icon-healingy-phone"></i>
                       <a href="tel:{{ $global_organization[0]['phone'] }}"
                         style="color: #011d49;">{{ $global_organization[0]['phone'] }}</a></span>
                     <ul class="themesflat-socials">

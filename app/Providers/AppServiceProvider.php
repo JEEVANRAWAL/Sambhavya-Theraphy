@@ -2,13 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\BecomeMember;
 use App\Models\Department;
 use App\Models\EmailConfiguration;
 use App\Models\HomepageSectionInfo;
 use App\Models\Notice;
 use App\Models\Organization;
 use App\Models\Publication;
+use App\Models\Quicklink;
 use App\Models\Resource_Category;
+use App\Models\ResourceQuickLink;
 use App\Models\Team;
 use App\Models\Theraphy_type;
 use Illuminate\Support\Facades\Cache;
@@ -46,6 +49,11 @@ class AppServiceProvider extends ServiceProvider
                 'howWeWork_info' => HomepageSectionInfo::where('section_name', 'how_we_work')->first(),
                 'testimonials_info' => HomepageSectionInfo::where('section_name', 'testimonials')->first(),
                 'blogs_info' => HomepageSectionInfo::where('section_name', 'blogs')->first(),
+
+                'resourceQuick_links' => ResourceQuickLink::all(),
+                'quick_links' => Quicklink::where('highlighted', 0)->get(),
+                'highlighted_quick_link' => Quicklink::where('highlighted', 1)->first(),
+                'become_member_button_info' => BecomeMember::first(),
                 ]);
         });
         
