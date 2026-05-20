@@ -61,7 +61,7 @@
           data-element_type="container">
           @if (!empty($resource_category))
             <div class="e-con-inner">
-              <div class="elementor-element elementor-element-f8c4ec0 e-con-full e-flex e-con e-child" data-id="f8c4ec0"
+              {{-- <div class="elementor-element elementor-element-f8c4ec0 e-con-full e-flex e-con e-child" data-id="f8c4ec0"
                 data-element_type="container">
                 <div
                   class="elementor-element elementor-element-591ab7b elementor-widget elementor-widget-tf-title-section"
@@ -72,12 +72,11 @@
                       <div class="title-section">
 
                         <h2 class="heading">{{ $resource_category->name }}</h2>
-                        {{-- <p class="descrition">We offer a wide range of services to meet your personal needs</p> --}}
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> --}}
               <div class="elementor-element elementor-element-a3aabe7 e-con-full e-flex e-con e-child" data-id="a3aabe7"
                 data-element_type="container">
                 <div class="elementor-element elementor-element-2914f8f elementor-widget elementor-widget-tf-service"
