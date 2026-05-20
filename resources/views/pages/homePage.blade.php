@@ -789,35 +789,26 @@
             </div>
           </div>
         </div>
-        <div class="elementor-element elementor-element-de5410e e-con-full e-flex e-con e-child" data-id="de5410e"
-          data-element_type="container" data-settings='{"background_background":"classic"}'>
-          <div class="elementor-element elementor-element-def62af e-con-full e-flex e-con e-child" data-id="def62af"
-            data-element_type="container">
-            <div
-              class="elementor-element elementor-element-afd7653 elementor-widget elementor-widget-tf-testimonial-carousel"
-              data-id="afd7653" data-element_type="widget" data-widget_type="tf-testimonial-carousel.default">
-              <div class="elementor-widget-container">
-                <div class="tfc-testimonial-carousel style-1 no-arrow has-bullets" data-loop="" data-auto=""
-                  data-column="1" data-column2="1" data-column3="1" data-spacer="30" data-prev_icon=""
-                  data-next_icon="" data-arrow="" data-bullets="yes" data-index_active="0">
-                  <div class="owl-carousel owl-theme">
+        <div class="elementor-element elementor-element-40b3f2f e-con-full e-flex e-con e-child" data-id="40b3f2f"
+          data-element_type="container">
+          <div
+            class="elementor-element elementor-element-a950361 elementor-widget elementor-widget-tf-testimonial-carousel"
+            data-id="a950361" data-element_type="widget" data-widget_type="tf-testimonial-carousel.default">
+            <div class="elementor-widget-container">
+              <div class="tfc-testimonial-carousel style-3 no-arrow has-bullets" data-loop="yes" data-auto="yes"
+                data-column="3" data-column2="2" data-column3="1" data-spacer="30" data-prev_icon=""
+                data-next_icon="" data-arrow="" data-bullets="yes" data-index_active="0">
+                <div class="owl-carousel owl-theme">
+                  @if (isset($testimonials) && Count($testimonials) > 0)
                     @foreach ($testimonials as $testimonial)
                       <div class="item">
                         <div class="item-testimonial">
-                          <div class="testimonial-image" style="min-height: 550px; max-height: 550px;">
-                            <div class="avatar" style="height: 100%; min-height: 550px; max-height: 550px;">
-                              <img decoding="async" src="{{ $testimonial->image }}" alt="image"
-                                style="height: 100%; min-height: 550px; max-height: 550px; object-fit: cover;" />
-                            </div>
-                          </div>
-                          <div class="testimonial-content">
+                          <div class="content">
                             <div class="rating">
-                              <span class="testimonial-star-rating"><span style="width: 100%"></span></span>
+                              <span class="testimonial-star-rating"><span style="width:100%"></span></span>
                             </div>
                             <div class="description">
-                              <p>
-                                {{ $testimonial->description }}
-                              </p>
+                              <p>{{ $testimonial->description }}</p>
                             </div>
                             <div class="name">{{ $testimonial->name }}</div>
                             <div class="position">{{ $testimonial->designation }}</div>
@@ -825,113 +816,11 @@
                         </div>
                       </div>
                     @endforeach
-                  </div>
+                  @endif
                 </div>
               </div>
             </div>
           </div>
-          {{-- <div
-            class="elementor-element elementor-element-9cdde29 elementor-widget-divider--view-line elementor-widget elementor-widget-divider"
-            data-id="9cdde29" data-element_type="widget" data-widget_type="divider.default">
-            <div class="elementor-widget-container">
-              <div class="elementor-divider">
-                <span class="elementor-divider-separator"> </span>
-              </div>
-            </div>
-          </div> --}}
-          {{-- <div class="elementor-element elementor-element-afd5446 e-con-full e-flex e-con e-child" data-id="afd5446"
-            data-element_type="container">
-            <div class="elementor-element elementor-element-d872d1d e-con-full e-flex e-con e-child" data-id="d872d1d"
-              data-element_type="container">
-              <div class="elementor-element elementor-element-0fb1a4f e-con-full e-flex e-con e-child" data-id="0fb1a4f"
-                data-element_type="container">
-                <div
-                  class="elementor-element elementor-element-7ef67f5 animated-slow elementor-invisible elementor-widget elementor-widget-counter"
-                  data-id="7ef67f5" data-element_type="widget"
-                  data-settings='{"_animation":"fadeIn","_animation_delay":100}' data-widget_type="counter.default">
-                  <div class="elementor-widget-container">
-                    <div class="elementor-counter">
-                      <div class="elementor-counter-title">
-                        Years experiences
-                      </div>
-                      <div class="elementor-counter-number-wrapper">
-                        <span class="elementor-counter-number-prefix"></span>
-                        <span class="elementor-counter-number" data-duration="2000" data-to-value="20"
-                          data-from-value="0" data-delimiter=",">0</span>
-                        <span class="elementor-counter-number-suffix">Years</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="elementor-element elementor-element-5310004 e-con-full e-flex e-con e-child" data-id="5310004"
-                data-element_type="container">
-                <div
-                  class="elementor-element elementor-element-91b3d77 animated-slow elementor-invisible elementor-widget elementor-widget-counter"
-                  data-id="91b3d77" data-element_type="widget"
-                  data-settings='{"_animation":"fadeIn","_animation_delay":200}' data-widget_type="counter.default">
-                  <div class="elementor-widget-container">
-                    <div class="elementor-counter">
-                      <div class="elementor-counter-title">
-                        Happy customers
-                      </div>
-                      <div class="elementor-counter-number-wrapper">
-                        <span class="elementor-counter-number-prefix"></span>
-                        <span class="elementor-counter-number" data-duration="2000" data-to-value="1.8"
-                          data-from-value="0" data-delimiter=",">0</span>
-                        <span class="elementor-counter-number-suffix">k</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="elementor-element elementor-element-4e00031 e-con-full e-flex e-con e-child" data-id="4e00031"
-              data-element_type="container">
-              <div class="elementor-element elementor-element-a1721af e-con-full e-flex e-con e-child" data-id="a1721af"
-                data-element_type="container">
-                <div
-                  class="elementor-element elementor-element-ccec644 animated-slow elementor-invisible elementor-widget elementor-widget-counter"
-                  data-id="ccec644" data-element_type="widget"
-                  data-settings='{"_animation":"fadeIn","_animation_delay":300}' data-widget_type="counter.default">
-                  <div class="elementor-widget-container">
-                    <div class="elementor-counter">
-                      <div class="elementor-counter-title">
-                        Project completed
-                      </div>
-                      <div class="elementor-counter-number-wrapper">
-                        <span class="elementor-counter-number-prefix"></span>
-                        <span class="elementor-counter-number" data-duration="2000" data-to-value="46"
-                          data-from-value="0" data-delimiter=",">0</span>
-                        <span class="elementor-counter-number-suffix"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="elementor-element elementor-element-6ce0be0 e-con-full e-flex e-con e-child" data-id="6ce0be0"
-                data-element_type="container">
-                <div
-                  class="elementor-element elementor-element-408577c animated-slow elementor-invisible elementor-widget elementor-widget-counter"
-                  data-id="408577c" data-element_type="widget"
-                  data-settings='{"_animation":"fadeIn","_animation_delay":400}' data-widget_type="counter.default">
-                  <div class="elementor-widget-container">
-                    <div class="elementor-counter">
-                      <div class="elementor-counter-title">
-                        Awards achievement
-                      </div>
-                      <div class="elementor-counter-number-wrapper">
-                        <span class="elementor-counter-number-prefix"></span>
-                        <span class="elementor-counter-number" data-duration="2000" data-to-value="15"
-                          data-from-value="0" data-delimiter=",">0</span>
-                        <span class="elementor-counter-number-suffix"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div> --}}
         </div>
       </div>
       <div class="custom-shape-divider-bottom-1777896229">
