@@ -6,6 +6,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BannerSectionController;
+use App\Http\Controllers\BecomeMemberController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
@@ -266,5 +267,9 @@ Route::get('resource-quick-links/edit/{resourceQuickLink}', [ResourceQuickLinkCo
 Route::post('resource-quick-links/update/{resourceQuickLink}', [ResourceQuickLinkController::class, 'update'])->name('resource-quick-links.update');
 Route::get('resource-quick-links/delete/{resourceQuickLink}', [ResourceQuickLinkController::class, 'destroy'])->name('resource-quick-links.delete');
 
+// become member button customization routes
+Route::get('become-member-button', [BecomeMemberController::class, 'index'])->name('become-member-button.index');
+Route::get('become-member-button/edit/{becomeMember}', [BecomeMemberController::class, 'edit'])->name('become-member-button.edit');
+Route::post('become-member-button/update/{becomeMember}', [BecomeMemberController::class, 'update'])->name('become-member-button.update');
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
