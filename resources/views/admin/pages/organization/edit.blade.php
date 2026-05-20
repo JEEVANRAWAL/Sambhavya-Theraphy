@@ -16,7 +16,6 @@
         :oldvalue="$organization->whatsapp_phone" />
       <x-admin.input name="email" label="Email" placeholder="Enter Email" :oldvalue="$organization->email" />
       <x-admin.input name="facebook" label="Facebook URL" placeholder="Enter Facebook URL" :oldvalue="$organization->facebook" />
-      <x-admin.input name="linkedIn" label="LinkedIn URL" placeholder="Enter LinkedIn URL" :oldvalue="$organization->linkedIn" />
       <x-admin.input name="instagram" label="Instagram URL" placeholder="Enter Instagram URL" :oldvalue="$organization->instagram" />
       <x-admin.input name="twitter" label="Twitter URL" placeholder="Enter Twitter URL" :oldvalue="$organization->twitter" />
 
