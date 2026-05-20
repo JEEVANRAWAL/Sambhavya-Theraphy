@@ -53,11 +53,11 @@
       <div class="container">
         <div class="row">
           <div class="page-title-container">
-            <h1 class="page-title-heading">About</h1>
+            <h1 class="page-title-heading">About Us</h1>
             <div role="navigation" aria-label="Breadcrumbs" class="breadcrumb-trail breadcrumbs">
               <div class="trail-items"><span class="trail-item trail-begin"><a href="{{ route('home.index') }}"
                     rel="home"><span>Home</span></a></span><span class="sep">/</span><span
-                  class="trail-item trail-end"><span><span>About</span></span></span></div>
+                  class="trail-item trail-end"><span><span>About Us</span></span></span></div>
             </div>
           </div><!-- /.col-md-12 -->
         </div><!-- /.row -->
@@ -102,6 +102,9 @@
                     style="max-height: 650px; object-fit: cover;" />
                 </div>
               </div>
+              <div style="margin-top: 20px;">
+                <p class="descrition">{!! $abouts[0]->longdescription !!}</p>
+              </div>
               <div
                 class="elementor-element elementor-element-fe4c764 e-con-full animated-slow e-flex elementor-invisible e-con e-child"
                 data-id="fe4c764" data-element_type="container"
@@ -141,70 +144,6 @@
             </div>
           </div>
         @endif
-        <div class="elementor-element elementor-element-fa39909 e-flex e-con-boxed e-con e-parent" data-id="fa39909"
-          data-element_type="container">
-          <div class="e-con-inner">
-            <div class="elementor-element elementor-element-f3f1697 e-con-full e-flex e-con e-child" data-id="f3f1697"
-              data-element_type="container">
-              <div class="elementor-element elementor-element-d1087b5 elementor-widget elementor-widget-tf-title-section"
-                data-id="d1087b5" data-element_type="widget" data-widget_type="tf-title-section.default">
-                <div class="elementor-widget-container">
-                  <div id="tf-title-section-d1087b5" class="tf-title-section" data-tabid="d1087b5">
-
-                    <div class="title-section">
-                      <div class="sub-title">Our Teams</div>
-                      <h2 class="heading">Meet Our Expert Therapists</h2>
-                      <p class="descrition">A team of licensed therapists focused on your mental health and growth.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="elementor-element elementor-element-08aef58 elementor-widget elementor-widget-tf-therapists"
-                data-id="08aef58" data-element_type="widget" data-widget_type="tf-therapists.default">
-                <div class="elementor-widget-container">
-                  <div class="tf-therapists-wrap themesflat-therapists-taxonomy" data-tabid="08aef58">
-
-                    <div class="wrap-therapists-post row column-4 ">
-                      @if (isset($teams) && count($teams) > 0)
-                        @foreach ($teams as $team)
-                          <div class="item">
-                            <div class="therapists-post">
-                              <div class="features-post">
-                                <img decoding="async" src="{{ asset($team->image) }}" alt="image">
-                                <ul class="list-social">
-                                  <li>
-                                    <a href="{{ $team->facebook ?? 'www.facebook.com' }}"><i
-                                        class="icon-healingy-facebook"></i></a>
-                                  </li>
-                                  <li>
-                                    <a href="{{ $team->twitter ?? 'www.twitter.com' }}"><i
-                                        class="icon-healingy-twitter"></i></a>
-                                  </li>
-                                  <li>
-                                    <a href="{{ $team->linkedin ?? 'www.linkedin.com' }}"><i
-                                        class="icon-healingy-linkedin2"></i></a>
-                                  </li>
-                                </ul>
-                              </div>
-                              <div class="content">
-                                <h5 class="title">
-                                  <a href="{{ route('web.team.show', $team->id) }}">{{ $team->name }}</a>
-                                </h5>
-                                <div class="category-therapists">
-                                  <a rel="tag">{{ $team->position }}</a>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        @endforeach
-                      @endif
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
     </div><!-- #content -->
