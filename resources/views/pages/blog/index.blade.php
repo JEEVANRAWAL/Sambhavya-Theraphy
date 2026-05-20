@@ -1,5 +1,20 @@
 @extends('layout.main')
 
+@push('css')
+  <style>
+    @media(max-width: 767px) {
+
+      .blog-grid-simple.blog-three-columns>.item,
+      .blog-grid-simple.columns-3>.item,
+      .blog-grid.blog-three-columns>.item,
+      .blog-grid.columns-3>.item {
+        float: left;
+        width: 100% !important;
+      }
+    }
+  </style>
+@endpush
+
 @section('content')
   <header class="page-header">
     <div class="page-title default center " style="display: block">
