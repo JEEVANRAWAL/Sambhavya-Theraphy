@@ -59,9 +59,11 @@
 
 
                                     <td class="">
-                                        <a href="{{ route('admin.organization.edit', [$organization->id]) }}"
-                                            class="btn btn-secondary btn-sm mb-sm-1 ">
-                                            <span class="mdi mdi-pencil"></span></a>
+                                        @can('edit_organization')
+                                            <a href="{{ route('admin.organization.edit', [$organization->id]) }}"
+                                                class="btn btn-secondary btn-sm mb-sm-1 ">
+                                                <span class="mdi mdi-pencil"></span></a>
+                                        @endcan
                                     </td>
                                 </tr>
                             </tbody>

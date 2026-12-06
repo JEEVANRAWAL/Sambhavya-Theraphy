@@ -3,6 +3,9 @@
     <x-admin.page-header title="Resources" />
     @component('components.admin.data-table', [
         'values' => $resources,
+        'canAdd' => 'add_resource',
+        'canEdit' => 'edit_resource',
+        'canDelete' => 'delete_resource',
         'add_route' => 'resource.create',
         'view_route' => 'resource.show',
         'edit_route' => 'resource.edit',

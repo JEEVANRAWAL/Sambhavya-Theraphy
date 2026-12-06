@@ -8,6 +8,9 @@
   </div>
   @component('components.admin.data-table', [
       'values' => $howWeWorkSteps,
+      'canAdd' => 'add_how_we_work_step',
+      'canEdit' => 'edit_how_we_work_step',
+      'canDelete' => 'delete_how_we_work_step',
       'add_route' => 'how_we_work_step.add',
       'view_route' => 'how_we_work_step.show',
       'edit_route' => 'how_we_work_step.edit',

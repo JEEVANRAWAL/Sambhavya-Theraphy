@@ -10,6 +10,9 @@
   <x-admin.page-header title="Quick Links" />
   @component('components.admin.data-table', [
       'values' => $quicklinks,
+      'canAdd' => 'add_quicklink',
+      'canEdit' => 'edit_quicklink',
+      'canDelete' => 'delete_quicklink',
       'add_route' => 'quick-links.create',
       'view_route' => 'quick-links.show',
       'edit_route' => 'quick-links.edit',

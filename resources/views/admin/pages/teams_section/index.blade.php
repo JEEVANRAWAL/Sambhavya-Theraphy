@@ -3,6 +3,9 @@
   <x-admin.page-header title="Teams" />
   @component('components.admin.data-table', [
       'values' => $teams,
+      'canAdd' => 'add_team',
+      'canEdit' => 'edit_team',
+      'canDelete' => 'delete_team',
       'add_route' => 'team.create',
       'view_route' => 'team.show',
       'edit_route' => 'team.edit',

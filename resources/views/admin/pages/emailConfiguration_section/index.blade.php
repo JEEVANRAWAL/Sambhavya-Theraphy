@@ -25,13 +25,15 @@
                 <span class="content-value heading">{{ $configuration->username }}</span>
               </div>
             </div>
-            <button class="edit-btn" onclick="openModal()">
-              <svg class="edit-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M11.333 2a1.886 1.886 0 012.667 2.667L5.333 13.333H2.667v-2.666L11.333 2z" stroke="currentColor"
-                  stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              Edit section
-            </button>
+            @can('edit_email_configuration')
+              <button class="edit-btn" onclick="openModal()">
+                <svg class="edit-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.333 2a1.886 1.886 0 012.667 2.667L5.333 13.333H2.667v-2.666L11.333 2z" stroke="currentColor"
+                    stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Edit section
+              </button>
+            @endcan
           </div>
           <div
             style="

@@ -62,7 +62,9 @@
 
             
 
-            <button type="submit" class="btn btn-primary">Submit</button>
+            @can('edit_why_choose_us')
+                <button type="submit" class="btn btn-primary">Submit</button>
+            @endcan
 
 
         </form>

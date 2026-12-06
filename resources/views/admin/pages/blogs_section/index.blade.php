@@ -3,6 +3,9 @@
     <x-admin.page-header title="Blogs" />
     @component('components.admin.data-table', [
         'values' => $blogs,
+        'canAdd' => 'add_blog',
+        'canEdit' => 'edit_blog',
+        'canDelete' => 'delete_blog',
         'add_route' => 'blog.add',
         'view_route' => 'blog.show',
         'edit_route' => 'blog.edit',

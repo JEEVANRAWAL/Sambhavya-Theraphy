@@ -3,6 +3,9 @@
   <x-admin.page-header title="Albums" />
   @component('components.admin.data-table', [
       'values' => $albums,
+      'canAdd' => 'add_album',
+      'canEdit' => 'edit_album',
+      'canDelete' => 'delete_album',
       'add_route' => 'album.create',
       'view_route' => 'album.show',
       'edit_route' => 'album.edit',

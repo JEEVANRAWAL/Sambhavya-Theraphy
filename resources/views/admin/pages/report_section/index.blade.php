@@ -3,6 +3,9 @@
     <x-admin.page-header title="Reports" />
     @component('components.admin.data-table', [
         'values' => $reports,
+        'canAdd' => 'add_report',
+        'canEdit' => 'edit_report',
+        'canDelete' => 'delete_report',
         'add_route' => 'report.add',
         'view_route' => 'report.show',
         'edit_route' => 'report.edit',
