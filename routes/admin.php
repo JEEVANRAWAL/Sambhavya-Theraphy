@@ -34,6 +34,7 @@ use App\Http\Controllers\TagController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\TheraphyTypeController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\WhyChooseUsController;
 use Illuminate\Support\Facades\Route;
@@ -271,5 +272,14 @@ Route::get('resource-quick-links/delete/{resourceQuickLink}', [ResourceQuickLink
 Route::get('become-member-button', [BecomeMemberController::class, 'index'])->name('become-member-button.index');
 Route::get('become-member-button/edit/{becomeMember}', [BecomeMemberController::class, 'edit'])->name('become-member-button.edit');
 Route::post('become-member-button/update/{becomeMember}', [BecomeMemberController::class, 'update'])->name('become-member-button.update');
+// user management routes
+Route::get('users', [UserController::class, 'index'])->name('user.index')->middleware('can:view_user');
+Route::get('users/create', [UserController::class, 'create'])->name('user.add')->middleware('can:add_user');
+Route::post('users/store', [UserController::class, 'store'])->name('user.store')->middleware('can:add_user');
+Route::get('users/show/{user}', [UserController::class, 'show'])->name('user.show')->middleware('can:view_user');
+Route::get('users/edit/{user}', [UserController::class, 'edit'])->name('user.edit')->middleware('can:edit_user');
+Route::post('users/update/{user}', [UserController::class, 'update'])->name('user.update')->middleware('can:edit_user');
+Route::get('users/delete/{user}', [UserController::class, 'destroy'])->name('user.delete')->middleware('can:delete_user');
+
 // media
 Route::post('upload', [MediaController::class, 'upload'])->name('ckeditor.upload');
