@@ -54,15 +54,19 @@ class AppServiceProvider extends ServiceProvider
                 'quick_links' => Quicklink::where('highlighted', 0)->get(),
                 'highlighted_quick_link' => Quicklink::where('highlighted', 1)->first(),
                 'become_member_button_info' => BecomeMember::first(),
-                ]);
+            ]);
         });
-        
-        $smtp = EmailConfiguration::first();
 
-        config([
-            'mail.mailers.smtp.username' => $smtp->username,
-            'mail.mailers.smtp.password' => $smtp->password,
-            'mail.from.address' => $smtp->email,
-        ]);
+        // Resolved at boot, so it has to survive a database that is not
+        // migrated or seeded yet (fresh installs and the test suite).
+        $smtp = rescue(fn () => EmailConfiguration::first(), null, false);
+
+        if ($smtp) {
+            config([
+                'mail.mailers.smtp.username' => $smtp->username,
+                'mail.mailers.smtp.password' => $smtp->password,
+                'mail.from.address' => $smtp->email,
+            ]);
+        }
     }
 }
