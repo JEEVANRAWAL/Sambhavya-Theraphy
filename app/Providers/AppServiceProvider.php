@@ -14,7 +14,8 @@ use App\Models\Resource_Category;
 use App\Models\ResourceQuickLink;
 use App\Models\Team;
 use App\Models\Theraphy_type;
-use Illuminate\Support\Facades\Cache;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -33,7 +34,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer('*', function ($view){
+        // A Super admin implicitly passes every permission check, so newly
+        // added permissions never need to be granted to the role by hand.
+        Gate::before(function (User $user, string $ability) {
+            return $user->isSuperAdmin() ? true : null;
+        });
+
+        View::composer('*', function ($view) {
             $view->with([
                 'global_publications' => Publication::all()->toArray(),
                 'global_departments' => Department::all()->toArray(),
@@ -42,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
                 'global_teams' => Team::take(4)->get()->toArray(),
                 'global_notice' => Notice::where('status', 1)->orderBy('id', 'desc')->first(),
                 'global_theraphyTypes' => Theraphy_type::where('status', 1)->get()->toArray(),
-                
+
                 'aboutSection_info' => HomepageSectionInfo::where('section_name', 'about_us')->first(),
                 'whyChooseUs_info' => HomepageSectionInfo::where('section_name', 'why_choose_us')->first(),
                 'whatWeDo_info' => HomepageSectionInfo::where('section_name', 'what_we_do')->first(),

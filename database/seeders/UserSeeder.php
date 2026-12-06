@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -14,12 +14,14 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::updateOrCreate([
+        $superAdmin = User::updateOrCreate([
             'email' => 'test@example.com',
-        ],[
+        ], [
             'name' => 'Admin',
             'email' => 'test@example.com',
             'password' => Hash::make('password'),
         ]);
+
+        $superAdmin->syncRoles(UserRole::SuperAdmin->value);
     }
 }
