@@ -3,6 +3,9 @@
     <x-admin.page-header title="Publications" />
     @component('components.admin.data-table', [
         'values' => $publications,
+        'canAdd' => 'add_publication',
+        'canEdit' => 'edit_publication',
+        'canDelete' => 'delete_publication',
         'add_route' => 'publication.add',
         'view_route' => 'publication.show',
         'edit_route' => 'publication.edit',

@@ -3,6 +3,9 @@
     <x-admin.page-header title="Departments" />
     @component('components.admin.data-table', [
         'values' => $departments,
+        'canAdd' => 'add_department',
+        'canEdit' => 'edit_department',
+        'canDelete' => 'delete_department',
         'add_route' => 'department.create',
         'view_route' => 'department.show',
         'edit_route' => 'department.edit',

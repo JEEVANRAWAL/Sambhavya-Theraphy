@@ -3,6 +3,8 @@
   <x-admin.page-header title="Gallery" />
   @component('components.admin.data-table', [
       'values' => $galleries,
+      'canAdd' => 'add_gallery',
+      'canDelete' => 'delete_gallery',
       'add_route' => 'gallery.create',
       'view_route' => 'gallery.show',
       'delete_route' => 'gallery.delete',

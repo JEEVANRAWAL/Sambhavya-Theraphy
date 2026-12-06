@@ -3,6 +3,9 @@
     <x-admin.page-header title="Testimonials" />
     @component('components.admin.data-table', [
         'values' => $testimonials,
+        'canAdd' => 'add_testimonial',
+        'canEdit' => 'edit_testimonial',
+        'canDelete' => 'delete_testimonial',
         'add_route' => 'testimonial.add',
         'view_route' => 'testimonial.show',
         'edit_route' => 'testimonial.edit',

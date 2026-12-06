@@ -96,16 +96,19 @@
                                         </a>
                                     @endif
                                     @if ($edit_route)
-                                        <a href="{{ route($edit_route, [$value->id]) }}"
-                                            class="btn btn-secondary btn-sm mb-sm-1">
-                                            <span class="mdi mdi-pencil"></span>
-                                        </a>
+                                        @can($canEdit)
+                                            <a href="{{ route($edit_route, [$value->id]) }}"
+                                                class="btn btn-secondary btn-sm mb-sm-1">
+                                                <span class="mdi mdi-pencil"></span>
+                                            </a>
+                                        @endcan
                                     @endif
                                     @if ($delete_route)
-                                        <button type="button" class="btn btn-danger btn-sm mb-sm-1"
-                                            data-bs-toggle="modal" data-bs-target="#exampleModal{{ $value->id }}">
-                                            <span class="mdi mdi-trash-can-outline"></span>
-                                        </button>
+                                        @can($canDelete)
+                                            <button type="button" class="btn btn-danger btn-sm mb-sm-1"
+                                                data-bs-toggle="modal" data-bs-target="#exampleModal{{ $value->id }}">
+                                                <span class="mdi mdi-trash-can-outline"></span>
+                                            </button>
 
                                         <div class="modal fade" id="exampleModal{{ $value->id }}" tabindex="-1"
                                             aria-labelledby="exampleModalLabel{{ $value->id }}" aria-hidden="true">
@@ -133,6 +136,7 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        @endcan
                                     @endif
                                 </td>
                             @endif

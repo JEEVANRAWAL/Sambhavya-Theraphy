@@ -784,9 +784,11 @@
         <button class="btn btn-ghost btn-sm" id="discard-btn" onclick="discardChanges()">
           Discard
         </button>
-        <button class="btn btn-primary" onclick="saveToDatabase()">
-          Save Changes
-        </button>
+        @can('edit_questionary')
+          <button class="btn btn-primary" onclick="saveToDatabase()">
+            Save Changes
+          </button>
+        @endcan
       </div>
     </div>
 
