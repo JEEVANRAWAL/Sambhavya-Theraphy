@@ -2,6 +2,5 @@
 @section('body')
   <x-admin.page-header title="Notice" />
 
-  <x-admin.table-view :values="$notice" canAdd="add_resource" canEdit="edit_resource" canDelete="delete_resource"
-    edit_route="services_resource.edit" delete_route="services_resource.delete" />
+  <x-admin.table-view :values="$notice" canEdit="edit_notice" canDelete="delete_notice" edit_route="notice.edit" delete_route="notice.delete" />
 @endsection
