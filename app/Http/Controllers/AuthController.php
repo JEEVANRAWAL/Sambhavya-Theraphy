@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-     public function login()
+    public function login()
     {
         if (Auth::check()) {
             return redirect()->route('dashboard');
@@ -43,6 +43,19 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')->withSuccess('Successfully logged out!');
+    }
+
+    /**
+     * Show the signed-in user their own account details.
+     *
+     * Deliberately ungated: this is the user's own record, so it must stay
+     * reachable by every role, including those without the user permissions.
+     */
+    public function profile()
+    {
+        return view('admin.user.profile', [
+            'user' => Auth::user(),
+        ]);
     }
 
     public function showChangePasswordForm()

@@ -42,6 +42,8 @@ use Illuminate\Support\Facades\Route;
 // new routes
 Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
+Route::get('profile', [AuthController::class, 'profile'])->name('profile');
+
 Route::get('change-password', [AuthController::class, 'showChangePasswordForm'])->name('change.password');
 Route::post('update-password', [AuthController::class, 'changePassword'])->name('update.password');
 

@@ -20,11 +20,13 @@
                          <span class="availability-status online"></span>
                      </div>
                      <div class="nav-profile-text">
-                         {{-- <p class="mb-1 fw-bold  text-black">{{ auth()->user()->name }}</p> --}}
+                         <p class="mb-1 fw-bold  text-black">{{ auth()->user()?->name }}</p>
                      </div>
                  </a>
                  <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
 
+                     <a class="dropdown-item" href="{{ route('profile') }}">
+                         <i class="mdi mdi-account-outline me-2 text-primary"></i> My Profile </a>
                      <a class="dropdown-item" href="{{ route('change.password') }}">
                          <i class="mdi mdi-logout me-2 text-primary"></i> Change Password </a>
                      <form action="{{ route('logout') }}" method="post">
