@@ -85,6 +85,8 @@ class RolePermissionSeeder extends Seeder
             Permission::findOrCreate($permission, 'web');
         }
 
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
         foreach (UserRole::cases() as $role) {
             Role::findOrCreate($role->value, 'web')
                 ->syncPermissions(self::permissionsFor($role));
