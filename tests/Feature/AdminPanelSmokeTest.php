@@ -89,7 +89,7 @@ class AdminPanelSmokeTest extends TestCase
         $response->assertDontSee(route('email-configuration.index'));
         $response->assertDontSee(route('contact.index'));
         $response->assertDontSee(route('booking.index'));
-        $response->assertDontSee(route('funnel-category.index'));
+        $response->assertSee(route('funnel-category.index'));
         $response->assertDontSee(route('user.index'));
     }
 

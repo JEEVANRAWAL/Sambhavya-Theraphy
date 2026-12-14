@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Models\Department;
+use App\Models\Theraphy_type;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -91,6 +92,36 @@ class UserRoleAccessTest extends TestCase
         $this->actingAs($editor)->get(route('blog.add'))->assertOk();
     }
 
+    public function test_editor_can_view_and_save_questionnaires(): void
+    {
+        $editor = $this->userWithRole(UserRole::Editor);
+        $therapyType = Theraphy_type::create(['name' => 'anxiety', 'label' => 'Anxiety', 'status' => true]);
+
+        $this->actingAs($editor)->get(route('funnel-category.index'))->assertOk();
+        $this->actingAs($editor)
+            ->get(route('questionary.index', ['theraphy_type_id' => $therapyType->id]))
+            ->assertOk();
+
+        $this->actingAs($editor)
+            ->post(route('questionary.update'), [
+                'theraphyTypeId' => $therapyType->id,
+                'questions' => json_encode([[
+                    'label' => 'Q1',
+                    'title' => 'How often do you feel anxious?',
+                    'sub' => null,
+                    'type' => 'single',
+                    'required' => true,
+                    'options' => [['text' => 'Rarely'], ['text' => 'Often']],
+                ]]),
+            ])
+            ->assertOk();
+
+        $this->assertDatabaseHas('questionaries', [
+            'theraphy_type_id' => $therapyType->id,
+            'title' => 'How often do you feel anxious?',
+        ]);
+    }
+
     public function test_editor_cannot_delete_content_that_an_admin_can_delete(): void
     {
         $department = Department::create(['name' => 'Counselling']);
@@ -114,7 +145,6 @@ class UserRoleAccessTest extends TestCase
 
         $this->actingAs($editor)->get(route('booking.index'))->assertForbidden();
         $this->actingAs($editor)->get(route('booking.export'))->assertForbidden();
-        $this->actingAs($editor)->get(route('questionary.index'))->assertForbidden();
         $this->actingAs($editor)->get(route('contact.index'))->assertForbidden();
         $this->actingAs($editor)->get(route('email-configuration.index'))->assertForbidden();
         $this->actingAs($editor)->get(route('user.index'))->assertForbidden();
