@@ -41,6 +41,12 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::composer('*', function ($view) {
+            // The maintenance page must render even while the database is
+            // unavailable or mid-migration, so it never loads shared data.
+            if ($view->name() === 'errors::503') {
+                return;
+            }
+
             $view->with([
                 'global_publications' => Publication::all()->toArray(),
                 'global_departments' => Department::all()->toArray(),
