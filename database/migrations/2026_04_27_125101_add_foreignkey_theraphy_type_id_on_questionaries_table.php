@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('questionaries', function (Blueprint $table) {
-            $table->dropColumn('theraphy_type_id');
+            $table->dropConstrainedForeignId('theraphy_type_id');
         });
     }
 };
