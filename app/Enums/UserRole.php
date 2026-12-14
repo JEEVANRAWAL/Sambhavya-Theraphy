@@ -38,7 +38,7 @@ enum UserRole: string
         return match ($this) {
             self::SuperAdmin => 'Full access, including user management.',
             self::Admin => 'Full access to every section except user management.',
-            self::Editor => 'Can create and update content, but cannot delete it or open bookings, questionnaires, contact messages and settings.',
+            self::Editor => 'Can create and update content, including questionnaires, but cannot delete it or open bookings, contact messages and settings.',
         };
     }
 }
