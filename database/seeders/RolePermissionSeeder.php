@@ -59,7 +59,6 @@ class RolePermissionSeeder extends Seeder
      */
     private const EDITOR_DENIED_SECTIONS = [
         'contact',
-        'questionary',
         'booking',
         'email_configuration',
         'user',
