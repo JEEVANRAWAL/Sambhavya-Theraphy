@@ -10,6 +10,7 @@ class HomepageSectionInfoController extends Controller
     public function homepageSectionInfo()
     {
         $sectionInfos = HomepageSectionInfo::all();
+
         return view('admin.pages.homePage_sectionInfo.index', compact('sectionInfos'));
     }
 
@@ -33,7 +34,10 @@ class HomepageSectionInfoController extends Controller
             ],
             [
                 'name' => 'blogs',
-            ]
+            ],
+            [
+                'name' => 'consultation',
+            ],
         ];
 
         $sectionData = HomepageSectionInfo::pluck('section_name')->toArray();
@@ -44,6 +48,7 @@ class HomepageSectionInfoController extends Controller
         }
 
         $sections = collect($sectionsInfo);
+
         return view('admin.pages.homePage_sectionInfo.add', compact('sections'));
     }
 
@@ -89,6 +94,7 @@ class HomepageSectionInfoController extends Controller
     public function destroy(HomepageSectionInfo $homepageSectionInfo)
     {
         $homepageSectionInfo->delete();
+
         return redirect()->route('homepage-section-info.index')->with('success', 'Homepage section info deleted successfully.');
     }
 }

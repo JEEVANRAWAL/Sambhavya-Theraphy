@@ -62,6 +62,7 @@ class AppServiceProvider extends ServiceProvider
                 'howWeWork_info' => HomepageSectionInfo::where('section_name', 'how_we_work')->first(),
                 'testimonials_info' => HomepageSectionInfo::where('section_name', 'testimonials')->first(),
                 'blogs_info' => HomepageSectionInfo::where('section_name', 'blogs')->first(),
+                'consultation_info' => HomepageSectionInfo::where('section_name', 'consultation')->first(),
 
                 'resourceQuick_links' => ResourceQuickLink::all(),
                 'quick_links' => Quicklink::where('highlighted', 0)->get(),

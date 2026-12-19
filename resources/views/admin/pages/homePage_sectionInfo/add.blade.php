@@ -81,6 +81,13 @@
         document.getElementById('sub_title').parentElement.style.display = 'block';
         document.getElementById('description').style.display = 'block';
         document.getElementById('description').parentElement.style.display = 'block';
+      } else if (selectedSection == 'consultation') {
+        document.getElementById('sub_title').style.display = 'block';
+        document.getElementById('sub_title').parentElement.style.display = 'block';
+        document.getElementById('description').style.display = 'block';
+        document.getElementById('description').parentElement.style.display = 'block';
+        document.getElementById('button_text').style.display = 'block';
+        document.getElementById('button_text').parentElement.style.display = 'block';
       }
     }
 

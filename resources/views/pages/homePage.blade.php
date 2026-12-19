@@ -939,14 +939,16 @@
             <div class="elementor-widget-container">
               <div id="tf-title-section-0a45f56" class="tf-title-section" data-tabid="0a45f56">
                 <div class="title-section">
-                  <div class="sub-title">Book a Consultation</div>
+                  <div class="sub-title">
+                    {{ !empty($consultation_info) && $consultation_info->title != null ? $consultation_info->title : 'Book a Consultation' }}
+                  </div>
                   <h2 class="heading">
-                    Free Consultation - Begin Your Sambhavya Journey
+                    {{ !empty($consultation_info) && $consultation_info->sub_title != null ? $consultation_info->sub_title : 'Free Consultation - Begin Your Sambhavya Journey' }}
                   </h2>
                   <p class="descrition">
-                    Connect with a dedicated specialist today and take
-                    the first step towards a healthier, more
-                    fulfilling life.
+                    {{ !empty($consultation_info) && $consultation_info->description != null
+                        ? $consultation_info->description
+                        : 'Connect with a dedicated specialist today and take the first step towards a healthier, more fulfilling life.' }}
                   </p>
                 </div>
               </div>
@@ -1003,7 +1005,7 @@
                     <span class="elementor-button-icon">
                       <i aria-hidden="true" class="icon-healingy-right"></i>
                     </span>
-                    <span class="elementor-button-text">Open map</span>
+                    <span class="elementor-button-text">{{ !empty($consultation_info) && $consultation_info->button_text != null ? $consultation_info->button_text : 'Open map' }}</span>
                   </span>
                 </a>
               </div>
