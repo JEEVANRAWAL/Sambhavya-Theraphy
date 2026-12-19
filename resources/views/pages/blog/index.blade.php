@@ -75,40 +75,58 @@
                           </article><!-- #post-## -->
                         </div>
                       @endforeach
+                    @else
+                      <div class="photos"
+                        style="display: flex; align-items: center; justify-content: center; width: 100%; height: 400px; flex-direction: column;">
+                        <div style="height: 35px; width: 35px; margin-bottom: 10px;">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none"
+                            stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M144 208V432A96 96 0 1 0 240 336" />
+                            <path d="M312 184A144 144 0 0 1 456 328" />
+                            <path d="M312 88A240 240 0 0 1 552 328" />
+                          </svg>
+                        </div>
+                        <div>
+                          <p>No blogs in this section yet.</p>
+                        </div>
+                      </div>
                     @endif
 
                   </div>
                 </main><!-- #main -->
-                <div class="clearfix">
+                @if (isset($blogs) && count($blogs) > 0)
+                  <div class="clearfix">
 
 
-                  <nav class="navigation paging-navigation pager-numeric blog" role="navigation"
-                    style="text-align: center;">
-                    <div class="pagination loop-pagination">
-                      {{-- Previous Page --}}
-                      @if ($blogs->onFirstPage())
-                        <span class="page-numbers current">{{ $blogs->currentPage() }}</span>
-                      @else
-                        <a class="page-numbers" href="{{ $blogs->previousPageUrl() }}">{{ $blogs->currentPage() - 1 }}</a>
-                        <span aria-current="page" class="page-numbers current">{{ $blogs->currentPage() }}</span>
-                      @endif
+                    <nav class="navigation paging-navigation pager-numeric blog" role="navigation"
+                      style="text-align: center;">
+                      <div class="pagination loop-pagination">
+                        {{-- Previous Page --}}
+                        @if ($blogs->onFirstPage())
+                          <span class="page-numbers current">{{ $blogs->currentPage() }}</span>
+                        @else
+                          <a class="page-numbers"
+                            href="{{ $blogs->previousPageUrl() }}">{{ $blogs->currentPage() - 1 }}</a>
+                          <span aria-current="page" class="page-numbers current">{{ $blogs->currentPage() }}</span>
+                        @endif
 
-                      {{-- Next Pages --}}
-                      @for ($i = $blogs->currentPage() + 1; $i <= min($blogs->currentPage() + 2, $blogs->lastPage()); $i++)
-                        <a class="page-numbers" href="{{ $blogs->url($i) }}">{{ $i }}</a>
-                      @endfor
+                        {{-- Next Pages --}}
+                        @for ($i = $blogs->currentPage() + 1; $i <= min($blogs->currentPage() + 2, $blogs->lastPage()); $i++)
+                          <a class="page-numbers" href="{{ $blogs->url($i) }}">{{ $i }}</a>
+                        @endfor
 
-                      {{-- Next Arrow --}}
-                      @if ($blogs->hasMorePages())
-                        <a class="next page-numbers" href="{{ $blogs->nextPageUrl() }}">
-                          <i class="icon-healingy-chev-right"></i>
-                        </a>
-                      @endif
-                    </div>
-                  </nav>
+                        {{-- Next Arrow --}}
+                        @if ($blogs->hasMorePages())
+                          <a class="next page-numbers" href="{{ $blogs->nextPageUrl() }}">
+                            <i class="icon-healingy-chev-right"></i>
+                          </a>
+                        @endif
+                      </div>
+                    </nav>
 
 
-                </div>
+                  </div>
+                @endif
               </div><!-- #primary -->
 
             </div><!-- /.wrap-content-area -->
