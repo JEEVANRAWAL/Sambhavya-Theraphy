@@ -1,4 +1,4 @@
-@props(['values', 'edit_route' => null, 'delete_route' => null, 'canEdit' => null, 'canDelete' => null])
+@props(['values', 'edit_route' => null, 'delete_route' => null, 'canEdit' => null, 'canDelete' => null, 'hideEmpty' => false])
 <div class="col-lg-12 grid-margin stretch-card">
   <div class="card">
     <div class="card-body">
@@ -17,7 +17,7 @@
 
 
           @foreach ($values->getAttributes() as $key => $value)
-            @if (!in_array($key, $hide))
+            @if (!in_array($key, $hide) && !($hideEmpty && blank($value)))
               <tr>
                 <td>{{ Str::ucfirst($key) }}</td>
                 @if ($key == 'country_id')
