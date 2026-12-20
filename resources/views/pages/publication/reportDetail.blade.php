@@ -1,4 +1,8 @@
 @extends('layout.main')
+@section('title', $report->title)
+@section('description', $report->description ?? '')
+@section('image', asset($report->thumbnail))
+@section('og_type', 'article')
 @section('content')
   <div id="main-content" class="site-main clearfix" style="margin-top: 50px; margin-bottom: 50px;">
     <div id="themesflat-content" class="page-wrap sidebar-right">
@@ -17,7 +21,7 @@
                           alt="" decoding="async" /></div>
 
 
-                      <h4 class="post-title">{{ $report->title }}</h4>
+                      <h1 class="post-title">{{ $report->title }}</h1>
 
                       <div data-elementor-type="wp-post" data-elementor-id="1500" class="elementor elementor-1500">
                         <div class="elementor-element elementor-element-1a3ecb29 e-flex e-con-boxed e-con e-parent"

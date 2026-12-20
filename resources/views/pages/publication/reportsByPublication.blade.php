@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', $publication->name . ' Reports')
+@section('description', $publication->name . ' publications and reports from ' . config('app.name') . '.')
 @push('css')
   <link rel='stylesheet' id='themesflat-magnific.popup-css'
     href='{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css') }}' type='text/css' media='all' />

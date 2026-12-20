@@ -6,14 +6,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <meta name="description"
-    content="Sambhavya Wellness Clinic Pvt. Ltd., under the management of Sambhavya Group Pvt. Ltd., is a multidisciplinary wellness clinic in Kathmandu dedicated to providing compassionate, evidence-informed, and person-centered care. We bring together psychiatric consultation, clinical psychology, psychotherapy, psychosocial counseling, nutrition consultation, and holistic wellness services to support individuals, families, children, adolescents, schools, and organizations. By integrating clinical expertise with complementary wellness practices, we help people prevent challenges, restore balance, build resilience, and achieve lifelong wellbeing through personalized, collaborative care." />
-  <!-- <link rel="profile" href="https://gmpg.org/xfn/11" /> -->
 
-  <title>@yield('title', config('app.name'))</title>
+  {{-- Pages set these with sections: title, description (HTML is stripped), image, og_type, canonical, robots --}}
+  @php
+    $seoText = fn(string $section) => Str::squish(
+        html_entity_decode(
+            strip_tags(str_replace('<', ' <', html_entity_decode($__env->yieldContent($section), ENT_QUOTES))),
+            ENT_QUOTES,
+        ),
+    );
+    $siteName = config('app.name');
+    $seoTitle = $seoText('title') ?: 'Mental Health & Therapy Clinic in Kathmandu';
+    $seoDescription = Str::limit(
+        $seoText('description') ?:
+        'Multidisciplinary wellness clinic in Kathmandu offering psychiatric consultation, clinical psychology, psychotherapy, counseling and nutrition services.',
+        155,
+    );
+    $seoImage = $seoText('image') ?: asset('web/logo/share-1200x630.png');
+    $seoCanonical = $seoText('canonical') ?: url()->current();
 
-  @yield('meta')
-  <meta name="robots" content="max-image-preview:large" />
+    $clinic = $global_organization[0] ?? [];
+    $clinicSchema = array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'MedicalClinic',
+        'name' => $siteName,
+        'url' => route('home.index'),
+        'logo' => asset('web/logo/medium_300x300.png'),
+        'image' => asset('web/logo/share-1200x630.png'),
+        'telephone' => $clinic['phone'] ?? null,
+        'email' => $clinic['email'] ?? null,
+        'address' => filled($clinic['address'] ?? null)
+            ? ['@type' => 'PostalAddress', 'streetAddress' => $clinic['address'], 'addressCountry' => 'NP']
+            : null,
+        // Links to a social network's front page are placeholders, not profiles.
+        'sameAs' => collect(['facebook', 'instagram', 'twitter', 'linkedIn'])
+            ->map(fn($network) => $clinic[$network] ?? '')
+            ->filter(fn($link) => Str::startsWith($link, 'http') && filled(trim((string) parse_url($link, PHP_URL_PATH), '/')))
+            ->values()
+            ->all(),
+    ]);
+  @endphp
+  <title>{{ $seoTitle }} | {{ $siteName }}</title>
+  <meta name="description" content="{{ $seoDescription }}" />
+  <meta name="robots" content="@yield('robots', 'max-image-preview:large')" />
+  <link rel="canonical" href="{{ $seoCanonical }}" />
+
+  <meta property="og:site_name" content="{{ $siteName }}" />
+  <meta property="og:type" content="@yield('og_type', 'website')" />
+  <meta property="og:title" content="{{ $seoTitle }}" />
+  <meta property="og:description" content="{{ $seoDescription }}" />
+  <meta property="og:url" content="{{ $seoCanonical }}" />
+  <meta property="og:image" content="{{ $seoImage }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">{!! json_encode($clinicSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
   <style id="wp-img-auto-sizes-contain-inline-css" type="text/css">
     img:is([sizes="auto" i],
@@ -1586,8 +1632,6 @@
   </script>
   <script type="text/javascript" src="{{ asset('wp-includes/js/jquery/jquery-migrate.min5589.js') }}"
     id="jquery-migrate-js"></script>
-
-  <link rel="canonical" href="{{ url()->current() }}" />
 
   <style>
     .e-con.e-parent:nth-of-type(n + 4):not(.e-lazyloaded):not(.e-no-lazyload),

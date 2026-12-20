@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', $resource_category->name . ' Resources')
+@section('description', $resource_category->name . ' resources from ' . config('app.name') . '.')
 @push('css')
   <link rel='stylesheet' id='themesflat-magnific.popup-css'
     href='{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css') }}' type='text/css' media='all' />

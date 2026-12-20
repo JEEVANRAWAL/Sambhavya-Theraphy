@@ -1,4 +1,7 @@
 @extends('layout.main')
+@section('title', 'Blog')
+@section('description', 'Articles on mental health, therapy and everyday wellbeing from the team at Sambhavya Wellness Clinic.')
+@section('canonical', $blogs->currentPage() > 1 ? $blogs->url($blogs->currentPage()) : route('web.blog.index'))
 
 @push('css')
   <style>

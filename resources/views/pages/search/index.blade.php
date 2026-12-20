@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', 'Search Results')
+@section('robots', 'noindex, follow')
 
 @section('content')
   <div id="main-content" class="site-main clearfix">

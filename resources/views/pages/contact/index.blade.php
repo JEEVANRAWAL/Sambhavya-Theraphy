@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', 'Contact Us')
+@section('description', 'Contact Sambhavya Wellness Clinic in Kathmandu to ask a question or arrange a consultation.')
 @push('css')
   <link rel='stylesheet' id='contact-form-7-css'
     href='{{ asset('wp-content/plugins/contact-form-7/includes/css/styles658f.css') }}' type='text/css' media='all' />

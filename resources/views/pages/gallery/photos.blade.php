@@ -1,5 +1,7 @@
 {{-- resources/views/gallery/show.blade.php --}}
 @extends('layout.main')
+@section('title', $album->name . ' Photos')
+@section('description', 'Photos from ' . $album->name . ' at ' . config('app.name') . '.')
 
 
 @push('css')

@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', 'Find the Right Therapy')
+@section('description', 'Choose the type of therapy you are looking for and answer a few questions to get started with Sambhavya Wellness Clinic.')
 
 @section('content')
   <div id="main-content" class="site-main clearfix">
@@ -8,8 +10,8 @@
         <div class="hero-left" style="width: 100%; max-width: 1200px; text-align: center;">
           @if (isset($theraphy_cards) && Count($theraphy_cards) > 0)
             <div class="therapy-cards">
-              <p class="therapy-label" style="font-size: 1.5rem; margin-bottom: 2rem; text-align: center;">Choose your path
-              </p>
+              <h1 class="therapy-label" style="font-size: 1.5rem; margin-bottom: 2rem; text-align: center;">Choose your path
+              </h1>
               <div class="cards-row" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
                 @foreach ($theraphy_cards as $theraphy_card)
                   <a data-type="{{ strtolower($theraphy_card->name) }}" data-id="{{ $theraphy_card->id }}"

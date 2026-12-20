@@ -265,3 +265,16 @@ body .pagination .page-numbers{
 #secondary li a:hover {
   color: #011d49 !important;
 }
+/* Main headings that keep the look of the smaller text they replaced */
+h1.post-title, h1.therapy-label {
+  font-family: var(--font-primary) !important;
+}
+
+h1.post-title {
+  font-size: 32px !important;
+}
+
+h1.therapy-label {
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}

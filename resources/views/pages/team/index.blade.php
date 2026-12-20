@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', 'Our Experts')
+@section('description', 'Meet the mental health and wellness professionals at Sambhavya Wellness Clinic in Kathmandu.')
 @push('css')
   <link rel='stylesheet' id='themesflat-magnific.popup-css'
     href='{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css') }}' type='text/css' media='all' />

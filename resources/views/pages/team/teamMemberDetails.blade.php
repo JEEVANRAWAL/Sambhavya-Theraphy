@@ -1,4 +1,7 @@
 @extends('layout.main')
+@section('title', $team->name . ($team->position ? ', ' . $team->position : ''))
+@section('description', $team->description ?: $team->name . ' is part of the ' . $team->department->name . ' team at ' . config('app.name') . '.')
+@section('image', asset($team->image))
 @push('css')
   <link rel='stylesheet' id='themesflat-magnific.popup-css'
     href='{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css') }}' type='text/css' media='all' />

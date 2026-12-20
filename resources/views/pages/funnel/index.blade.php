@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', 'Questionnaire')
+@section('robots', 'noindex, follow')
 @push('css')
   <link rel="stylesheet" href="{{ asset('web/css/funnel-slideStyle.css') }}">
 @endpush

@@ -16,30 +16,30 @@ use App\Http\Controllers\web\ResourceCategoryController;
 use App\Http\Controllers\web\ResourceController;
 use App\Http\Controllers\web\SearchController;
 use App\Http\Controllers\web\ServiceController;
+use App\Http\Controllers\web\SitemapController;
 use App\Http\Controllers\web\TeamController;
 use App\Http\Controllers\web\VideoController;
 use Illuminate\Support\Facades\Route;
-
 
 Route::get('/sambhavya-admin/login', [AuthController::class, 'login'])->name('login');
 
 Route::post('authenticate', [AuthController::class, 'authentication'])->name('admin.auth');
 
-Route::get('/', [HomePageController::class,'index'])->name('home.index');
-Route::get('contact', [HomePageController::class,'contact'])->name('web.contact.index');
-Route::post('contact/store', [ContactController::class,'store'])->name('web.contact.store');
+Route::get('/', [HomePageController::class, 'index'])->name('home.index');
+Route::get('contact', [HomePageController::class, 'contact'])->name('web.contact.index');
+Route::post('contact/store', [ContactController::class, 'store'])->name('web.contact.store');
 
 // publication-reports routes
-Route::get('publications', [PublicationController::class,'index'])->name('web.publication.index');
-Route::get('publication-reports/{publication}', [PublicationController::class,'show'])->name('web.publication.reports');
+Route::get('publications', [PublicationController::class, 'index'])->name('web.publication.index');
+Route::get('publication-reports/{publication}', [PublicationController::class, 'show'])->name('web.publication.reports');
 
 // report routes
-Route::get('reports/{slug}', [ReportController::class,'show'])->name('web.report.show');
+Route::get('reports/{slug}', [ReportController::class, 'show'])->name('web.report.show');
 
 // resource route
-Route::get('resourceCategories', [ResourceCategoryController::class,'index'])->name('web.resourceCategory.index');
-Route::get('resourceCategory-resources/{resource_category}', [ResourceCategoryController::class,'show'])->name('web.resourceCategory.resources');
-Route::get('resource/{slug}', [ResourceController::class,'show'])->name('web.resource.show');
+Route::get('resourceCategories', [ResourceCategoryController::class, 'index'])->name('web.resourceCategory.index');
+Route::get('resourceCategory-resources/{resource_category}', [ResourceCategoryController::class, 'show'])->name('web.resourceCategory.resources');
+Route::get('resource/{slug}', [ResourceController::class, 'show'])->name('web.resource.show');
 
 // department team route
 Route::get('department', [DepartmentController::class, 'index'])->name('web.department.index');
@@ -76,3 +76,6 @@ Route::get('gallery/album/{album}', [GalleryController::class, 'show'])->name('w
 
 // video route
 Route::get('videos', [VideoController::class, 'index'])->name('web.video.index');
+
+// sitemap route
+Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('web.sitemap');

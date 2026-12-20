@@ -1,5 +1,7 @@
 {{-- resources/views/gallery/index.blade.php --}}
 @extends('layout.main')
+@section('title', 'Gallery')
+@section('description', 'Photos from Sambhavya Wellness Clinic in Kathmandu.')
 
 @push('css')
   <style>

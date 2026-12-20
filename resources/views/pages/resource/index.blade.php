@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', 'Resources')
+@section('description', 'Browse mental health and wellness resources from Sambhavya Wellness Clinic.')
 @push('css')
   <link rel='stylesheet' id='themesflat-magnific.popup-css'
     href='{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css') }}' type='text/css' media='all' />

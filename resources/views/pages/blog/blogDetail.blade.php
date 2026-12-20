@@ -1,33 +1,8 @@
 @extends('layout.main')
 @section('title', $blog->title)
-@section('meta')
-  <meta name="description" content="{{ Str::limit(strip_tags($blog->description), 150) }}">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="{{ $blog->title }}">
-
-  <meta property="og:description" content="{{ Str::limit(strip_tags($blog->description), 150) }}">
-
-  <meta property="og:image" content="{{ asset($blog->thumbnail) }}">
-
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <meta property="og:url" content="{{ url()->current() }}">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="{{ config('app.name') }}">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ $blog->title }}">
-
-  <meta name="twitter:description" content="{{ Str::limit(strip_tags($blog->description), 150) }}">
-
-  <meta name="twitter:image" content="{{ asset($blog->thumbnail) }}">
-
-  <!-- Canonical -->
-  <link rel="canonical" href="{{ url()->current() }}">
-@endsection
+@section('description', $blog->description ?? '')
+@section('image', asset($blog->thumbnail))
+@section('og_type', 'article')
 @push('css')
   <style>
     .blog-detail-content-wrapper img {
@@ -432,3 +407,4 @@
       });
     }
   </script>
+@endpush

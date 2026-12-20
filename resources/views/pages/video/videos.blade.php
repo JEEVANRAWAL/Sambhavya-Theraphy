@@ -1,5 +1,7 @@
 {{-- resources/views/gallery/show.blade.php --}}
 @extends('layout.main')
+@section('title', 'Videos')
+@section('description', 'Watch videos from Sambhavya Wellness Clinic.')
 
 
 @push('css')

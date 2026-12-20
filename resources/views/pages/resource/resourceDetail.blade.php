@@ -1,33 +1,8 @@
 @extends('layout.main')
 @section('title', $resource->title)
-@section('meta')
-  <meta name="description" content="{{ Str::limit(strip_tags($resource->description), 150) }}">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="{{ $resource->title }}">
-
-  <meta property="og:description" content="{{ Str::limit(strip_tags($resource->description), 150) }}">
-
-  <meta property="og:image" content="{{ asset($resource->thumbnail) }}">
-
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <meta property="og:url" content="{{ url()->current() }}">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="{{ config('app.name') }}">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ $resource->title }}">
-
-  <meta name="twitter:description" content="{{ Str::limit(strip_tags($resource->description), 150) }}">
-
-  <meta name="twitter:image" content="{{ asset($resource->thumbnail) }}">
-
-  <!-- Canonical -->
-  <link rel="canonical" href="{{ url()->current() }}">
-@endsection
+@section('description', $resource->description ?? '')
+@section('image', asset($resource->thumbnail))
+@section('og_type', 'article')
 @push('css')
   <link href="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/css/lightbox.min.css" rel="stylesheet">
   <style>
@@ -126,7 +101,7 @@
                           alt="" decoding="async" style="object-fit: cover;" /></div>
 
 
-                      <h4 class="post-title">{{ $resource->title }}</h4>
+                      <h1 class="post-title">{{ $resource->title }}</h1>
 
                       <div data-elementor-type="wp-post" data-elementor-id="1500" class="elementor elementor-1500">
                         <div class="elementor-element elementor-element-1a3ecb29 e-flex e-con-boxed e-con e-parent"

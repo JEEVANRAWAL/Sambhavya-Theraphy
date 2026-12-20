@@ -1,4 +1,6 @@
 @extends('layout.main')
+@section('title', 'Publications and Reports')
+@section('description', 'Read publications and reports from Sambhavya Wellness Clinic.')
 @push('css')
   <link rel='stylesheet' id='themesflat-magnific.popup-css'
     href='{{ asset('wp-content/themes/healingy/css/magnific.popupb34e.css') }}' type='text/css' media='all' />
