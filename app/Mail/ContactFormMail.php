@@ -29,7 +29,7 @@ class ContactFormMail extends Mailable
     {
         return new Envelope(
             replyTo: [new Address($this->payload['email'], $this->payload['name'])],
-            subject: 'Contact Form Mail',
+            subject: 'New Contact Message — '.$this->payload['name'],
         );
     }
 
