@@ -2176,7 +2176,7 @@
       </div>
       <!-- /.topbar -->
       <header id="header" class="header header-01">
-        <div class="inner-header">
+        <div class="inner-header" style="width: 100%;">
           <div class="container-full">
             <div class="row">
               <div class="col-md-12">
