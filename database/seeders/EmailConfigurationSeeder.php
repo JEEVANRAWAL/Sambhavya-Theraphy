@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\EmailConfiguration;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class EmailConfigurationSeeder extends Seeder
@@ -15,9 +14,9 @@ class EmailConfigurationSeeder extends Seeder
     {
         EmailConfiguration::truncate();
         EmailConfiguration::create([
-            'username'=> 'rawaljeevan123@gmail.com',
-            'password'=> 'jkru ssov pegr raaf',
-            'email'=> 'rawaljeevan123@gmail.com',
+            'username' => config('mail.mailers.smtp.username'),
+            'password' => config('mail.mailers.smtp.password'),
+            'email' => config('mail.from.address'),
         ]);
     }
 }

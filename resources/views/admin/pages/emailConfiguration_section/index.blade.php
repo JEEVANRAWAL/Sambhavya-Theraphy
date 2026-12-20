@@ -43,7 +43,7 @@
           ">
             <p class="content-label">App Password</p>
             <p class="content-value" id="view-heading">
-              {{ $configuration->password }}
+              {{ filled($configuration->getRawOriginal('password')) ? '••••••••' : 'Not set' }}
             </p>
           </div>
           <div
@@ -81,18 +81,18 @@
                 <p class="modal-section-title">Email Configuration</p>
                 <div class="field">
                   <label>Username</label>
-                  <input type="text" id="edit-eyebrow" placeholder="Short intro line above heading" name="username"
-                    value="{{ $configuration->username }}" />
+                  <input type="text" id="edit-username" placeholder="e.g. clinic@gmail.com" name="username"
+                    value="{{ old('username', $configuration->username) }}" required />
                 </div>
                 <div class="field">
                   <label>App Password</label>
-                  <input type="text" id="edit-eyebrow" placeholder="Short intro line above heading" name="password"
-                    value="{{ $configuration->password }}" />
+                  <input type="password" id="edit-password" placeholder="Leave blank to keep the current password"
+                    name="password" autocomplete="new-password" />
                 </div>
                 <div class="field">
                   <label>Email</label>
-                  <input type="text" id="edit-eyebrow" placeholder="Short intro line above heading" name="email"
-                    value="{{ $configuration->email }}" />
+                  <input type="email" id="edit-email" placeholder="e.g. clinic@gmail.com" name="email"
+                    value="{{ old('email', $configuration->email) }}" required />
                 </div>
               </div>
             </div>

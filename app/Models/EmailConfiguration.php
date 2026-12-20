@@ -11,4 +11,12 @@ class EmailConfiguration extends Model
         'password',
         'email',
     ];
+
+    protected $hidden = [
+        'password',
+    ];
+
+    protected $casts = [
+        'password' => 'encrypted',
+    ];
 }

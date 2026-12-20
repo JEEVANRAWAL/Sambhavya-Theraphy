@@ -72,14 +72,15 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Resolved at boot, so it has to survive a database that is not
-        // migrated or seeded yet (fresh installs and the test suite).
-        $smtp = rescue(fn () => EmailConfiguration::first(), null, false);
+        // migrated or seeded yet (fresh installs and the test suite), and a
+        // password that cannot be decrypted. The .env values are used then.
+        $smtp = rescue(fn () => EmailConfiguration::first()?->only(['username', 'password', 'email']), null, false);
 
         if ($smtp) {
             config([
-                'mail.mailers.smtp.username' => $smtp->username,
-                'mail.mailers.smtp.password' => $smtp->password,
-                'mail.from.address' => $smtp->email,
+                'mail.mailers.smtp.username' => $smtp['username'],
+                'mail.mailers.smtp.password' => $smtp['password'],
+                'mail.from.address' => $smtp['email'],
             ]);
         }
     }

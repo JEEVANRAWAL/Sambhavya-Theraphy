@@ -3,9 +3,8 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Attachment;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -22,7 +21,8 @@ class QuestionnaireSubmitted extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Questionnaire Submission — ' . $this->payload['name'],
+            replyTo: [new Address($this->payload['email'], $this->payload['name'])],
+            subject: 'New Questionnaire Submission — '.$this->payload['name'],
         );
     }
 
