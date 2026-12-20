@@ -1,4 +1,4 @@
 @include('layout.header')
-<script src="https://raj.myunicompare.com/widget.js"></script>
 @yield('content')
+<script src="https://raj.myunicompare.com/widget.js"></script>
 @include('layout.footer')
