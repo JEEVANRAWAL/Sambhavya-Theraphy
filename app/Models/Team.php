@@ -12,6 +12,8 @@ class Team extends Model
         'image',
         'email',
         'phone',
+        'nmc_no',
+        'qualifications',
         'position',
         'expertise',
         'facebook',

@@ -113,15 +113,33 @@
                         <h4>Infomation</h4>
                         <ul class="group-infor">
 
-                          <li class="inner">
-                            <span>Email</span>
-                            <h6>{{ $team->email ?? '' }}</h6>
-                          </li>
+                          @if (filled($team->email))
+                            <li class="inner">
+                              <span>Email</span>
+                              <h6>{{ $team->email }}</h6>
+                            </li>
+                          @endif
 
-                          <li class="inner">
-                            <span>Phone Number</span>
-                            <h6>{{ $team->phone ?? '' }}</h6>
-                          </li>
+                          @if (filled($team->phone))
+                            <li class="inner">
+                              <span>Phone Number</span>
+                              <h6>{{ $team->phone }}</h6>
+                            </li>
+                          @endif
+
+                          @if (filled($team->nmc_no))
+                            <li class="inner">
+                              <span>NMC No.</span>
+                              <h6>{{ $team->nmc_no }}</h6>
+                            </li>
+                          @endif
+
+                          @if (filled($team->qualifications))
+                            <li class="inner">
+                              <span>Qualifications</span>
+                              <h6>{{ $team->qualifications }}</h6>
+                            </li>
+                          @endif
 
                           <li class="inner">
                             <span>Position</span>

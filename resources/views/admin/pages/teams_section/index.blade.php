@@ -12,6 +12,8 @@
       'delete_route' => 'team.delete',
       'hidden_fields' => [
           'id',
+          'nmc_no',
+          'qualifications',
           'expertise',
           'position',
           'description',
