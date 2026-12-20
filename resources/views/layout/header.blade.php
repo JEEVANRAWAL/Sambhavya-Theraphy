@@ -7,7 +7,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
   <meta name="description"
-    content="sambhavya is a website for therapists, counselors, and mental health professionals. It offers a clean and modern design, customizable features, and responsive layout to create a professional online presence for therapy practices." />
+    content="Sambhavya Wellness Clinic Pvt. Ltd., under the management of Sambhavya Group Pvt. Ltd., is a multidisciplinary wellness clinic in Kathmandu dedicated to providing compassionate, evidence-informed, and person-centered care. We bring together psychiatric consultation, clinical psychology, psychotherapy, psychosocial counseling, nutrition consultation, and holistic wellness services to support individuals, families, children, adolescents, schools, and organizations. By integrating clinical expertise with complementary wellness practices, we help people prevent challenges, restore balance, build resilience, and achieve lifelong wellbeing through personalized, collaborative care." />
   <!-- <link rel="profile" href="https://gmpg.org/xfn/11" /> -->
 
   <title>@yield('title', config('app.name'))</title>
