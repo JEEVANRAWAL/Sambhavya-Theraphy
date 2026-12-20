@@ -59,3 +59,33 @@ nav .nav-item .sub-menu .nav-item:hover {
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* IE/Edge */
 }
+
+/* Keep the sidebar in place while the page content scrolls (desktop only,
+   below 992px the theme already shows it as a fixed off-canvas menu) */
+@media (min-width: 992px) {
+    .sidebar {
+        position: fixed;
+        top: 70px; /* Topbar height */
+        bottom: 0;
+        left: 0;
+        height: auto;
+        min-height: 0;
+    }
+
+    .sidebar > .nav {
+        height: 100%;
+        margin-bottom: 0;
+        padding-bottom: 20px;
+        overscroll-behavior: contain;
+    }
+
+    /* Open submenus scroll with the sidebar instead of on their own */
+    .sidebar .sub-menu {
+        height: auto;
+        overflow: visible;
+    }
+
+    .main-panel {
+        margin-left: 260px; /* Sidebar width */
+    }
+}
