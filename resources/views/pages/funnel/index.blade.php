@@ -11,7 +11,9 @@
 
   <div class="fh-root">
     <div class="fh-header">
-      <div class="fh-logo">Sambhavya<span>Questionaire</span></div>
+      <div class="fh-logo">
+        {{ !empty($questionnaire_info) && $questionnaire_info->title != null ? $questionnaire_info->title : 'Sambhavya Questionaire' }}
+      </div>
     </div>
 
     @if ($questionCount > 0)

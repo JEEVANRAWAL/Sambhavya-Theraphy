@@ -38,6 +38,9 @@ class HomepageSectionInfoController extends Controller
             [
                 'name' => 'consultation',
             ],
+            [
+                'name' => 'questionnaire',
+            ],
         ];
 
         $sectionData = HomepageSectionInfo::pluck('section_name')->toArray();
