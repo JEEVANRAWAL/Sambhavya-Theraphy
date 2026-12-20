@@ -116,6 +116,7 @@
               Your information is encrypted and never shared with third parties.
               It's only used to match and contact you with a licensed therapist.
             </div>
+            <div class="fh-submit-error" id="fh-submit-error" role="alert" hidden></div>
           </div>
         </div>
 
@@ -159,6 +160,7 @@
     const INFO_SLIDE = TOTAL;
 
     let current = 0;
+    let isSubmitting = false;
     let selections = new Array(TOTAL).fill(null);
 
     // Auto-detect multi-select slides from data-type attribute
@@ -202,7 +204,7 @@
       const phone = document.getElementById("field-phone");
       const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
       const phoneOk = phone.value.trim().length >= 6;
-      document.getElementById("btn-next").disabled = !(fname.value.trim() && lname.value.trim() && emailOk && phoneOk);
+      document.getElementById("btn-next").disabled = isSubmitting || !(fname.value.trim() && lname.value.trim() && emailOk && phoneOk);
     }
 
     function collectFormData() {
@@ -228,7 +230,22 @@
       };
     }
 
-    function submitInfo() {
+    function showSubmitError(message) {
+      const errorEl = document.getElementById("fh-submit-error");
+      errorEl.textContent = message;
+      errorEl.hidden = !message;
+    }
+
+    function setSubmitting(submitting) {
+      isSubmitting = submitting;
+      document.getElementById("btn-next").textContent = submitting ? "Submitting..." : "Submit →";
+      document.getElementById("btn-back").disabled = submitting;
+      validateInfo();
+    }
+
+    async function submitInfo() {
+      if (isSubmitting) return;
+
       const fname = document.getElementById("field-fname");
       const lname = document.getElementById("field-lname");
       const email = document.getElementById("field-email");
@@ -244,20 +261,47 @@
 
       const payload = collectFormData();
       payload.booking_type = localStorage.getItem('type');
-      console.log("Submitting info:", payload);
-      fetch("{{ route('web.booking.store') }}", {
+
+      showSubmitError("");
+      setSubmitting(true);
+
+      try {
+        const response = await fetch("{{ route('web.booking.store') }}", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "Accept": "application/json",
             "X-CSRF-TOKEN": "{{ csrf_token() }}",
           },
           body: JSON.stringify(payload),
-        })
-        .then(res => res.json())
-        .then(data => console.log("Server response:", data))
-        .catch(err => console.error("Submission error:", err));
+        });
 
-      document.getElementById("user-first-name").textContent = fname.value.trim();
+        if (response.status === 422) {
+          const { errors } = await response.json();
+          email.classList.toggle("error", "email" in errors);
+          phone.classList.toggle("error", "phone" in errors);
+          showSubmitError(Object.values(errors).flat().join(" "));
+          return;
+        }
+
+        if (response.status === 419) {
+          showSubmitError("This page has expired. Please refresh it and try again.");
+          return;
+        }
+
+        if (!response.ok) throw new Error("Booking failed with status " + response.status);
+
+        showComplete(fname.value.trim());
+      } catch (err) {
+        console.error("Submission error:", err);
+        showSubmitError("Sorry, we couldn't submit your details. Please check your connection and try again.");
+      } finally {
+        setSubmitting(false);
+      }
+    }
+
+    function showComplete(firstName) {
+      document.getElementById("user-first-name").textContent = firstName;
       document.getElementById("slide-" + INFO_SLIDE).className = "fh-slide";
       document.getElementById("slide-final").className = "fh-slide active";
       document.getElementById("fh-nav").style.display = "none";

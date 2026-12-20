@@ -457,8 +457,16 @@
   margin-top: 2px;
   display: none;
 }
-.fh-field-input.error + .fh-field-error {
+.fh-field-input.error ~ .fh-field-error {
   display: block;
+}
+
+.fh-submit-error {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fdf1f1;
+  color: #b93c3c;
+  font-size: 13px;
 }
 
 .fh-privacy-note {
