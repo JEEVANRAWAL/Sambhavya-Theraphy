@@ -51,7 +51,7 @@
                   </td>
                 @else
                   <td class="text-wrap">
-                    {!! $value !!}
+                    {{ $value }}
                   </td>
                 @endif
               </tr>

@@ -1,4 +1,5 @@
-@props(['values', 'edit_route' => null, 'delete_route' => null, 'canEdit' => null, 'canDelete' => null, 'hideEmpty' => false])
+@props(['values', 'edit_route' => null, 'delete_route' => null, 'canEdit' => null, 'canDelete' => null, 'hideEmpty' => false, 'htmlFields' => []])
+{{-- Values are escaped unless listed in htmlFields. Only list fields written by admins, never visitor input. --}}
 <div class="col-lg-12 grid-margin stretch-card">
   <div class="card">
     <div class="card-body">
@@ -32,7 +33,7 @@
                       {{ $values->parent()->first()->title }}
                     @endisset
                   </td>
-                @elseif(is_array(json_decode($value, true)))
+                @elseif($key == 'report' && is_array(json_decode($value, true)))
                   <td>
                     @foreach (json_decode($value, true) as $key => $item)
                       <span class="badge bg-secondary text-light mb-1">{{ $key + 1 }}</span>
@@ -51,7 +52,11 @@
                   </td>
                 @else
                   <td class="text-wrap">
-                    {!! $value !!}
+                    @if (in_array($key, $htmlFields, true))
+                      {!! $value !!}
+                    @else
+                      {{ $value }}
+                    @endif
                   </td>
                 @endif
               </tr>

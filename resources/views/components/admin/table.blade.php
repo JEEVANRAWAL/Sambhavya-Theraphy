@@ -62,7 +62,7 @@
                                                             {{ $value->parent->name }}
                                                         @endisset
                                                     @else
-                                                        {!! Str::limit(strip_tags($val), '30', '...') !!}
+                                                        {{ Str::limit(strip_tags($val), '30', '...') }}
                                                     @endif
                                                 </td>
                                             @endif
